@@ -294,7 +294,13 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
         if TABLE:
             tb = ("<rect x='-60' y='520' width='1200' height='120' fill='#b9875a' stroke='#3b2a24' stroke-width='4'/>"
                   "<rect x='-60' y='512' width='1200' height='16' fill='#d6a674' stroke='#3b2a24' stroke-width='3'/>")
-            if ev["shot"] in ("two", "two_up"):
+            if ev["shot"] in ("two", "two_up") and TABLE == "cups":
+                for bx in (360, 720):
+                    tb += ("<path d='M %d 470 l 8 50 h 64 l 8 -50 z' fill='#fdfaf4' stroke='#3b2a24' stroke-width='3'/>"
+                           "<path d='M %d 482 q 26 4 22 22 q -4 12 -18 10' fill='none' stroke='#3b2a24' stroke-width='5'/>"
+                           "<ellipse cx='%d' cy='471' rx='40' ry='8' fill='#7a4a2a' stroke='#3b2a24' stroke-width='3'/>"
+                           "<ellipse cx='%d' cy='521' rx='58' ry='9' fill='#f3efe6' stroke='#3b2a24' stroke-width='3'/>" % (bx - 40, bx + 38, bx, bx))
+            elif ev["shot"] in ("two", "two_up"):
                 for bx in (330, 750):
                     tb += ("<ellipse cx='%d' cy='520' rx='86' ry='22' fill='#f3efe6' stroke='#3b2a24' stroke-width='3'/>"
                            "<path d='M %d 520 q 86 70 172 0' fill='#e9e2d2' stroke='#3b2a24' stroke-width='3'/>"
