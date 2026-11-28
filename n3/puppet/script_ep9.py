@@ -51,7 +51,7 @@ EP = [
     dict(shot="rio", dur=1.3, jp="……", mm="(Rio ရဲ့ မျက်နှာ ဖြူဖျော့သွားတယ်)", sfx="fall", dark=.3,
          ex={R: dict(pale=1, eye=1.25, smile=0, worry=1, shake=.6, wavy=1)}),
     dict(who=R, v="a9_15", gain=0.34, shot="two", jp="ぎゃあああ！！ 幽霊《ゆうれい》だ！！", mm="အားးး!! သရဲပဲ!!", quake=1.2, zoom=[1.05, 1.2], dark=.2,
-         pos={R: 1500, M: 1650}, enter={R: (350, 1.6), M: (730, 1.8)},
+         pos={R: 1500, M: 1650}, enter={R: (350, 1.0, 1.1), M: (730, 1.1, 1.2)},
          ex={R: dict(eye=1.35, brow=1, worry=1, shake=1, smile=0, pale=.8), M: dict(eye=1.3, brow=.8, worry=.6, smile=0, shake=.6)}),
     dict(who=D, v="a9_16", gain=0.23, shot="dad", jp="お前《まえ》ら、まだ起《お》きてるのか？", mm="မင်းတို့ နှစ်ယောက် အခုထိ မအိပ်ကြသေးဘူးလား?", sfx="boing", musicoff=3.2,
          ex={D: dict(eye=.85, brow=.5, smile=.1, shut=.2)}, post=.5),

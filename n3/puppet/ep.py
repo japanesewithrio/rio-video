@@ -330,9 +330,10 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             if FULL:
                 xs = {"rio": 350, "mio": 730}; ys, sc = FULL_FIT
                 xs.update(ev.get("pos", {}))
-                for who, (x0, dur0) in ev.get("enter", {}).items():     # walk in from x0
-                    k3 = min(1, lt / dur0); xs[who] = x0 + (xs[who] - x0) * (1 - (1 - k3) ** 2)
-                    if k3 < 1:
+                for who, en in ev.get("enter", {}).items():     # walk from x0 (after an optional delay)
+                    x0, dur0, dl = (tuple(en) + (0,))[:3]
+                    k3 = max(0, min(1, (lt - dl) / dur0)); xs[who] = x0 + (xs[who] - x0) * (1 - (1 - k3) ** 2)
+                    if 0 < k3 < 1:
                         (pr if who == "rio" else pm)["bounce"] = .6
                 for who, (t0, d0) in ev.get("twirl", {}).items():
                     k4 = (lt - t0) / d0
