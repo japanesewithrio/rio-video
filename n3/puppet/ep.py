@@ -58,8 +58,8 @@ AMB = None
 TABLE = False
 FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
-LEFT_ARM = {"wave", "clap"}
-RIGHT_ARM = {"fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point"}
+LEFT_ARM = {"wave", "clap", "haul", "belly"}
+RIGHT_ARM = {"fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
@@ -80,6 +80,14 @@ def arm(c, sh, el, hd, front=False, fist=None, osc=0):
         for k in range(4):
             s += "<rect x='%d' y='%d' width='13' height='40' rx='6' fill='%s' %s stroke-width='3'/>" % (hx - 28 + k * 14, hy - 56, c["skin"], LN)
     return s
+
+def drum(x, y, r):
+    """a fried-chicken drumstick"""
+    return ("<g transform='translate(%d %d) rotate(%d)'><rect x='-6' y='22' width='12' height='34' rx='5' fill='#fbf3e4' %s stroke-width='3'/>"
+            "<circle cx='-8' cy='58' r='8' fill='#fbf3e4' %s stroke-width='3'/><circle cx='8' cy='58' r='8' fill='#fbf3e4' %s stroke-width='3'/>"
+            "<ellipse cx='0' cy='0' rx='30' ry='34' fill='#c9782f' %s stroke-width='3.5'/>"
+            "<path d='M -14 -14 q 6 -6 12 0 M 4 4 q 6 -6 12 0 M -12 14 q 6 -6 12 0' stroke='#9a5420' stroke-width='3' fill='none'/></g>") % (x, y, r, LN, LN, LN, LN)
+
 
 def arms(c, pose, t):
     o = math.sin(t * 14) * 10
@@ -119,6 +127,27 @@ def arms(c, pose, t):
         a = arm(c, (150, 230), (190, 330), (80 + o2, 190))
         return a + "<rect x='%d' y='120' width='46' height='82' rx='9' fill='#ff7aa8' %s stroke-width='3'/>" % (58 + o2, LN) + \
             "<circle cx='%d' cy='190' r='27' fill='%s' %s stroke-width='3.5'/>" % (80 + o2, c["skin"], LN)
+    if pose == "belly":        # both hands on the tummy
+        o3 = math.sin(t * 8) * 6
+        return arm(c, (-150, 230), (-170, 340), (-55, 330 + o3)) + arm(c, (150, 230), (170, 340), (55, 330 - o3))
+    if pose == "haul":         # salad in one hand, a pile of junk food in the other
+        a = arm(c, (-150, 230), (-230, 320), (-200, 200)) + arm(c, (150, 230), (230, 320), (200, 200))
+        sal = ("<path d='M -262 150 h 124 l -12 50 h -100 z' fill='#fdfdf8' %s stroke-width='3'/>"
+               "<ellipse cx='-200' cy='150' rx='64' ry='16' fill='#dff0c8' opacity='.9' %s stroke-width='3'/>"
+               "<circle cx='-225' cy='145' r='14' fill='#7cc24a'/><circle cx='-195' cy='140' r='15' fill='#5fae3a'/>"
+               "<circle cx='-170' cy='146' r='12' fill='#e8463c'/>") % (LN, LN)
+        junk = (drum(170, 120, -20) + drum(225, 135, 25) +
+                "<rect x='150' y='160' width='70' height='44' rx='6' fill='#fff' %s stroke-width='3'/>"
+                "<path d='M 150 175 h 70' stroke='#f29bb5' stroke-width='9'/><circle cx='185' cy='166' r='7' fill='#e8463c'/>"
+                "<rect x='222' y='110' width='34' height='92' rx='8' fill='#ff8a3d' %s stroke-width='3'/>"
+                "<rect x='222' y='130' width='34' height='22' fill='#fff' opacity='.8'/>") % (LN, LN)
+        return a + sal + junk + "<circle cx='-200' cy='200' r='27' fill='%s' %s stroke-width='3.5'/><circle cx='200' cy='200' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN, c["skin"], LN)
+    if pose == "chicken":      # munching fried chicken
+        o4 = abs(math.sin(t * 7)) * 18
+        a = arm(c, (150, 230), (210, 300), (70, 160 - o4))
+        return a + drum(52, 110 - o4, -35) + "<circle cx='70' cy='%d' r='27' fill='%s' %s stroke-width='3.5'/>" % (160 - o4, c["skin"], LN)
+    if pose == "hide":         # hiding the chicken behind the back
+        return drum(205, 300, 30)
     if pose == "clap":
         g = abs(math.sin(t * 12)) * 26
         return arm(c, (-150, 230), (-190, 300), (-24 - g, 150)) + arm(c, (150, 230), (190, 300), (24 + g, 150))
@@ -309,7 +338,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             chars += tb
         svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='608' viewBox='0 0 1080 608'>%s"
                "<g transform='translate(%.1f 0) translate(540 304) scale(%.4f) translate(-540 -304)'>%s</g></svg>" % (P.DEFS + FB.PAT, sway, zoom, chars))
-        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s</div>" % (bgs["two" if ev["shot"] in ("two", "two_up") else "cu"], sway * .6, svg)
+        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, svg)
     if ev.get("jp") and lt <= ev["d"]:
         n = len(re.sub(r"《.+?》|[\[\]]", "", ev["jp"]))
         px = 66 if n <= 15 else max(int(66 * 15 / n), 42)
@@ -401,6 +430,10 @@ def main():
     im.filter(ImageFilter.GaussianBlur(BG["two"][1])).save(os.path.join(tmp, "two.jpg")); bgs["two"] = os.path.join(tmp, "two.jpg")
     im = Image.open(os.path.join(A, BG["cu"][0])).convert("RGB").resize((1080, 608))
     im.crop((180, 60, 900, 465)).resize((1080, 608)).filter(ImageFilter.GaussianBlur(BG["cu"][1])).save(os.path.join(tmp, "cu.jpg")); bgs["cu"] = os.path.join(tmp, "cu.jpg")
+    for nm, f in BG.get("scenes", {}).items():
+        im = Image.open(os.path.join(A, f)).convert("RGB").resize((1080, 608))
+        im.filter(ImageFilter.GaussianBlur(BG["two"][1])).save(os.path.join(tmp, nm + "_two.jpg")); bgs[nm + "_two"] = os.path.join(tmp, nm + "_two.jpg")
+        im.crop((180, 60, 900, 465)).resize((1080, 608)).filter(ImageFilter.GaussianBlur(BG["cu"][1])).save(os.path.join(tmp, nm + "_cu.jpg")); bgs[nm + "_cu"] = os.path.join(tmp, nm + "_cu.jpg")
     if BG.get("moon"):
         Image.open(os.path.join(A, BG["moon"])).convert("RGB").resize((1080, 608)).save(os.path.join(tmp, "moon.jpg")); bgs["moon"] = os.path.join(tmp, "moon.jpg")
     asyncio.run(shoot(evs, total, env, bgs, tmp))
