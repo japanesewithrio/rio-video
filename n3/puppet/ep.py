@@ -195,7 +195,7 @@ def head(c, p):
               "<path d='M -16 0 Q 0 -8 16 0 M -84 0 L -104 -6 M 84 0 L 104 -6' stroke='#2a2a30' stroke-width='6' fill='none' stroke-linecap='round'/>"
               "<path d='M -38 -12 l 14 -10' stroke='#fff' stroke-width='5' opacity='.8' stroke-linecap='round'/>"
               "<path d='M -40 64 Q -20 52 0 60 Q 20 52 40 64 Q 20 72 0 66 Q -20 72 -40 64 Z' fill='%s' stroke='#3b2a24' stroke-width='2.5'/>"
-              "<path d='M -40 -92 q 40 -8 80 0 M -30 -80 q 30 -6 60 0' stroke='#b07a58' stroke-width='3' fill='none' opacity='.6'/>") % c["hair"]
+) % c["hair"]
     if p.get("pale"):   # face drains of colour
         s += "<path d='M -104 -40 C -106 -128 106 -128 104 -40 L 100 30 C 92 92 42 126 0 134 C -42 126 -92 92 -100 30 Z' fill='#cfe0ff' opacity='%.2f'/>" % (.55 * p["pale"])
         s += "".join("<line x1='%d' y1='-70' x2='%d' y2='-30' stroke='#5b6aa8' stroke-width='5' opacity='.8'/>" % (x, x) for x in (-80, -62, -44, -26, 26, 44, 62, 80))

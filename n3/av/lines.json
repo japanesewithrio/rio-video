@@ -94,8 +94,10 @@
   "out": "a9_14.wav",
   "model": "阿井田 茂",
   "style": "Heavy",
-  "text": "おい……。",
-  "into": 1.0
+  "text": "おーい……。",
+  "into": 1.0,
+  "speed": 0.72,
+  "force": true
  },
  {
   "out": "a9_15.wav",
