@@ -96,8 +96,7 @@
   "style": "Heavy",
   "text": "おーい……。",
   "into": 1.0,
-  "speed": 0.72,
-  "force": true
+  "speed": 0.72
  },
  {
   "out": "a9_15.wav",
