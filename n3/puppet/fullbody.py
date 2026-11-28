@@ -16,15 +16,36 @@ PAT = """<defs>
 </defs>"""
 
 
-def arm_down(c, side, sleeve, t, swing=0):
-    sx = 128 * side
-    a = math.sin(t * 2.2) * 3 + swing
-    hx, hy = sx + 26 * side + a, 545
-    d = "M %d 230 Q %d 400 %d %d" % (sx, sx + 26 * side, hx, hy)
-    s = "<path d='%s' fill='none' %s stroke-width='62'/>" % (d, LN)
-    s += "<path d='%s' fill='none' stroke='%s' stroke-width='55' stroke-linecap='round'/>" % (d, sleeve)
-    s += "<circle cx='%d' cy='%d' r='28' fill='%s' %s/>" % (hx, hy, c["skin"], LN)
+def hand(c, x, y, ang=0, side=1):
+    """mitten hand: palm + thumb, pointing along ang (degrees, 0 = down)"""
+    return ("<g transform='translate(%.1f %.1f) rotate(%.1f)'>"
+            "<ellipse cx='%d' cy='4' rx='9' ry='15' transform='rotate(%d %d 4)' fill='%s' %s/>"
+            "<path d='M -21 -10 C -24 14 -18 34 0 36 C 18 34 24 14 21 -10 Z' fill='%s' %s/>"
+            "<path d='M -7 20 L -7 31 M 6 20 L 6 31' stroke='#3b2a24' stroke-width='2' opacity='.45' stroke-linecap='round'/></g>"
+            ) % (x, y, ang, -19 * side, 28 * side, -19 * side, c["skin"], LN, c["skin"], LN)
+
+
+def limb(pts, sleeve, w=(60, 50)):
+    """two-segment sleeve: shoulder->elbow thicker, elbow->wrist thinner, with a cuff line"""
+    (sx, sy), (ex, ey), (wx, wy) = pts
+    s = ""
+    s += "<path d='M %d %d L %d %d' %s stroke-width='%d' fill='none'/>" % (sx, sy, ex, ey, LN.replace("stroke-width='3.5'", ""), w[0] + 7)
+    s += "<path d='M %d %d L %d %d' %s stroke-width='%d' fill='none'/>" % (ex, ey, wx, wy, LN.replace("stroke-width='3.5'", ""), w[1] + 7)
+    s += "<path d='M %d %d L %d %d' stroke='%s' stroke-width='%d' stroke-linecap='round' fill='none'/>" % (sx, sy, ex, ey, sleeve, w[0])
+    s += "<path d='M %d %d L %d %d' stroke='%s' stroke-width='%d' stroke-linecap='round' fill='none'/>" % (ex, ey, wx, wy, sleeve, w[1])
+    dx, dy = wx - ex, wy - ey; n = math.hypot(dx, dy) or 1; px, py = -dy / n * w[1] / 2, dx / n * w[1] / 2
+    bx, by = wx - dx / n * 10, wy - dy / n * 10
+    s += "<path d='M %.1f %.1f L %.1f %.1f' stroke='#3b2a24' stroke-width='3' opacity='.5' stroke-linecap='round'/>" % (bx + px, by + py, bx - px, by - py)
     return s
+
+
+def arm_down(c, side, sleeve, t, swing=0):
+    sx = 122 * side
+    a = math.sin(t * 2.2) * 3 + swing
+    el = (sx + 34 * side, 380)
+    wr = (sx + 22 * side + a, 515)
+    s = limb(((sx, 220), el, wr), sleeve)
+    return s + hand(c, wr[0], wr[1] + 12, -6 * side + a * .5, side)
 
 
 def legs(c, pants, shoe, t, step=0):

@@ -3,7 +3,7 @@ OUT = "puppet_ep8.mp4"
 MUSIC = "n3/snd/out/bgm_wholesome.mp3"
 BG = {"two": ("pp_bg_cafe.png", 3), "cu": ("pp_bg_cafe.png", 8),
       "scenes": {"kb": "kb_bg_in.png", "st": "pp_bg_street_autumn.png"}}
-FULL = {"rio": "casual", "mio": "casual"}
+FULL = {"rio": "myanmar", "mio": "myanmar"}
 FULL_FIT = (128, .44)
 HOOK = "ဝိတ်ချမယ်ဆိုတာ<br>မင်းပဲ ပြောခဲ့တာ မဟုတ်လား 😂"
 R, M = "rio", "mio"

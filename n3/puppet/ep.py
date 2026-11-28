@@ -71,7 +71,12 @@ def arm(c, sh, el, hd, front=False, fist=None, osc=0):
     d = "M %d %d Q %d %d %d %d" % (sh[0], sh[1], el[0], el[1], hx, hy)
     s = "<path d='%s' fill='none' %s stroke-width='60'/>" % (d, LN)
     s += "<path d='%s' fill='none' stroke='%s' stroke-width='53' stroke-linecap='round'/>" % (d, cl)
-    s += "<circle cx='%d' cy='%d' r='27' fill='%s' %s stroke-width='3.5'/>" % (hx, hy, c["skin"], LN)
+    if fist is None:            # mitten hand pointing away from the elbow
+        ang = math.degrees(math.atan2(-(hx - el[0]), hy - el[1]))
+        side = 1 if sh[0] > 0 else -1
+        s += FB.hand(c, hx, hy, ang, side)
+    else:
+        s += "<circle cx='%d' cy='%d' r='27' fill='%s' %s stroke-width='3.5'/>" % (hx, hy, c["skin"], LN)
     if fist == "thumb":
         s += "<rect x='%d' y='%d' width='16' height='34' rx='8' fill='%s' %s stroke-width='3.5'/>" % (hx - 8, hy - 52, c["skin"], LN)
     if fist == "point":
