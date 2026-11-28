@@ -56,6 +56,7 @@ MUSIC = "n3/snd/out/bgm_wholesome.mp3"
 SWAY = 0
 AMB = None
 TABLE = False
+FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
 LEFT_ARM = {"wave", "clap"}
 RIGHT_ARM = {"fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point"}
@@ -275,7 +276,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             po = ev.get("pose", {})
             pr, pm = params(ev, "rio", t, env, i), params(ev, "mio", t, env, i)
             if FULL:
-                xs = {"rio": 350, "mio": 730}; ys, sc = 112, .6
+                xs = {"rio": 350, "mio": 730}; ys, sc = FULL_FIT
                 for who, (x0, dur0) in ev.get("enter", {}).items():     # walk in from x0
                     k3 = min(1, lt / dur0); xs[who] = x0 + (xs[who] - x0) * (1 - (1 - k3) ** 2)
                     if k3 < 1:
@@ -417,7 +418,7 @@ if __name__ == "__main__":
     import sys, importlib
     if len(sys.argv) > 1:          # python ep.py script_ep2  -> use EP/RECAP/HOOK/BG/OUT/MUSIC from that module
         m = importlib.import_module(sys.argv[1])
-        for k in ("EP", "RECAP", "HOOK", "BG", "OUT", "MUSIC", "SWAY", "AMB", "FULL", "TABLE"):
+        for k in ("EP", "RECAP", "HOOK", "BG", "OUT", "MUSIC", "SWAY", "AMB", "FULL", "TABLE", "FULL_FIT"):
             if hasattr(m, k):
                 globals()[k] = getattr(m, k)
     main()

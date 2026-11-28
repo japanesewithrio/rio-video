@@ -4,8 +4,7 @@
   "model": "にせ",
   "style": "ノーマル",
   "text": "ミオ！ 今週末、こうよう、見に行かない。",
-  "into": 0.85,
-  "force": true
+  "into": 0.85
  },
  {
   "out": "a7_02.wav",
@@ -47,8 +46,7 @@
   "model": "にせ",
   "style": "ノーマル",
   "text": "こうよう、見に行かない？",
-  "into": 1.45,
-  "force": true
+  "into": 1.45
  },
  {
   "out": "a7_08.wav",
