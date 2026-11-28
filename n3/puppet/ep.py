@@ -63,10 +63,13 @@ RIGHT_ARM = {"fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_sel
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
+DAD = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#6d6d73", hair2="#9a9aa2", brow="#4a4a50", jacket="#6b4f3a", dad=True)
 SLEEVE = {("rio", "myanmar"): "#2c3550", ("mio", "myanmar"): "#f7c6d0"}
 def arm(c, sh, el, hd, front=False, fist=None, osc=0):
     """sleeve from shoulder (sh) via elbow (el) to hand (hd); hand drawn on top."""
     cl = SLEEVE.get((c["kind"], (FULL or {}).get(c["kind"])), c["cloth"])
+    if c.get("jacket") and (FULL or {}).get(c["kind"]) == "myanmar":
+        cl = c["jacket"]
     hx, hy = hd[0], hd[1] + osc
     d = "M %d %d Q %d %d %d %d" % (sh[0], sh[1], el[0], el[1], hx, hy)
     s = "<path d='%s' fill='none' %s stroke-width='60'/>" % (d, LN)
@@ -159,7 +162,7 @@ def arms(c, pose, t):
     return ""
 
 DEF = dict(shut=0, mouth=0, wide=.5, smile=.4, eye=1, happy=0, look=0, lookup=0, brow=0, worry=0, blush=0, nod=0, tilt=0,
-           sweat=0, wavy=0, droop=0, bounce=0, shake=0, bow=0, spark=0, spin=0, hearts=0)
+           sweat=0, wavy=0, droop=0, pale=0, bounce=0, shake=0, bow=0, spark=0, spin=0, hearts=0)
 
 
 # ---- small additions to the puppet drawing: look up, wavy panic mouth, droop ----
@@ -186,6 +189,16 @@ def head(c, p):
     s = s.replace(_mouth(p["mouth"], p["wide"], p["smile"], c), mouth(p["mouth"], p["wide"], p["smile"], c, p["wavy"]))
     if FULL and FULL.get(c["kind"]) == "myanmar" and c["kind"] == "mio":
         s += FB.padauk(-88, -96)
+    if c.get("dad"):    # glasses, moustache, a few wrinkles
+        s += ("<circle cx='-50' cy='4' r='34' fill='#cfe6ff' fill-opacity='.18' stroke='#2a2a30' stroke-width='6'/>"
+              "<circle cx='50' cy='4' r='34' fill='#cfe6ff' fill-opacity='.18' stroke='#2a2a30' stroke-width='6'/>"
+              "<path d='M -16 0 Q 0 -8 16 0 M -84 0 L -104 -6 M 84 0 L 104 -6' stroke='#2a2a30' stroke-width='6' fill='none' stroke-linecap='round'/>"
+              "<path d='M -38 -12 l 14 -10' stroke='#fff' stroke-width='5' opacity='.8' stroke-linecap='round'/>"
+              "<path d='M -40 64 Q -20 52 0 60 Q 20 52 40 64 Q 20 72 0 66 Q -20 72 -40 64 Z' fill='%s' stroke='#3b2a24' stroke-width='2.5'/>"
+              "<path d='M -40 -92 q 40 -8 80 0 M -30 -80 q 30 -6 60 0' stroke='#b07a58' stroke-width='3' fill='none' opacity='.6'/>") % c["hair"]
+    if p.get("pale"):   # face drains of colour
+        s += "<path d='M -104 -40 C -106 -128 106 -128 104 -40 L 100 30 C 92 92 42 126 0 134 C -42 126 -92 92 -100 30 Z' fill='#cfe0ff' opacity='%.2f'/>" % (.55 * p["pale"])
+        s += "".join("<line x1='%d' y1='-70' x2='%d' y2='-30' stroke='#5b6aa8' stroke-width='5' opacity='.8'/>" % (x, x) for x in (-80, -62, -44, -26, 26, 44, 62, 80))
     if p["droop"]:      # gloomy vertical lines on the forehead
         s += "".join("<line x1='%d' y1='-50' x2='%d' y2='-26' stroke='#5b6aa8' stroke-width='4' opacity='.7'/>" % (x, x) for x in (-70, -56, -42, 42, 56, 70))
     return s
@@ -238,13 +251,16 @@ def env_of(path, n):
 
 
 def plan():
-    t, evs = 0.2, []
+    t, evs, rec = 0.2, [], None
     for L in EP:
+        if L.get("outro") and rec is None:
+            rec = dict(shot="recap", st=t, d=5.5); evs.append(rec); t += 5.5
         d = L.get("dur") or (wave.open(os.path.join(V, L["v"] + ".wav")).getnframes() / SR + L.get("gap", 0.45))
         d += L.get("post", 0)
         evs.append(dict(L, st=t, d=d)); t += d
-    rec = dict(shot="recap", st=t, d=5.5); evs.append(rec)
-    return evs, t + 5.7
+    if rec is None:
+        rec = dict(shot="recap", st=t, d=5.5); evs.append(rec); t += 5.5
+    return evs, t + .2
 
 
 def params(ev, who, t, env, i):
@@ -303,6 +319,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
         z0, z1 = ev["zoom"]; k2 = min(1, lt / .35)
         zoom = z0 + (z1 - z0) * (1 - (1 - k2) ** 3)
     sway = math.sin(t * 1.9) * 5 if ev.get("sway", SWAY) else 0
+    if ev.get("quake"):         # camera shake that dies out
+        sway += ev["quake"] * 26 * math.sin(t * 70) * math.exp(-lt * 3.5)
     if ev["shot"] == "moon":
         body += "<div class='band'><img src='file://%s' style='transform:scale(%.3f)'><div class='cap'>%s</div></div>" % (bgs["moon"], 1 + .04 * lt, ev["mm"])
     else:
@@ -311,6 +329,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             pr, pm = params(ev, "rio", t, env, i), params(ev, "mio", t, env, i)
             if FULL:
                 xs = {"rio": 350, "mio": 730}; ys, sc = FULL_FIT
+                xs.update(ev.get("pos", {}))
                 for who, (x0, dur0) in ev.get("enter", {}).items():     # walk in from x0
                     k3 = min(1, lt / dur0); xs[who] = x0 + (xs[who] - x0) * (1 - (1 - k3) ** 2)
                     if k3 < 1:
@@ -322,6 +341,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                 chars = char(P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) + char(P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
             else:
                 chars = char(P.RIO, 330, 250, .95, pr, t, po.get("rio", "")) + char(P.MIO, 750, 262, .92, pm, t, po.get("mio", ""))
+        elif ev["shot"] == "dad":
+            chars = char(DAD, 540, 300, 1.3, params(ev, "dad", t, env, i), t, ev.get("pose", {}).get("dad", ""))
         elif ev["shot"] == "rio":
             chars = char(P.RIO, 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
         else:
@@ -343,7 +364,14 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             chars += tb
         svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='608' viewBox='0 0 1080 608'>%s"
                "<g transform='translate(%.1f 0) translate(540 304) scale(%.4f) translate(-540 -304)'>%s</g></svg>" % (P.DEFS + FB.PAT, sway, zoom, chars))
-        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, svg)
+        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, svg,
+            "<div style='position:absolute;inset:0;background:#0a1238;opacity:%.2f'></div>" % ev["dark"] if ev.get("dark") else "")
+    if ev.get("follow"):
+        pz = 1 + .06 * abs(math.sin(t * 5))
+        body += ("<div style='position:absolute;left:0;right:0;top:1470px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);"
+                 "background:#fe2c55;color:#fff;border-radius:60px;padding:22px 56px;font-family:Round;font-size:58px;box-shadow:0 8px 0 #b81e3d'>"
+                 "＋ Follow　Learn with Rio ♡</span><div style='font-size:90px;margin-top:-10px;transform:translate(%dpx,%dpx)'>👆</div></div>") % (
+            pz, 170, int(-14 * abs(math.sin(t * 5))))
     if ev.get("jp") and lt <= ev["d"]:
         n = len(re.sub(r"《.+?》|[\[\]]", "", ev["jp"]))
         px = 66 if n <= 15 else max(int(66 * 15 / n), 42)
@@ -355,6 +383,15 @@ def sfx(kind):
     n = int(SR * 1.6); t = np.arange(n) / SR; x = np.zeros(n, np.float32)
     if kind == "don":
         x += (np.sin(2 * np.pi * 55 * t) * np.exp(-t * 5) * .8 + np.sin(2 * np.pi * np.cumsum(520 * np.exp(-t * 2.2)) / SR) * np.exp(-t * 3) * .25).astype(np.float32)
+    elif kind == "gata":    # something knocks over in the dark: thump + rattle
+        x += (np.sin(2 * np.pi * 70 * t) * np.exp(-t * 9) * .9).astype(np.float32)
+        rng = np.random.default_rng(9)
+        for k in range(6):
+            st2 = .05 + k * .045 + rng.random() * .02; m = t >= st2; tt = t[m] - st2
+            x[m] += (rng.standard_normal(m.sum()) * np.exp(-tt * 60) * .35).astype(np.float32)
+    elif kind == "boing":   # comic spring
+        f = 180 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 3)
+        x += (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.5) * .35).astype(np.float32)
     elif kind == "twinkle":
         for k, f in enumerate((1568, 2093, 2637, 3136)):
             m = t >= k * .12; tt = t[m] - k * .12
@@ -409,7 +446,7 @@ async def shoot(evs, total, env, bgs, tmp):
 def main():
     evs, total = plan()
     n = int(total * FPS) + 2
-    env = {"rio": np.zeros(n), "mio": np.zeros(n)}
+    env = {"rio": np.zeros(n), "mio": np.zeros(n), "dad": np.zeros(n)}
     y = np.zeros(int(total * SR) + SR, np.float32); vm = np.zeros_like(y)
     for e in evs:
         if e.get("v"):
@@ -420,12 +457,24 @@ def main():
             y[s:s + m] += x[:m] * e.get("gain", 1.0) * (.85 if e.get("inner") else 1.0); vm[s:s + m] = 1
         if e.get("sfx"):
             z = sfx(e["sfx"]) * e.get("sfxv", 1); s = int((e["st"] + e.get("sfxat", 0)) * SR); m = min(len(z), len(y) - s); y[s:s + m] += z[:m]
+    if AMB == "wind":           # night wind outside the window
+        rng = np.random.default_rng(5); wn = rng.standard_normal(len(y)).astype(np.float32)
+        wn = np.convolve(wn, np.ones(60) / 60, "same")
+        tt = np.arange(len(y)) / SR
+        y += wn * (.5 + .5 * np.sin(tt * .7) * np.sin(tt * .23 + 1)) * .5
     if AMB == "train":
         y += train_amb(len(y)) * .5
     # music bed (CC BY Kevin MacLeod), ducked under voices
     mus = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, MUSIC), "-t", "%.2f" % total,
                           "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     mus = np.frombuffer(mus, np.float32).copy()[:len(y)]
+    gate = np.ones(len(mus), np.float32)
+    for e in evs:
+        if e.get("musicoff"):
+            a0, a1 = int(e["st"] * SR), int((e["st"] + e["musicoff"]) * SR)
+            gate[a0:a1] = 0
+    gate = np.convolve(gate, np.ones(int(.06 * SR)) / int(.06 * SR), "same").astype(np.float32)
+    mus = mus * gate
     duck = 1 - .55 * np.convolve(vm[:len(mus)], np.ones(SR // 4) / (SR // 4), "same")
     fade = np.minimum(1, np.arange(len(mus)) / SR) * np.minimum(1, (len(mus) - np.arange(len(mus))) / (1.5 * SR))
     y[:len(mus)] += mus * .09 * duck * fade

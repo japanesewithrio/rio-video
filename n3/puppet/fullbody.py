@@ -88,11 +88,12 @@ def outfit(c, style, t, arms=(True, True)):
         s += "<path d='M -120 480 C -124 300 -100 182 -40 160 L 40 160 C 100 182 124 300 120 480 Z' fill='#fbfaf5' %s/>" % LN
         s += "<path d='M -30 158 L -30 176 Q 0 186 30 176 L 30 158' fill='#fbfaf5' %s/>" % LN
         # navy taikpon jacket: short, open at the front, knot buttons on the edge
-        s += "<path d='M -146 488 C -150 300 -112 184 -46 166 L -24 182 L -30 488 Z' fill='#2c3550' %s/>" % LN
-        s += "<path d='M 146 488 C 150 300 112 184 46 166 L 24 182 L 30 488 Z' fill='#2c3550' %s/>" % LN
+        s += "<path d='M -146 488 C -150 300 -112 184 -46 166 L -24 182 L -30 488 Z' fill='%s' %s/>" % (c.get("jacket", "#2c3550"), LN)
+        s += "<path d='M 146 488 C 150 300 112 184 46 166 L 24 182 L 30 488 Z' fill='%s' %s/>" % (c.get("jacket", "#2c3550"), LN)
         for yy in (230, 285, 340, 395, 450):
             s += "<path d='M 24 %d q 10 -8 18 0 q -8 8 -18 0 Z' fill='#e8e2cf' %s stroke-width='1.5'/>" % (yy, LN)
-        s += (arm_down(c, -1, "#2c3550", t) if arms[0] else '') + (arm_down(c, 1, "#2c3550", t) if arms[1] else '')
+        jc = c.get("jacket", "#2c3550")
+        s += (arm_down(c, -1, jc, t) if arms[0] else '') + (arm_down(c, 1, jc, t) if arms[1] else '')
     elif style == "myanmar" and k == "mio":
         # htamein: wrap skirt with black waistband, the overlapping front edge and a short train
         s += "<path d='M -100 420 L 100 420 L 132 1012 L -150 1012 Z' fill='url(#acheik)' %s/>" % LN
