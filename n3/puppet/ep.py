@@ -63,7 +63,7 @@ RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thu
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
-GRAN = dict(P.MIO, skin="#f3d3bf", shade="#e2b9a3", hair="#c9c9d2", hair2="#e6e6ee", brow="#8a8a92", cloth="#cfe3d4", cloth2="#a8c4b0", gran=True)
+GRAN = dict(P.MIO, skin="#f3d3bf", shade="#e2b9a3", hair="#c9c9d2", hair2="#e6e6ee", brow="#8a8a92", cloth="#cfe3d4", cloth2="#a8c4b0", blouse="#c9bfe6", gran=True)
 DAD = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#6d6d73", hair2="#9a9aa2", brow="#4a4a50", jacket="#6b4f3a", dad=True)
 SLEEVE = {("rio", "myanmar"): "#2c3550", ("mio", "myanmar"): "#f7c6d0"}
 def arm(c, sh, el, hd, front=False, fist=None, osc=0):
@@ -190,7 +190,13 @@ def mouth(openv, wide, smile, c, wavy=0):
 
 
 def head(c, p):
+    if c.get("gran"):     # short grey hair (not Mio's long hair) + a bun
+        c = dict(c, kind="rio")
     s = P.head(c, p)
+    if c.get("gran"):
+        s = ("<circle cx='0' cy='-140' r='40' fill='%s' stroke='#3b2a24' stroke-width='3.5'/>"
+             "<path d='M -22 -150 q 22 -14 44 0 M -26 -132 q 26 -14 52 0' stroke='#9a9aa4' stroke-width='3' fill='none'/>"
+             "<rect x='-30' y='-112' width='60' height='9' rx='4' fill='#b54a62'/>") % c["hair"] + s
     # re-draw eyes with look-up, and mouth variants, by replacing the generated pieces
     s = s.replace(_eye(-50, -1, c, p["eye"], p["happy"], p["look"]), eye(-50, -1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))
     s = s.replace(_eye(50, 1, c, p["eye"], p["happy"], p["look"]), eye(50, 1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))

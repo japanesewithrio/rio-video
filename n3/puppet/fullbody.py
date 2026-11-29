@@ -102,11 +102,11 @@ def outfit(c, style, t, arms=(True, True)):
         for side in (-1, 1):
             s += "<ellipse cx='%d' cy='1020' rx='40' ry='14' fill='#2a2228' %s/>" % (45 * side, LN)
         # fitted ingyi blouse with side fastening (rin-bon), slim sleeves
-        s += "<path d='M -116 424 C -122 290 -98 182 -40 160 L 40 160 C 98 182 122 290 116 424 Z' fill='#f7c6d0' %s/>" % LN
+        s += "<path d='M -116 424 C -122 290 -98 182 -40 160 L 40 160 C 98 182 122 290 116 424 Z' fill='%s' %s/>" % (c.get("blouse", "#f7c6d0"), LN)
         s += "<path d='M -40 165 C 0 200 50 250 66 300 L 80 424' fill='none' stroke='#c47b90' stroke-width='4'/>"
         for yy, xx in ((212, 16), (252, 44), (292, 64), (340, 72)):
             s += "<circle cx='%d' cy='%d' r='6' fill='#f2d27a' %s stroke-width='2'/>" % (xx, yy, LN)
-        s += (arm_down(c, -1, "#f7c6d0", t) if arms[0] else '') + (arm_down(c, 1, "#f7c6d0", t) if arms[1] else '')
+        s += (arm_down(c, -1, c.get("blouse", "#f7c6d0"), t) if arms[0] else '') + (arm_down(c, 1, c.get("blouse", "#f7c6d0"), t) if arms[1] else '')
     s += "<rect x='-34' y='110' width='68' height='60' fill='%s' %s/>" % (c["skin"], LN)    # neck
     return s
 

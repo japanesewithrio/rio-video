@@ -55,12 +55,13 @@
  },
  {
   "out": "t12_07.wav",
-  "model": "コハク",
+  "model": "morioki",
   "style": "ノーマル",
   "text": "あら、ちょっと！ このゴミ、今日じゃないですよ。",
   "into": 1.1,
-  "pitch": -0.09,
-  "speed": 0.93
+  "pitch": -0.05,
+  "speed": 0.92,
+  "force": true
  },
  {
   "out": "t12_08.wav",
@@ -73,21 +74,23 @@
  },
  {
   "out": "t12_09.wav",
-  "model": "コハク",
+  "model": "morioki",
   "style": "ノーマル",
   "text": "今日は、燃えるゴミの日です。これは、プラスチックですよ。",
   "into": 1.1,
-  "pitch": -0.09,
-  "speed": 0.93
+  "pitch": -0.05,
+  "speed": 0.92,
+  "force": true
  },
  {
   "out": "t12_10.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "あっ……。すみません！ 間違えました！",
+  "text": "すみません！ 間違えました！",
   "into": 1.2,
   "pitch": 0,
-  "speed": 1.0
+  "speed": 1.0,
+  "force": true
  },
  {
   "out": "t12_11.wav",
@@ -163,12 +166,13 @@
  },
  {
   "out": "t12_19.wav",
-  "model": "コハク",
+  "model": "morioki",
   "style": "ノーマル",
   "text": "あら、今日は、ちゃんと分けましたね！",
   "into": 1.1,
-  "pitch": -0.09,
-  "speed": 0.93
+  "pitch": -0.05,
+  "speed": 0.92,
+  "force": true
  },
  {
   "out": "t12_20.wav",
@@ -181,12 +185,13 @@
  },
  {
   "out": "t12_21.wav",
-  "model": "コハク",
+  "model": "morioki",
   "style": "ノーマル",
   "text": "でも、今日は、ゴミの回収日じゃないですよ。",
   "into": 1.1,
-  "pitch": -0.09,
-  "speed": 0.93
+  "pitch": -0.05,
+  "speed": 0.92,
+  "force": true
  },
  {
   "out": "t12_22.wav",
