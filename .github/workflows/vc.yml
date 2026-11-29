@@ -1,0 +1,26 @@
+name: vc
+on:
+  push:
+    paths: ["n3/vc/trigger.txt"]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: decrypt voice reference
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+        run: |
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in n3/key/priv.enc -out /tmp/priv.pem -pass env:TG_TOKEN
+          K=$(openssl pkeyutl -decrypt -inkey /tmp/priv.pem -pkeyopt rsa_padding_mode:oaep -in n3/vc/ref.key)
+          K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 100000 -in n3/vc/ref.enc -out /tmp/ref.wav -pass env:K
+          rm /tmp/priv.pem; ls -la /tmp/ref.wav
+      - run: pip install -q gradio_client && python -u n3/vc/run.py
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      - run: |
+          git config user.name rio-bot; git config user.email rio-bot@users.noreply.github.com
+          git add n3/vc && git commit -qm "vc [skip ci]" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done || echo nothing
