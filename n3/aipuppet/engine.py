@@ -28,11 +28,11 @@ async def make_assets(S, tmp, lines):
     from playwright.async_api import async_playwright
     css = f"@font-face{{font-family:Round;src:url('file://{FONTS}/MPLUSRounded1c-Bold.ttf')}}@font-face{{font-family:My;src:url('file://{FONTS}/NotoSansMyanmar.ttf')}}body{{margin:0;background:transparent;font-family:Round,My}}"
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": W, "height": 360}, device_scale_factor=2)
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": W, "height": 450}, device_scale_factor=2)
         for i, L in enumerate(lines):
             tag = {"rio": "#3b6fd8", "mio": "#e0607e", "clerk": "#2aa84a"}[L["who"]]; nm = {"rio": "Rio", "mio": "Mio", "clerk": "店員"}[L["who"]]
             sz = 62 if L["n"] <= 13 else 52
-            html = (f"<div style='position:relative;width:1080px;height:360px;background:{'linear-gradient(#000c 55%,#0000)' if getattr(S, 'SUB_TOP', 0) else 'linear-gradient(#0000,#000b 45%)'};'><div style='position:absolute;left:0;right:0;top:{40 if getattr(S, 'SUB_TOP', 0) else 70}px;text-align:center;color:#fff;padding:0 50px;text-shadow:0 3px 10px #000,0 0 5px #000'>"
+            html = (f"<div style='position:relative;width:1080px;height:450px;background:{'linear-gradient(#000c 55%,#0000)' if getattr(S, 'SUB_TOP', 0) else 'linear-gradient(#0000,#000b 45%)'};'><div style='position:absolute;left:0;right:0;top:{40 if getattr(S, 'SUB_TOP', 0) else 70}px;text-align:center;color:#fff;padding:0 50px;text-shadow:0 3px 10px #000,0 0 5px #000'>"
                     f"<span style='background:{tag};border-radius:14px;padding:2px 22px;font-size:34px'>{nm}</span>"
                     f"<div style='font-family:My;font-size:42px;color:#ffe08a;margin-top:10px;line-height:1.4'>{L['mm']}</div><div style='font-size:{sz}px;line-height:1.5;margin-top:4px'>{L['jp']}</div></div></div>")
             await setc(pg, f"<html><head><style>{css}</style></head><body>{html}</body></html>"); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(150)
@@ -168,7 +168,7 @@ def main(modname):
             q = min(1, (tt - rec["st"]) / .35); rr = recap.copy(); rr.putalpha(rr.getchannel("A").point(lambda v: int(v * q))); fr.alpha_composite(rr, (50, 330 + int((1 - q) * -60)))
         elif cur:
             bx = subs[cur["id"]].copy(); q = max(0, min(1, (tt - cur["st"] - .05) / .3)); bx.putalpha(bx.getchannel("A").point(lambda v: int(v * q))); fr.alpha_composite(bx, (0, S.SUB_Y))
-            if cur.get("follow"): s2 = 1 + .05 * np.sin(tt * 8); fw = follow.resize((int(follow.width * s2), int(follow.height * s2))); fr.alpha_composite(fw, (20, S.SUB_Y + 300))
+            if cur.get("follow"): s2 = 1 + .05 * np.sin(tt * 8); fw = follow.resize((int(follow.width * s2), int(follow.height * s2))); fr.alpha_composite(fw, (20, S.SUB_Y + 470))
         if still: fr.convert('RGB').save('/tmp/mk2/still.png'); pr.stdin.close(); pr.wait(); return
         pr.stdin.write(fr.convert("RGB").tobytes())
     pr.stdin.close(); pr.wait(); print(out, "%.1fs" % total)
