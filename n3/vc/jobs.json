@@ -1,1 +1,1 @@
-[{"src":"t13_02","out":"y13_02.wav"},{"src":"t13_03","out":"y13_03.wav"},{"src":"t13_26","out":"y13_26.wav"}]
+[{"src":"t13_02","out":"z13_02.wav","steps":50},{"src":"t13_03","out":"z13_03.wav","steps":50},{"src":"t13_02","out":"f13_02.wav","steps":50,"f0":true},{"src":"t13_03","out":"f13_03.wav","steps":50,"f0":true}]

@@ -12,7 +12,7 @@ for j in jobs:
     for a in range(4):
         try:
             res = cl.predict(source_audio_path=handle_file(os.path.join(G, j["src"] + ".wav")), target_audio_path=handle_file("/tmp/ref.wav"),
-                             diffusion_steps=j.get("steps", 30), length_adjust=1.0, inference_cfg_rate=0.7, f0_condition=False,
+                             diffusion_steps=j.get("steps", 30), length_adjust=1.0, inference_cfg_rate=j.get("cfg", 0.7), f0_condition=j.get("f0", False),
                              auto_f0_adjust=True, pitch_shift=j.get("pitch", 0), api_name="/predict_1")
             p = res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res
             p = p[1] if isinstance(p, (list, tuple)) else p
