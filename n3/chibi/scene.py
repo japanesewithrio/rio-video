@@ -61,6 +61,18 @@ def bg_html():
     return css, hud
 
 
+import tempfile as _tf
+_N = [0]
+
+
+async def setc(pg, html):
+    _N[0] += 1; p = os.path.join(_tf.gettempdir(), 'chibi_%d.html' % _N[0]); open(p, 'w').write(html); await pg.goto('file://' + p)
+
+
+def half(p):
+    im = Image.open(p); im.resize((im.width // 2, im.height // 2), Image.LANCZOS).save(p)
+
+
 async def make_assets(S, tmp, lines):
     from playwright.async_api import async_playwright
     css, hud = bg_html()
@@ -70,36 +82,39 @@ async def make_assets(S, tmp, lines):
         html = (f"<html><head><style>{css}body{{margin:0;width:1080px;height:1920px;background:#111;position:relative;overflow:hidden}}</style></head><body>"
                 f"<div style='position:absolute;top:44px;left:0;right:0;text-align:center;font-family:Round;color:#fff;font-size:50px'>🏪 {S.TITLE} <span style='color:#ffe08a'>Rio &amp; Mio</span></div>"
                 f"{hud.replace('{n}', str(S.WORDS))}<svg style='position:absolute;left:0;top:300px' width='1080' height='1000' viewBox='0 0 1080 1000'>{indoor()}</svg></body></html>")
-        await pg.set_content(html); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
+        await setc(pg, html); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=os.path.join(tmp, "bg.png"))
         # sprites (transparent)
         pg2 = await b.new_page(viewport={"width": 300, "height": 340}, device_scale_factor=2.2)
         for kind in ("rio", "mio", "clerk"):
             for step in (7, -7):
                 for mouth in (0, 1):
-                    await pg2.set_content(f"<body style='margin:0;background:transparent'>{sprite_svg(kind, step, mouth)}</body>")
+                    await setc(pg2, f"<body style='margin:0;background:transparent'>{sprite_svg(kind, step, mouth)}</body>")
                     await pg2.screenshot(path=os.path.join(tmp, f"{kind}_{step}_{mouth}.png"), omit_background=True)
         # dialog boxes
-        pg3 = await b.new_page(viewport={"width": W, "height": 420})
+        pg3 = await b.new_page(viewport={"width": W, "height": 420}, device_scale_factor=2)
         for i, L in enumerate(lines):
             jp = L["jp"]; sz = 64 if L["n"] <= 15 else 52
             box = (f"<div style='position:absolute;left:36px;right:36px;top:50px;height:340px;background:#14224f;border:10px solid #fff;border-radius:28px;box-shadow:0 0 0 6px #14224f,0 14px 0 6px #0a1230;padding:30px 40px;box-sizing:border-box'>"
                    f"<div style='position:absolute;left:30px;top:-34px;background:{TAG[L['who']]};color:#fff;border-radius:16px;padding:6px 30px;font-family:Round,My;font-size:40px;border:6px solid #fff'>{NAME[L['who']]}</div>"
-                   f"<div style='font-family:My;color:#ffe08a;font-size:46px;margin-top:10px;line-height:1.5'>{L['mm']}</div>"
+                   f"<div style='font-family:My;color:#ffe08a;font-size:50px;margin-top:8px;line-height:1.45;-webkit-text-stroke:1.2px #ffe08a'>{L['mm']}</div>"
                    f"<div style='font-family:Round,My;color:#fff;font-size:{sz}px;margin-top:12px;line-height:1.6'>{jp}</div></div>")
-            await pg3.set_content(f"<html><head><style>{css}body{{margin:0;background:transparent}}</style></head><body>{box}</body></html>")
+            await setc(pg3, f"<html><head><style>{css}body{{margin:0;background:transparent}}</style></head><body>{box}</body></html>")
             await pg3.evaluate("document.fonts.ready"); await pg3.wait_for_timeout(150)
-            await pg3.screenshot(path=os.path.join(tmp, f"box{i}.png"), omit_background=True)
+            await pg3.screenshot(path=os.path.join(tmp, f"box{i}.png"), omit_background=True); half(os.path.join(tmp, f"box{i}.png"))
+            st = await pg3.add_style_tag(content="body > div > div:nth-child(n+2){color:transparent!important} span{background:transparent!important} rt{color:transparent!important}")
+            await pg3.screenshot(path=os.path.join(tmp, f"boxe{i}.png"), omit_background=True); half(os.path.join(tmp, f"boxe{i}.png"))
+            await pg3.evaluate("document.querySelectorAll('style').forEach((e,i)=>{if(i>0)e.remove()})")
         # popups (emoji / text bubbles), recap card, follow banner
-        pg4 = await b.new_page(viewport={"width": W, "height": 800})
+        pg4 = await b.new_page(viewport={"width": W, "height": 800}, device_scale_factor=2)
         async def shot(name, inner, w, h):
             await pg4.set_viewport_size({"width": w, "height": h})
-            await pg4.set_content(f"<html><head><style>{css}body{{margin:0;background:transparent}}</style></head><body>{inner}</body></html>")
+            await setc(pg4, f"<html><head><style>{css}body{{margin:0;background:transparent}}</style></head><body>{inner}</body></html>")
             await pg4.evaluate("document.fonts.ready"); await pg4.wait_for_timeout(120)
-            await pg4.screenshot(path=os.path.join(tmp, name + ".png"), omit_background=True)
+            await pg4.screenshot(path=os.path.join(tmp, name + ".png"), omit_background=True); half(os.path.join(tmp, name + ".png"))
         for nm, t in S.ICONS.items():
             await shot("ic_" + nm, f"<div style='width:200px;height:200px;border-radius:100px;background:#fff;border:8px solid #3b2a24;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:100px;font-family:Round'>{t}</div>", 200, 200)
-        rows = "".join(f"<div style='display:flex;align-items:center;gap:24px;margin:18px 0'><div style='background:#3fbf7f;color:#fff;border-radius:18px;padding:8px 24px;font-family:Round,My;font-size:52px;white-space:nowrap'>{a}</div><div style='font-family:My;color:#ffe08a;font-size:42px'>{m}</div></div>" for a, m in S.RECAP)
+        rows = "".join(f"<div style='display:flex;align-items:center;gap:24px;margin:18px 0'><div style='background:#3fbf7f;color:#fff;border-radius:18px;padding:8px 24px;font-family:Round,My;font-size:52px;white-space:nowrap'>{a}</div><div style='font-family:My;color:#ffe08a;font-size:46px;-webkit-text-stroke:1.2px #ffe08a'>{m}</div></div>" for a, m in S.RECAP)
         await shot("recap", f"<div style='margin:20px;width:940px;border:10px solid #fff;border-radius:34px;background:#14224f;padding:30px 40px;box-sizing:border-box;box-shadow:0 14px 0 4px #0a1230'><div style='font-family:Round,My;color:#fff;font-size:56px;text-align:center'>⭐ きょうの ことば</div>{rows}</div>", 980, 150 + 120 * len(S.RECAP))
         await shot("follow", "<div style='margin:10px;background:#fe2c55;color:#fff;border:8px solid #fff;border-radius:60px;padding:22px 60px;font-family:Round;font-size:64px;white-space:nowrap;box-shadow:0 10px 0 #a01a38'>＋ フォロー　Learn with Rio ♡</div>", 960, 170)
         await b.close()
@@ -213,7 +228,7 @@ def main(modname):
                 q = max(0, min(1, q)); r = bx.copy(); arr = np.array(r)
                 cut1 = int(arr.shape[1] * min(1, q * 2)); cut2 = int(arr.shape[1] * max(0, q * 2 - 1))
                 if q < 1:
-                    arr[95:200, cut1:, :] = 0; arr[200:, cut2:, :] = 0
+                    arr[95:210, cut1:, :] = 0; arr[210:, cut2:, :] = 0
                     if q <= .0: arr[:, :, :] = 0
                     r = Image.fromarray(arr)
                 fr.alpha_composite(r, (0, 1330 + int((1 - min(1, (tt - cur["st"]) / .2 + .0)) * 40) if tt - cur["st"] < .2 else 1330))
