@@ -134,6 +134,8 @@ DEFS = """<defs>
 def rms_env(path, n):
     w = wave.open(path); sr = w.getframerate()
     x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+    if sr != 24000:   # engine output is 44.1 kHz now; the mixer works at 24 kHz
+        x = np.interp(np.arange(0, len(x), sr / 24000), np.arange(len(x)), x).astype(np.float32); sr = 24000
     hop = sr // FPS
     e = np.array([np.sqrt(np.mean(x[i * hop:(i + 1) * hop] ** 2)) if i * hop < len(x) else 0 for i in range(n)])
     e = e / (np.percentile(e[e > 0], 95) + 1e-6) if (e > 0).any() else e

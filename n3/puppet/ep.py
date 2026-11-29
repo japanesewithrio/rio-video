@@ -245,6 +245,10 @@ def ruby(s):
     return re.sub(r"\[(.+?)\]", r"<span class='pill'>\1</span>", s)
 
 
+def _dur(path):
+    w = wave.open(path); return w.getnframes() / w.getframerate()
+
+
 def env_of(path, n):
     e, x, sr = P.rms_env(path, n)
     return e, x
@@ -255,7 +259,7 @@ def plan():
     for L in EP:
         if L.get("outro") and rec is None:
             rec = dict(shot="recap", st=t, d=5.5); evs.append(rec); t += 5.5
-        d = L.get("dur") or (wave.open(os.path.join(V, L["v"] + ".wav")).getnframes() / SR + L.get("gap", 0.45))
+        d = L.get("dur") or (_dur(os.path.join(V, L["v"] + ".wav")) + L.get("gap", 0.45))
         d += L.get("post", 0)
         evs.append(dict(L, st=t, d=d)); t += d
     if rec is None:
