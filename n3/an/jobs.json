@@ -1,0 +1,17 @@
+[
+ {
+  "out": "ye_a",
+  "ref": "ye",
+  "prompt": "Turn this photo into a Japanese anime character illustration, clean modern slice-of-life TV anime style, crisp line art, cel shading, soft warm colors. Keep his center-parted shoulder-length layered black hair with strands falling over the forehead, his face shape and calm eyes, young Asian man about 20. Light grey button shirt over a white t-shirt, friendly slight smile, upper body, front view, plain white background."
+ },
+ {
+  "out": "ye_b",
+  "ref": "ye",
+  "prompt": "Turn this photo into a Japanese anime character illustration, clean modern slice-of-life TV anime style, crisp line art, cel shading, soft warm colors. Keep his center-parted shoulder-length layered black hair with strands falling over the forehead, his face shape and calm eyes, young Asian man about 20. Light grey hoodie, gentle warm smile looking at the viewer, upper body, plain white background."
+ },
+ {
+  "out": "ye_c",
+  "ref": "ye",
+  "prompt": "Turn this photo into a Japanese anime character illustration, clean modern slice-of-life TV anime style, crisp line art, cel shading, soft warm colors. Keep his center-parted shoulder-length layered black hair with strands falling over the forehead, his face shape and calm eyes, young Asian man about 20. Cool calm expression, grey shirt, upper body, soft pastel background, anime key visual quality."
+ }
+]
