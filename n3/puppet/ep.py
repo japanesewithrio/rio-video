@@ -316,7 +316,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
 .band svg{position:absolute;left:0;top:0}
 .hook{position:absolute;top:190px;left:40px;right:40px;text-align:center;font-family:My,Round;color:#fff;font-size:46px;line-height:1.5}
 .ep{display:inline-block;background:#e0607e;color:#fff;border-radius:14px;padding:2px 18px;font-family:Round;font-size:34px;margin-bottom:10px}
-.ej{position:absolute;left:30px;right:30px;top:1218px;text-align:center}
+.ej{position:absolute;left:70px;right:90px;top:1218px;text-align:center}
 .m2{font-family:My;font-size:42px;color:#fff;line-height:1.6;text-shadow:0 0 6px #000,2px 2px 0 #000}
 .j2{font-family:Round,My;color:#fff;line-height:1.45;margin-top:18px;-webkit-text-stroke:10px #000;paint-order:stroke fill}
 .j2 rt{font-size:.45em;color:#ffe08a;-webkit-text-stroke:5px #000}
