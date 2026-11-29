@@ -137,12 +137,12 @@ def arms(c, pose, t):
         return a + "<rect x='%d' y='120' width='46' height='82' rx='9' fill='#ff7aa8' %s stroke-width='3'/>" % (58 + o2, LN) + \
             "<circle cx='%d' cy='190' r='27' fill='%s' %s stroke-width='3.5'/>" % (80 + o2, c["skin"], LN)
     if pose in ("bag", "bags"):   # garbage bag(s) in the right hand
-        a = arm(c, (150, 230), (215, 310), (175, 400))
+        a = arm(c, (150, 230), (225, 200), (190, 150))
         bg = lambda x, y, col: ("<path d='M %d %d c -46 -4 -62 70 -42 110 c 18 30 84 30 100 0 c 20 -40 2 -108 -38 -112 l 6 -22 l -22 8 l 6 16 Z' fill='%s' fill-opacity='.85' %s stroke-width='3'/>" % (x, y, col, LN))
-        out = a + bg(175, 410, "#e9ecf4")
+        out = a + bg(190, 165, "#e9ecf4")
         if pose == "bags":
-            out = bg(120, 430, "#f4e9a8") + out + bg(235, 440, "#a9c6ee")
-        return out + "<circle cx='175' cy='400' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
+            out = bg(130, 185, "#f4e9a8") + out + bg(250, 190, "#a9c6ee")
+        return out + "<circle cx='190' cy='150' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
     if pose == "belly":        # both hands on the tummy
         o3 = math.sin(t * 8) * 6
         return arm(c, (-150, 230), (-170, 340), (-55, 330 + o3)) + arm(c, (150, 230), (170, 340), (55, 330 - o3))
