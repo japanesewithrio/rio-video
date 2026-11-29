@@ -2,8 +2,7 @@ name: steps
 on:
   # Normally started by the Make scenario "Rio ⓪" at 17:30 JST (workflow_dispatch). GitHub cron is often hours late,
   # so this one is only a backup (steps.py skips it outside 17-23 JST and when today's video is already posted).
-  schedule:
-    - cron: "40 10 * * *"
+  # (daily N3 grammar videos stopped 2026-11-29 by Ye; cron removed)
   push:
     paths: ["steps/trigger.txt"]
   workflow_dispatch:
