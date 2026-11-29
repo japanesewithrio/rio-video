@@ -64,6 +64,8 @@ BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_m
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
 GRAN = dict(P.MIO, skin="#f3d3bf", shade="#e2b9a3", hair="#c9c9d2", hair2="#e6e6ee", brow="#8a8a92", cloth="#cfe3d4", cloth2="#a8c4b0", blouse="#c9bfe6", gran=True)
+GIRL = dict(P.MIO, skin="#fbe3d2", shade="#f0c4ad", hair="#26222e", hair2="#4a4560", brow="#2a2330", cloth="#ffd9a0", cloth2="#e8bb78", style="casual", girl=True)
+RIO_DATE = dict(P.RIO, jacket="#8a2f3c")
 DAD = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#6d6d73", hair2="#9a9aa2", brow="#4a4a50", jacket="#6b4f3a", dad=True)
 SLEEVE = {("rio", "myanmar"): "#2c3550", ("mio", "myanmar"): "#f7c6d0"}
 def arm(c, sh, el, hd, front=False, fist=None, osc=0):
@@ -169,7 +171,7 @@ def arms(c, pose, t):
         return arm(c, (-150, 230), (-190, 300), (-24 - g, 150)) + arm(c, (150, 230), (190, 300), (24 + g, 150))
     return ""
 
-DEF = dict(shut=0, mouth=0, wide=.5, smile=.4, eye=1, happy=0, look=0, lookup=0, brow=0, worry=0, blush=0, nod=0, tilt=0,
+DEF = dict(tears=0, shut=0, mouth=0, wide=.5, smile=.4, eye=1, happy=0, look=0, lookup=0, brow=0, worry=0, blush=0, nod=0, tilt=0,
            sweat=0, wavy=0, droop=0, pale=0, bounce=0, shake=0, bow=0, spark=0, spin=0, hearts=0)
 
 
@@ -190,9 +192,13 @@ def mouth(openv, wide, smile, c, wavy=0):
 
 
 def head(c, p):
-    if c.get("gran"):     # short grey hair (not Mio's long hair) + a bun
+    if c.get("gran") or c.get("girl"):     # not Mio's long hair
         c = dict(c, kind="rio")
     s = P.head(c, p)
+    if c.get("girl"):    # black bob with two low pigtails, red ties, eyelashes
+        s = ("<path d='M -118 -40 C -150 40 -150 120 -128 190 C -112 196 -100 170 -104 130 L -104 10 Z' fill='%s' stroke='#3b2a24' stroke-width='3.5'/>"
+             "<path d='M 118 -40 C 150 40 150 120 128 190 C 112 196 100 170 104 130 L 104 10 Z' fill='%s' stroke='#3b2a24' stroke-width='3.5'/>"
+             "<circle cx='-112' cy='60' r='11' fill='#e0405a' stroke='#8a2030' stroke-width='3'/><circle cx='112' cy='60' r='11' fill='#e0405a' stroke='#8a2030' stroke-width='3'/>") % (c["hair"], c["hair"]) + s
     if c.get("gran"):
         s = ("<circle cx='0' cy='-140' r='40' fill='%s' stroke='#3b2a24' stroke-width='3.5'/>"
              "<path d='M -22 -150 q 22 -14 44 0 M -26 -132 q 26 -14 52 0' stroke='#9a9aa4' stroke-width='3' fill='none'/>"
@@ -201,8 +207,13 @@ def head(c, p):
     s = s.replace(_eye(-50, -1, c, p["eye"], p["happy"], p["look"]), eye(-50, -1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))
     s = s.replace(_eye(50, 1, c, p["eye"], p["happy"], p["look"]), eye(50, 1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))
     s = s.replace(_mouth(p["mouth"], p["wide"], p["smile"], c), mouth(p["mouth"], p["wide"], p["smile"], c, p["wavy"]))
-    if FULL and FULL.get(c["kind"]) == "myanmar" and c["kind"] == "mio" and not c.get("gran"):
+    if FULL and FULL.get(c["kind"]) == "myanmar" and c["kind"] == "mio" and not c.get("gran") and not c.get("girl"):
         s += FB.padauk(-88, -96)
+    if c.get("girl"):
+        s += ("<path d='M -80 -14 l -12 -8 M -76 -2 l -14 -2 M 80 -14 l 12 -8 M 76 -2 l 14 -2' stroke='#26222e' stroke-width='4' stroke-linecap='round'/>"
+              "<path d='M -30 -128 q 30 -20 60 0' stroke='#e0405a' stroke-width='9' fill='none' stroke-linecap='round'/>")
+    if p.get("tears"):
+        s += "".join("<path d='M %d 24 q -10 40 0 70 q 10 -30 0 -70 Z' fill='#8fd0ff' stroke='#4a9ad8' stroke-width='3' opacity='.9'/>" % x for x in (-62, 62))
     if c.get("gran"):   # wrinkles, soft cheeks, small round glasses
         s += ("<path d='M -86 -6 q -10 8 0 16 M 86 -6 q 10 8 0 16 M -70 70 q 8 6 18 2 M 70 70 q -8 6 -18 2' stroke='#b58f7c' stroke-width='3.5' fill='none' stroke-linecap='round'/>"
               "<circle cx='-50' cy='4' r='30' fill='none' stroke='#7a6a60' stroke-width='4'/><circle cx='50' cy='4' r='30' fill='none' stroke='#7a6a60' stroke-width='4'/>"
@@ -232,7 +243,7 @@ def char(c, x, y, sc, p, t, pose=""):
     if p.get("spin"):                      # twirl: squash horizontally through a half turn
         s += "<g transform='scale(%.3f 1)'>" % (math.cos(p["spin"] * math.pi * 2))
     if FULL:
-        st = FULL[c["kind"]]
+        st = c.get("style") or FULL[c["kind"]]
         walk = p.get("walk", 0)
         s += FB.outfit(c, st, t + walk, arms=(pose not in LEFT_ARM, pose not in RIGHT_ARM))
     else:
@@ -361,7 +372,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                     k4 = (lt - t0) / d0
                     if 0 <= k4 <= 1:
                         (pr if who == "rio" else pm)["spin"] = k4
-                chars = char(P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) + char(P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
+                chars = char(RIO_DATE if ev.get("date") else P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) + char(GIRL if ev.get("girl") else P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
             else:
                 chars = char(P.RIO, 330, 250, .95, pr, t, po.get("rio", "")) + char(P.MIO, 750, 262, .92, pm, t, po.get("mio", ""))
         elif ev["shot"] == "gran":
@@ -369,9 +380,9 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
         elif ev["shot"] == "dad":
             chars = char(DAD, 540, 300, 1.3, params(ev, "dad", t, env, i), t, ev.get("pose", {}).get("dad", ""))
         elif ev["shot"] == "rio":
-            chars = char(P.RIO, 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
+            chars = char(RIO_DATE if ev.get("date") else P.RIO, 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
         else:
-            chars = char(P.MIO, 540, 305, 1.27, params(ev, "mio", t, env, i), t, ev.get("pose", {}).get("mio", ""))
+            chars = char(GIRL if ev.get("girl") else P.MIO, 540, 305, 1.27, params(ev, "mio", t, env, i), t, ev.get("pose", {}).get("mio", ""))
         if TABLE:
             tb = ("<rect x='-60' y='520' width='1200' height='120' fill='#b9875a' stroke='#3b2a24' stroke-width='4'/>"
                   "<rect x='-60' y='512' width='1200' height='16' fill='#d6a674' stroke='#3b2a24' stroke-width='3'/>")
