@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scene as SC
 from scene import setc
 from parts import town, tile
-W, H, FPS, SR, GY = 1080, 1920, 30, 48000, 868
+W, H, FPS, SR, GY = 1080, 1920, 30, 48000, 828
 HERE, ROOT, V = SC.HERE, SC.ROOT, SC.V
 
 
@@ -40,7 +40,7 @@ async def make_assets2(S, tmp):
         b = await p.chromium.launch(); pg = await b.new_page(viewport={"width": W, "height": H})
         async def full(name, svg, omit=False, withbg=True):
             top = (f"<div style='position:absolute;top:44px;left:0;right:0;text-align:center;font-family:Round;color:#fff;font-size:50px'>🏪 {S.TITLE} <span style='color:#ffe08a'>Rio &amp; Mio</span></div>{hud.replace('{n}', str(S.WORDS))}") if withbg else ""
-            await setc(pg, f"<html><head><style>{css}body{{margin:0;width:1080px;height:1920px;background:{'transparent' if omit else '#111'};position:relative;overflow:hidden}}</style></head><body>{top}<svg style='position:absolute;left:0;top:300px' width='1080' height='1000' viewBox='0 0 1080 1000'>{svg}</svg></body></html>")
+            await setc(pg, f"<html><head><style>{css}body{{margin:0;width:1080px;height:1920px;background:{'transparent' if omit else '#111'};position:relative;overflow:hidden}}</style></head><body>{top}<svg style='position:absolute;left:0;top:{SC.SVG_TOP}px' width='1080' height='1000' viewBox='0 0 1080 1000'>{svg}</svg></body></html>")
             await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(300)
             await pg.screenshot(path=os.path.join(tmp, name), omit_background=omit)
         await full("bg_out.png", town()); await full("bg_in.png", indoor2()); await full("fg_in.png", counter_fg(), True, False)
@@ -160,7 +160,7 @@ def main(modname):
             bob = int(5 * np.sin(tt * 3 + {"rio": 0, "mio": 1.7, "clerk": 3.1}[k])); step = 7
             if walking: bob = -int(16 * abs(np.sin(tt * 8))); step = 7 if int(tt * 4.5) % 2 else -7
             sprite = spr[(k, step, mo, face[k])]; pos[k] = (x, GY + hop + bob)
-            fr.alpha_composite(sprite, (int(x) - 330, int(GY - 330 + hop + bob)))
+            fr.alpha_composite(sprite, (int(x) - sprite.width // 2, int(GY - 150 * SC.SCALE + hop + bob)))
         for it in items:
             if not (it["show"][0] <= tt < it["show"][1]) or sc != it.get("scene", "in"): continue
             pts = it["kf"]; res = []
@@ -178,20 +178,19 @@ def main(modname):
                 fr.alpha_composite(ic.resize((w, w)), (fx[3] - w // 2, fx[4] - w // 2))
         if cur and cur.get("icon") and cur["st"] + .2 <= tt < cur["st"] + cur["d"] + .6:
             ic = icons[cur["icon"]]; q = min(1, (tt - cur["st"] - .2) / .3); w = max(4, int(ic.width * q ** .5))
-            fr.alpha_composite(ic.resize((w, w)), (790 - w // 2, 560 - w // 2))
+            fr.alpha_composite(ic.resize((w, w)), (790 - w // 2, 520 - w // 2))
         if sp_now and sp_now.get("emo"):
-            ic = icons[sp_now["emo"]].resize((130, 130)); q = pos.get(sp_now["who"], (540, GY))[0]; fr.alpha_composite(ic, (int(q) + 120, 580 + int(8 * np.sin(tt * 10))))
+            ic = icons[sp_now["emo"]].resize((130, 130)); q = pos.get(sp_now["who"], (540, GY))[0]; fr.alpha_composite(ic, (int(q) + 120, 540 + int(8 * np.sin(tt * 10))))
         if rec:
             q = min(1, (tt - rec["st"]) / .35); yy = 360 + int((1 - q) * -60)
             rr = recap.copy(); rr.putalpha(rr.getchannel("A").point(lambda v: int(v * q))); fr.alpha_composite(rr, (50, yy))
         elif cur:
-            bx = boxes[cur["id"]]; q = max(0, min(1, (tt - cur["st"]) / .6)); arr = np.array(bx)
-            if q < 1:
-                arr[95:215, int(arr.shape[1] * min(1, q * 2)):, :] = 0; arr[215:, int(arr.shape[1] * max(0, q * 2 - 1)):, :] = 0
-            oy = 1330 + (int((1 - (tt - cur["st"]) / .2) * 40) if tt - cur["st"] < .2 else 0)
-            fr.alpha_composite(boxe[cur["id"]], (0, oy)); fr.alpha_composite(Image.fromarray(arr), (0, oy))
+            bx = boxes[cur["id"]].copy(); q = max(0, min(1, (tt - cur["st"] - .1) / .35))
+            bx.putalpha(bx.getchannel("A").point(lambda v: int(v * q)))
+            oy = 1280 + (int((1 - (tt - cur["st"]) / .2) * 40) if tt - cur["st"] < .2 else 0)
+            fr.alpha_composite(boxe[cur["id"]], (0, oy)); fr.alpha_composite(bx, (0, oy))
             if cur.get("follow"):
-                s2 = 1 + .05 * np.sin(tt * 8); fw = follow.resize((int(follow.width * s2), int(follow.height * s2))); fr.alpha_composite(fw, (60 - (fw.width - follow.width) // 2, 1160))
+                s2 = 1 + .05 * np.sin(tt * 8); fw = follow.resize((int(follow.width * s2), int(follow.height * s2))); fr.alpha_composite(fw, (20, 1175))
         pr.stdin.write(fr.convert("RGB").tobytes())
     pr.stdin.close(); pr.wait(); print(out, "%.1fs" % total)
 

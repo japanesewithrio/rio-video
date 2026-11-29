@@ -32,19 +32,19 @@ EP = [
 ]
 SWITCH = "B_door.s+0.8"
 TRACKS = {
-    "out": {"rio": [("0", -230), ("L1.e+0.2", 330), ("B_door.s", 330), ("B_door.s+0.8", 470)],
-            "mio": [("0", -430), ("L2.s", 600), ("B_door.s", 600), ("B_door.s+0.8", 505)]},
-    "in": {"rio": [("0", -230), ("B_in.s", -230), ("B_in.s+1.8", 330), ("B_pick.e", 330), ("B_walk.e", 190), ("B_out.s", 190), ("B_out.e", -300)],
-           "mio": [("0", -400), ("B_in.s", -400), ("B_in.s+1.9", 450), ("B_pick.e", 450), ("B_walk.e", 480), ("B_out.s", 480), ("B_out.e", -250)],
-           "clerk": [("0", 925)]},
+    "out": {"rio": [("0", -230), ("L1.e+0.2", 300), ("B_door.s", 300), ("B_door.s+0.8", 470)],
+            "mio": [("0", -430), ("L2.s", 590), ("B_door.s", 590), ("B_door.s+0.8", 505)]},
+    "in": {"rio": [("0", -230), ("B_in.s", -230), ("B_in.s+1.8", 300), ("B_pick.e", 300), ("B_walk.e", 160), ("B_out.s", 160), ("B_out.e", -300)],
+           "mio": [("0", -400), ("B_in.s", -400), ("B_in.s+1.9", 440), ("B_pick.e", 440), ("B_walk.e", 450), ("B_out.s", 450), ("B_out.e", -250)],
+           "clerk": [("0", 905)]},
 }
-HAND = ("mio", 125, 190)
+HAND = ("mio", 115, 170)
 ITEMS_ANIM = [
     dict(img="bento", scene="in", show=("B_pick.s", "B_bag.s+0.9"),
-         kf=[("B_pick.s", ("abs", 470, 600)), ("B_pick.s+0.8", HAND), ("L7.s+0.1", HAND), ("L7.s+0.8", ("abs", 830, 930)),
-             ("B_micro.s", ("abs", 830, 930)), ("B_micro.s+0.5", ("abs", 700, 930)), ("B_micro.s+1.5", ("abs", 700, 930)), ("B_micro.s+2.0", ("abs", 830, 930)), ("B_bag.s", ("abs", 830, 930))]),
+         kf=[("B_pick.s", ("abs", 440, 560)), ("B_pick.s+0.8", HAND), ("L7.s+0.1", HAND), ("L7.s+0.8", ("abs", 830, 890)),
+             ("B_micro.s", ("abs", 830, 890)), ("B_micro.s+0.5", ("abs", 715, 890)), ("B_micro.s+1.5", ("abs", 715, 890)), ("B_micro.s+2.0", ("abs", 830, 890)), ("B_bag.s", ("abs", 830, 890))]),
     dict(img="bag", scene="in", show=("B_bag.s", "99999"),
-         kf=[("B_bag.s", ("abs", 830, 930)), ("B_bag.s+1.0", HAND)]),
+         kf=[("B_bag.s", ("abs", 830, 890)), ("B_bag.s+1.0", HAND)]),
 ]
-FX = [("B_micro.s+1.55", 0.9, "chin", 706, 480)]
+FX = [("B_micro.s+1.55", 0.9, "chin", 716, 440)]
 SFX = [("B_door.s+0.5", "chime"), ("B_in.s", "chime"), ("B_micro.s+0.7", "beep"), ("B_micro.s+0.95", "beep"), ("B_micro.s+1.2", "beep"), ("B_micro.s+1.55", "ding"), ("B_bag.s+0.8", "pop")]

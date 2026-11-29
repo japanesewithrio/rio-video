@@ -7,6 +7,7 @@ from parts import chibi, tile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 V = os.path.join(ROOT, "n3", "gv", "out"); FONTS = os.path.join(ROOT, "fonts"); FPS = 30; SR = 48000
 W, H = 1080, 1920
+SCALE = 1.9; SVG_TOP = 260
 SMILE = "<path d='M -10 30 Q 0 40 10 30' fill='none' stroke='#3b2a24' stroke-width='4.5' stroke-linecap='round'/>"
 OPEN = "<ellipse cx='0' cy='35' rx='12' ry='13' fill='#8a2a2a' stroke='#3b2a24' stroke-width='4'/><ellipse cx='0' cy='41' rx='7' ry='5' fill='#e8737a'/>"
 TAG = {"rio": "#3b6fd8", "mio": "#e0607e", "clerk": "#2aa84a"}
@@ -81,24 +82,24 @@ async def make_assets(S, tmp, lines):
         pg = await b.new_page(viewport={"width": W, "height": H})
         html = (f"<html><head><style>{css}body{{margin:0;width:1080px;height:1920px;background:#111;position:relative;overflow:hidden}}</style></head><body>"
                 f"<div style='position:absolute;top:44px;left:0;right:0;text-align:center;font-family:Round;color:#fff;font-size:50px'>🏪 {S.TITLE} <span style='color:#ffe08a'>Rio &amp; Mio</span></div>"
-                f"{hud.replace('{n}', str(S.WORDS))}<svg style='position:absolute;left:0;top:300px' width='1080' height='1000' viewBox='0 0 1080 1000'>{indoor()}</svg></body></html>")
+                f"{hud.replace('{n}', str(S.WORDS))}<svg style='position:absolute;left:0;top:{SVG_TOP}px' width='1080' height='1000' viewBox='0 0 1080 1000'>{indoor()}</svg></body></html>")
         await setc(pg, html); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=os.path.join(tmp, "bg.png"))
         # sprites (transparent)
-        pg2 = await b.new_page(viewport={"width": 300, "height": 340}, device_scale_factor=2.2)
+        pg2 = await b.new_page(viewport={"width": 300, "height": 340}, device_scale_factor=SCALE)
         for kind in ("rio", "mio", "clerk"):
             for step in (7, -7):
                 for mouth in (0, 1):
                     await setc(pg2, f"<body style='margin:0;background:transparent'>{sprite_svg(kind, step, mouth)}</body>")
                     await pg2.screenshot(path=os.path.join(tmp, f"{kind}_{step}_{mouth}.png"), omit_background=True)
         # dialog boxes
-        pg3 = await b.new_page(viewport={"width": W, "height": 420}, device_scale_factor=2)
+        pg3 = await b.new_page(viewport={"width": W, "height": 450}, device_scale_factor=2)
         for i, L in enumerate(lines):
-            jp = L["jp"]; sz = 64 if L["n"] <= 15 else 52
-            box = (f"<div style='position:absolute;left:36px;right:36px;top:50px;height:340px;background:#14224f;border:10px solid #fff;border-radius:28px;box-shadow:0 0 0 6px #14224f,0 14px 0 6px #0a1230;padding:30px 40px;box-sizing:border-box'>"
+            jp = L["jp"]; sz = 62 if L["n"] <= 13 else 52
+            box = (f"<div style='position:absolute;left:36px;right:36px;top:50px;height:380px;background:#14224f;border:10px solid #fff;border-radius:28px;box-shadow:0 0 0 6px #14224f,0 14px 0 6px #0a1230;padding:30px 40px;box-sizing:border-box'>"
                    f"<div style='position:absolute;left:30px;top:-34px;background:{TAG[L['who']]};color:#fff;border-radius:16px;padding:6px 30px;font-family:Round,My;font-size:40px;border:6px solid #fff'>{NAME[L['who']]}</div>"
-                   f"<div style='font-family:My;color:#ffe08a;font-size:50px;margin-top:8px;line-height:1.45;-webkit-text-stroke:1.2px #ffe08a'>{L['mm']}</div>"
-                   f"<div style='font-family:Round,My;color:#fff;font-size:{sz}px;margin-top:12px;line-height:1.6'>{jp}</div></div>")
+                   f"<div style='font-family:My;color:#ffe08a;font-size:42px;margin-top:4px;line-height:1.4;-webkit-text-stroke:1.2px #ffe08a'>{L['mm']}</div>"
+                   f"<div style='font-family:Round,My;color:#fff;font-size:{sz}px;margin-top:10px;line-height:1.55'>{jp}</div></div>")
             await setc(pg3, f"<html><head><style>{css}body{{margin:0;background:transparent}}</style></head><body>{box}</body></html>")
             await pg3.evaluate("document.fonts.ready"); await pg3.wait_for_timeout(150)
             await pg3.screenshot(path=os.path.join(tmp, f"box{i}.png"), omit_background=True); half(os.path.join(tmp, f"box{i}.png"))
@@ -115,8 +116,8 @@ async def make_assets(S, tmp, lines):
         for nm, t in S.ICONS.items():
             await shot("ic_" + nm, f"<div style='width:200px;height:200px;border-radius:100px;background:#fff;border:8px solid #3b2a24;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:100px;font-family:Round'>{t}</div>", 200, 200)
         rows = "".join(f"<div style='display:flex;align-items:center;gap:24px;margin:18px 0'><div style='background:#3fbf7f;color:#fff;border-radius:18px;padding:8px 24px;font-family:Round,My;font-size:52px;white-space:nowrap'>{a}</div><div style='font-family:My;color:#ffe08a;font-size:46px;-webkit-text-stroke:1.2px #ffe08a'>{m}</div></div>" for a, m in S.RECAP)
-        await shot("recap", f"<div style='margin:20px;width:940px;border:10px solid #fff;border-radius:34px;background:#14224f;padding:30px 40px;box-sizing:border-box;box-shadow:0 14px 0 4px #0a1230'><div style='font-family:Round,My;color:#fff;font-size:56px;text-align:center'>⭐ きょうの ことば</div>{rows}</div>", 980, 150 + 120 * len(S.RECAP))
-        await shot("follow", "<div style='margin:10px;background:#fe2c55;color:#fff;border:8px solid #fff;border-radius:60px;padding:22px 60px;font-family:Round;font-size:64px;white-space:nowrap;box-shadow:0 10px 0 #a01a38'>＋ フォロー　Learn with Rio ♡</div>", 960, 170)
+        await shot("recap", f"<div style='margin:20px;width:940px;border:10px solid #fff;border-radius:34px;background:#14224f;padding:30px 40px;box-sizing:border-box;box-shadow:0 14px 0 4px #0a1230'><div style='font-family:Round,My;color:#fff;font-size:56px;text-align:center'>⭐ きょうの ことば</div>{rows}</div>", 980, 230 + 128 * len(S.RECAP))
+        await shot("follow", "<div style='margin:10px;background:#fe2c55;color:#fff;border:8px solid #fff;border-radius:60px;padding:16px 40px;font-family:Round;font-size:52px;white-space:nowrap;box-shadow:0 10px 0 #a01a38'>＋ フォロー　Learn with Rio ♡</div>", 1040, 150)
         await b.close()
 
 

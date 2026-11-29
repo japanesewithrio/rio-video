@@ -32,7 +32,7 @@ def chibi(x, y, s, kind, flip=1, step=0, emote=""):
     if kind == "rio":   # short black hair with a spiky fringe (original Rio)
         g += (f"<path d='M -76 -8 C -92 -122 92 -122 76 -8 L 70 -26 C 66 -46 56 -50 50 -44 C 46 -62 34 -72 20 -66 C 16 -50 8 -42 0 -40 "
               f"C -6 -58 -18 -70 -34 -66 C -34 -48 -42 -42 -50 -40 C -56 -52 -66 -46 -70 -26 Z' fill='{hair}' {L}/>"
-              "<path d='M -44 -92 C -14 -108 22 -108 48 -90' stroke='#4a4f66' stroke-width='9' fill='none' stroke-linecap='round' opacity='.8'/>")
+)
     else:
         g += (f"<path d='M -76 -20 C -80 -118 80 -118 76 -20 C 60 -52 36 -48 24 -68 C 12 -46 -18 -48 -30 -66 C -42 -46 -64 -48 -76 -20 Z' fill='{hair}' {L}/>"
               "<g transform='translate(52 -78)'>" + "".join(f"<ellipse cx='{14*__import__('math').cos(a*1.2566):.1f}' cy='{14*__import__('math').sin(a*1.2566):.1f}' rx='11' ry='8' fill='#fff' transform='rotate({a*72} {14*__import__('math').cos(a*1.2566):.1f} {14*__import__('math').sin(a*1.2566):.1f})'/>" for a in range(5)) + "<circle r='6' fill='#f5c542'/></g>")
