@@ -11,7 +11,7 @@ for j in jobs:
     if os.path.exists(dst) and not j.get("force"): continue
     for a in range(4):
         try:
-            res = cl.predict(source=handle_file(os.path.join(G, j["src"] + ".wav")), target=handle_file("/tmp/ref.wav"),
+            res = cl.predict(source_audio_path=handle_file(os.path.join(G, j["src"] + ".wav")), target_audio_path=handle_file("/tmp/ref.wav"),
                              diffusion_steps=j.get("steps", 30), length_adjust=1.0, inference_cfg_rate=0.7, f0_condition=False,
                              auto_f0_adjust=True, pitch_shift=j.get("pitch", 0), api_name="/predict_1")
             p = res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res
