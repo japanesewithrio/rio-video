@@ -56,7 +56,7 @@ EP = [
     dict(who=R, v="t12_16", gain=G("t12_16"), shot="rio", bg="rm", jp="じゃあ、ゴミを捨《す》てる前《まえ》に、ゴミのことを[勉強《べんきょう》しなきゃいけない]の？", mm="ဒါဆို အမှိုက်မပစ်ခင် အမှိုက်အကြောင်း အရင်လေ့လာရမှာလား။",
          ex={R: dict(eye=1.15, brow=.7, worry=.7, smile=0, look=-.4)}, pose={}),
     dict(who=M, v="t12_17", gain=G("t12_17"), shot="two", bg="rm", jp="そうだよ。日本《にほん》ではゴミのルールを[守《まも》らないとダメ]だからね。", mm="ဟုတ်တယ်လေ။ ဂျပန်မှာ အမှိုက်စည်းကမ်းတွေကို လိုက်နာရတယ်။",
-         ex={M: dict(smile=.8, shut=.4, look=-.6, tilt=-4), R: dict(droop=.6, worry=.6, smile=0, look=.6)}, pose={M: "phone_ear", R: "phone_ear"}, post=.3),
+         ex={M: dict(smile=.8, shut=.4, look=-.6, tilt=-4), R: dict(droop=.6, worry=.6, smile=0, look=.6)}, pose={}, post=.3),
     # SCENE 04 — 翌朝
     dict(who=R, v="t12_18", gain=G("t12_18"), shot="rio", jp="よし！ 今日《きょう》は完璧《かんぺき》！ 燃《も》えるゴミ、プラスチック、ペットボトル！ [全部《ぜんぶ》分《わ》けた]ぞ！", mm="ကဲ! ဒီနေ့တော့ ပြည့်စုံပြီ! မီးရှို့လို့ရတဲ့အမှိုက်၊ ပလတ်စတစ်၊ ပလတ်စတစ်ဘူး! အကုန်ခွဲပြီးပြီ!",
          ex={R: dict(shut=1, smile=1, spark=1, brow=.5, nod=4)}, pose={R: "bags"}),
