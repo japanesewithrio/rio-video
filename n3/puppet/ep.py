@@ -59,10 +59,11 @@ TABLE = False
 FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
 LEFT_ARM = {"wave", "clap", "haul", "belly"}
-RIGHT_ARM = {"fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
+RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
+GRAN = dict(P.MIO, skin="#f3d3bf", shade="#e2b9a3", hair="#c9c9d2", hair2="#e6e6ee", brow="#8a8a92", cloth="#cfe3d4", cloth2="#a8c4b0", gran=True)
 DAD = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#6d6d73", hair2="#9a9aa2", brow="#4a4a50", jacket="#6b4f3a", dad=True)
 SLEEVE = {("rio", "myanmar"): "#2c3550", ("mio", "myanmar"): "#f7c6d0"}
 def arm(c, sh, el, hd, front=False, fist=None, osc=0):
@@ -135,6 +136,13 @@ def arms(c, pose, t):
         a = arm(c, (150, 230), (190, 330), (80 + o2, 190))
         return a + "<rect x='%d' y='120' width='46' height='82' rx='9' fill='#ff7aa8' %s stroke-width='3'/>" % (58 + o2, LN) + \
             "<circle cx='%d' cy='190' r='27' fill='%s' %s stroke-width='3.5'/>" % (80 + o2, c["skin"], LN)
+    if pose in ("bag", "bags"):   # garbage bag(s) in the right hand
+        a = arm(c, (150, 230), (215, 310), (175, 400))
+        bg = lambda x, y, col: ("<path d='M %d %d c -46 -4 -62 70 -42 110 c 18 30 84 30 100 0 c 20 -40 2 -108 -38 -112 l 6 -22 l -22 8 l 6 16 Z' fill='%s' fill-opacity='.85' %s stroke-width='3'/>" % (x, y, col, LN))
+        out = a + bg(175, 410, "#e9ecf4")
+        if pose == "bags":
+            out = bg(120, 430, "#f4e9a8") + out + bg(235, 440, "#a9c6ee")
+        return out + "<circle cx='175' cy='400' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
     if pose == "belly":        # both hands on the tummy
         o3 = math.sin(t * 8) * 6
         return arm(c, (-150, 230), (-170, 340), (-55, 330 + o3)) + arm(c, (150, 230), (170, 340), (55, 330 - o3))
@@ -187,8 +195,12 @@ def head(c, p):
     s = s.replace(_eye(-50, -1, c, p["eye"], p["happy"], p["look"]), eye(-50, -1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))
     s = s.replace(_eye(50, 1, c, p["eye"], p["happy"], p["look"]), eye(50, 1, c, p["eye"], p["happy"], p["look"], p["lookup"], p.get("shut", 0)))
     s = s.replace(_mouth(p["mouth"], p["wide"], p["smile"], c), mouth(p["mouth"], p["wide"], p["smile"], c, p["wavy"]))
-    if FULL and FULL.get(c["kind"]) == "myanmar" and c["kind"] == "mio":
+    if FULL and FULL.get(c["kind"]) == "myanmar" and c["kind"] == "mio" and not c.get("gran"):
         s += FB.padauk(-88, -96)
+    if c.get("gran"):   # wrinkles, soft cheeks, small round glasses
+        s += ("<path d='M -86 -6 q -10 8 0 16 M 86 -6 q 10 8 0 16 M -70 70 q 8 6 18 2 M 70 70 q -8 6 -18 2' stroke='#b58f7c' stroke-width='3.5' fill='none' stroke-linecap='round'/>"
+              "<circle cx='-50' cy='4' r='30' fill='none' stroke='#7a6a60' stroke-width='4'/><circle cx='50' cy='4' r='30' fill='none' stroke='#7a6a60' stroke-width='4'/>"
+              "<path d='M -20 2 Q 0 -4 20 2' stroke='#7a6a60' stroke-width='4' fill='none'/>")
     if c.get("dad"):    # glasses, moustache, a few wrinkles
         s += ("<circle cx='-50' cy='4' r='34' fill='#cfe6ff' fill-opacity='.18' stroke='#2a2a30' stroke-width='6'/>"
               "<circle cx='50' cy='4' r='34' fill='#cfe6ff' fill-opacity='.18' stroke='#2a2a30' stroke-width='6'/>"
@@ -346,6 +358,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                 chars = char(P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) + char(P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
             else:
                 chars = char(P.RIO, 330, 250, .95, pr, t, po.get("rio", "")) + char(P.MIO, 750, 262, .92, pm, t, po.get("mio", ""))
+        elif ev["shot"] == "gran":
+            chars = char(GRAN, 540, 300, 1.3, params(ev, "gran", t, env, i), t, ev.get("pose", {}).get("gran", ""))
         elif ev["shot"] == "dad":
             chars = char(DAD, 540, 300, 1.3, params(ev, "dad", t, env, i), t, ev.get("pose", {}).get("dad", ""))
         elif ev["shot"] == "rio":
@@ -451,7 +465,7 @@ async def shoot(evs, total, env, bgs, tmp):
 def main():
     evs, total = plan()
     n = int(total * FPS) + 2
-    env = {"rio": np.zeros(n), "mio": np.zeros(n), "dad": np.zeros(n)}
+    env = {"rio": np.zeros(n), "mio": np.zeros(n), "dad": np.zeros(n), "gran": np.zeros(n)}
     y = np.zeros(int(total * SR) + SR, np.float32); vm = np.zeros_like(y)
     for e in evs:
         if e.get("v"):

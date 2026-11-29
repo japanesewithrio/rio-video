@@ -14,6 +14,6 @@ for j in json.load(open(os.path.join(H, "lines.json"))):
     t0 = time.time()
     q = requests.post(VV + "/audio_query", params={"text": j["text"], "speaker": sid}, timeout=300).json()
     q["speedScale"] = j.get("speed", 1.0); q["intonationScale"] = j.get("into", 1.0); q["tempoDynamicsScale"] = j.get("tempo", 1.0)
-    q["prePhonemeLength"] = .05; q["postPhonemeLength"] = .1
+    q["pitchScale"] = j.get("pitch", 0.0); q["prePhonemeLength"] = .05; q["postPhonemeLength"] = .1
     open(dst, "wb").write(requests.post(VV + "/synthesis", params={"speaker": sid}, json=q, timeout=600).content)
     print("OK", j["out"], j["model"], "%.1fs" % (time.time() - t0), flush=True)
