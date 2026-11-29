@@ -1,71 +1,60 @@
 [
  {
-  "out": "c_rio.png",
-  "ref": "kb_rio",
-  "t2i": 1,
-  "aspect": "9:16",
-  "prompt": "Anime film style, hand-painted look, soft cinematic colors, full body, standing straight facing the viewer, front view, arms relaxed at the sides, a young Burmese man, short black hair with a spiky fringe, navy jacket over a white shirt, red plaid longyi skirt, brown velvet slippers, calm neutral face, mouth closed, plain pure white background, no shadow, no text"
- },
- {
   "out": "c_mio.png",
+  "force": 1,
   "ref": "kb_rio",
   "t2i": 1,
   "aspect": "9:16",
-  "prompt": "Anime film style, hand-painted look, soft cinematic colors, full body, standing straight facing the viewer, front view, arms relaxed at the sides, a young Burmese woman, long brown hair with a white flower on one side, pink short-sleeve top, purple and gold patterned longyi skirt, gold slippers, calm neutral face, mouth closed, plain pure white background, no shadow, no text"
+  "prompt": "Anime film style, hand-painted look, soft cinematic colors, full body, standing straight facing the viewer, front view, arms relaxed at the sides, a young Burmese woman, long brown hair with a white flower on one side, pink short-sleeve top, purple and gold patterned longyi skirt, gold slippers, calm neutral face, mouth closed, solid bright white background, brightly lit, no dark areas, no shadow, no text"
  },
  {
   "out": "c_clerk.png",
+  "force": 1,
   "ref": "kb_rio",
   "t2i": 1,
   "aspect": "9:16",
-  "prompt": "Anime film style, hand-painted look, soft cinematic colors, full body, standing straight facing the viewer, front view, arms relaxed at the sides, a friendly Japanese convenience store clerk, short black hair, green and orange striped uniform shirt and cap, dark trousers, calm neutral face, mouth closed, plain pure white background, no shadow, no text"
+  "prompt": "Anime film style, hand-painted look, soft cinematic colors, full body from head to shoes fully visible, standing straight facing the viewer, front view, arms at the sides, a friendly young Japanese convenience store clerk, short black hair, plain green cap with no logo, green and orange striped polo shirt with no badge and no text, dark trousers, black shoes, calm smile, mouth closed, solid bright white background, no shadow"
  },
  {
   "out": "bg_in.png",
+  "force": 1,
   "ref": "kb_rio",
   "t2i": 1,
   "aspect": "9:16",
-  "prompt": "Anime film style, hand-painted look, soft cinematic colors, empty interior of a Japanese convenience store, no people, checkout counter with register and microwave on the right, shelves of snacks on the left, glass entrance door at the far left, bright soft lighting, eye-level view, no text, no logos"
+  "prompt": "Anime film style, hand-painted look, soft cinematic colors, empty interior of a Japanese convenience store, no people, checkout counter with register and microwave on the right, shelves of snacks on the left, glass entrance door at the far left, bright soft lighting, eye-level view, all signs completely blank, no brand logos, no text, no letters"
  },
  {
   "out": "bg_out.png",
+  "force": 1,
   "ref": "kb_rio",
   "t2i": 1,
   "aspect": "9:16",
-  "prompt": "Anime film style, hand-painted look, soft cinematic colors, empty street in front of a Japanese convenience store in daytime, no people, sidewalk, autumn tree, vending machine, glass storefront with green and orange stripes, eye-level view, no text, no logos"
- },
- {
-  "out": "c_rio_open.png",
-  "ref": "n3/rio2/out/c_rio.png",
-  "gs": 2.5,
-  "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: the mouth is open as if speaking cheerfully."
- },
- {
-  "out": "c_rio_blink.png",
-  "ref": "n3/rio2/out/c_rio.png",
-  "gs": 2.5,
-  "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: both eyes are closed in a relaxed blink."
+  "prompt": "Anime film style, hand-painted look, soft cinematic colors, empty street in front of a small Japanese shop with a glass storefront and a plain green and orange striped awning, daytime, no people, sidewalk, autumn tree, vending machine, all signs completely blank, no brand logos, no text, no letters, eye-level view"
  },
  {
   "out": "c_mio_open.png",
+  "force": 1,
   "ref": "n3/rio2/out/c_mio.png",
   "gs": 2.5,
   "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: the mouth is open as if speaking cheerfully."
  },
  {
   "out": "c_mio_blink.png",
+  "force": 1,
   "ref": "n3/rio2/out/c_mio.png",
   "gs": 2.5,
   "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: both eyes are closed in a relaxed blink."
  },
  {
   "out": "c_clerk_open.png",
+  "force": 1,
   "ref": "n3/rio2/out/c_clerk.png",
   "gs": 2.5,
   "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: the mouth is open as if speaking cheerfully."
  },
  {
   "out": "c_clerk_blink.png",
+  "force": 1,
   "ref": "n3/rio2/out/c_clerk.png",
   "gs": 2.5,
   "prompt": "Exactly the same character, same pose, same clothes, same background. Only change: both eyes are closed in a relaxed blink."
