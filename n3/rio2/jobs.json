@@ -1,22 +1,23 @@
 [
  {
-  "out": "rio_a1.png",
+  "out": "st_a.png",
   "ref": "kb_rio",
-  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body."
+  "t2i": 1,
+  "aspect": "3:4",
+  "prompt": "Soft watercolor children's storybook illustration, warm pastel colors, gentle brush texture, inside a Japanese convenience store at the checkout counter: a young Burmese man with short black hair and spiky fringe, navy jacket and plaid longyi skirt, a young Burmese woman with long brown hair, white flower in hair, pink top and patterned longyi, and a smiling clerk in a green and orange uniform and cap behind the counter. Friendly everyday scene, no text, no logos."
  },
  {
-  "out": "rio_a2.png",
+  "out": "st_b.png",
   "ref": "kb_rio",
-  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, slightly softer friendly eyes."
+  "t2i": 1,
+  "aspect": "3:4",
+  "prompt": "Anime movie film still, soft cinematic lighting, detailed hand-painted background, gentle colors, inside a Japanese convenience store at the checkout counter: a young Burmese man with short black hair and spiky fringe, navy jacket and plaid longyi skirt, a young Burmese woman with long brown hair, white flower in hair, pink top and patterned longyi, and a smiling clerk in a green and orange uniform and cap behind the counter. Friendly everyday scene, no text, no logos."
  },
  {
-  "out": "rio_a3.png",
+  "out": "st_c.png",
   "ref": "kb_rio",
-  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, a bit more handsome and sharper jaw."
- },
- {
-  "out": "rio_a4.png",
-  "ref": "kb_rio",
-  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, same hoodie."
+  "t2i": 1,
+  "aspect": "3:4",
+  "prompt": "Modern flat vector illustration, clean shapes, limited color palette, cute proportions, inside a Japanese convenience store at the checkout counter: a young Burmese man with short black hair and spiky fringe, navy jacket and plaid longyi skirt, a young Burmese woman with long brown hair, white flower in hair, pink top and patterned longyi, and a smiling clerk in a green and orange uniform and cap behind the counter. Friendly everyday scene, no text, no logos."
  }
 ]
