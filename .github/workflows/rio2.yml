@@ -1,0 +1,21 @@
+name: rio2
+on:
+  push:
+    paths: ["n3/rio2/trigger.txt"]
+concurrency:
+  group: rio2
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gradio_client pillow
+      - env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python -u n3/rio2/gen.py
+      - run: |
+          git config user.name rio-bot; git config user.email rio-bot@users.noreply.github.com
+          git add n3/rio2/out && git commit -qm "rio2 [skip ci]" && for k in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done || echo nothing

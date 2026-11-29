@@ -1,0 +1,22 @@
+[
+ {
+  "out": "rio_a1.png",
+  "ref": "kb_rio",
+  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body."
+ },
+ {
+  "out": "rio_a2.png",
+  "ref": "kb_rio",
+  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, slightly softer friendly eyes."
+ },
+ {
+  "out": "rio_a3.png",
+  "ref": "kb_rio",
+  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, a bit more handsome and sharper jaw."
+ },
+ {
+  "out": "rio_a4.png",
+  "ref": "kb_rio",
+  "prompt": "Keep the same clean anime style and the same grey hoodie, jeans and white sneakers. Change ONLY the hairstyle and face: a young Burmese-Japanese man's hair: black, medium length, parted exactly in the center (center part, curtain bangs framing both sides of the face, longer strands to the jaw), slightly wet glossy look, calm cool eyes, closed mouth, small gold hoop earring. Front view, full body, same hoodie."
+ }
+]
