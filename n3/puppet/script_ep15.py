@@ -16,7 +16,6 @@ def _rms(n):
 def G(n):          # same loudness as the other episodes: ref from a9_20 (gain .26)
     return round(min(3, .26 * _rms("a9_20") / _rms(n)), 2)
 EP = [
-    dict(dur=1.5, shot='rio', bg='rm', jp='', mm='Rio က အိမ်သုံးပစ္စည်း ဝယ်ချင်တယ်။ ဒါပေမဲ့ ပိုက်ဆံက 1000 ယန်ပဲ ရှိတယ်။', ex={R: dict(droop=1,eye=.85,worry=.8,sweat=1,smile=0,look=-.3)}),
     dict(who=R, v='t15_01', gain=G('t15_01'), shot='rio', bg='rm', jp='あー、コップも、タオルも、ハンガーも、ない……。[お金《かね》]もない……。', mm='ဖန်ခွက်လည်း မရှိဘူး၊ ရေချိုးပုဝါလည်း မရှိဘူး၊ အဝတ်ချိတ်လည်း မရှိဘူး… ပိုက်ဆံလည်း မရှိဘူး…။', ex={R: dict(droop=1,eye=.8,worry=1,sweat=1,smile=0,wavy=1,look=-.3,pale=.3)}),
     dict(dur=1.5, shot='rio', bg='rm', jp='', mm='Rio က Mio ကို ဖုန်းဆက်တယ်။', ex={R: dict(droop=.6,worry=.6,smile=0)}, pose={R: 'phone_ear'}),
     dict(who=R, v='t15_02', gain=G('t15_02'), shot='rio', bg='rm', jp='ミオ、[安《やす》い店《みせ》]、知《し》らない？', mm='Mio ရေ၊ ဈေးသက်သာတဲ့ ဆိုင်တစ်ခုခု မသိဘူးလား?', ex={R: dict(droop=.8,eye=.9,worry=.8,sweat=1,smile=0)}, pose={R: 'phone_ear'}),
