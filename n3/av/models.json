@@ -1,29 +1,11 @@
 {
- "e9339137-2ae3-4d41-9394-fb757a7e61e6": {
-  "name": "まい",
-  "license": null,
-  "category": "OriginalCharacter",
-  "voice_timbre": "YouthfulFemale",
-  "downloads": 20711,
-  "likes": 183,
-  "desc": "研究開発用の試作音声合成モデル。自由に使用可",
-  "lic": "ACML 1.0",
-  "styles": [
-   [
-    "ノーマル"
-   ]
-  ],
-  "tags": [
-   "妖艶な女性"
-  ]
- },
  "47e53151-a378-46f3-abee-ce13aa07feb1": {
   "name": "阿井田 茂",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "MiddleAgedMale",
-  "downloads": 32679,
-  "likes": 182,
+  "downloads": 32818,
+  "likes": 183,
   "desc": "阿井田 茂（あいだ しげる）　\nCV：古山キリヲ\n\n通称：モアイさん\nバリトンボイスの朗らかおじさん",
   "lic": "ACML 1.0",
   "styles": [
@@ -41,13 +23,31 @@
    "文化系心臓部"
   ]
  },
+ "e9339137-2ae3-4d41-9394-fb757a7e61e6": {
+  "name": "まい",
+  "license": null,
+  "category": "OriginalCharacter",
+  "voice_timbre": "YouthfulFemale",
+  "downloads": 20774,
+  "likes": 183,
+  "desc": "研究開発用の試作音声合成モデル。自由に使用可",
+  "lic": "ACML 1.0",
+  "styles": [
+   [
+    "ノーマル"
+   ]
+  ],
+  "tags": [
+   "妖艶な女性"
+  ]
+ },
  "a670e6b8-0852-45b2-8704-1bc9862f2fe6": {
   "name": "花音",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 16379,
-  "likes": 170,
+  "downloads": 16428,
+  "likes": 171,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
   "styles": [
@@ -68,7 +68,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulMale",
-  "downloads": 25305,
+  "downloads": 25387,
   "likes": 132,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -86,7 +86,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 10177,
+  "downloads": 10204,
   "likes": 101,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -104,8 +104,8 @@
   "license": null,
   "category": "LivingPerson",
   "voice_timbre": "AdultFemale",
-  "downloads": 21381,
-  "likes": 100,
+  "downloads": 21478,
+  "likes": 101,
   "desc": "一般的な女性の声として使用できるボイスモデルです。\n\nボイス提供：もりおき (X：@morioki_5)\nモデル作成：yuki (X：@ai_shirohana)",
   "lic": "ACML 1.0",
   "styles": [
@@ -123,7 +123,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 7514,
+  "downloads": 7537,
   "likes": 96,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -141,7 +141,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 78774,
+  "downloads": 79307,
   "likes": 92,
   "desc": "子猫のような甘い声。猫音コハク（©Oz Chat/Trippy）（CV: ねゆたろ / https://x.com/___neyu_zzz）\nクレジットして頂ける際は「AivisSpeech: コハク」をご利用ください。",
   "lic": "ACML 1.0",
@@ -162,7 +162,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "AdultMale",
-  "downloads": 21145,
+  "downloads": 21254,
   "likes": 88,
   "desc": "落ち着いた青年をイメージして作成したボイスモデルです。\n\n制作 黒神(https://x.com/kokushing)\n声 サガワフミヤ(https://x.com/fumi_sagawa)",
   "lic": "ACML 1.0",
@@ -178,7 +178,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "ElderlyMale",
-  "downloads": 13266,
+  "downloads": 13297,
   "likes": 86,
   "desc": "老人の声を意識した演技でセリフ収録したボイスモデルです。",
   "lic": "ACML 1.0",
@@ -194,7 +194,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 7469,
+  "downloads": 7498,
   "likes": 84,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -205,12 +205,35 @@
   ],
   "tags": null
  },
+ "a59cb814-0083-4369-8542-f51a29e72af7": {
+  "name": "まお",
+  "license": null,
+  "category": "OriginalCharacter",
+  "voice_timbre": "YouthfulFemale",
+  "downloads": 92676,
+  "likes": 82,
+  "desc": "いたずらっ子な小悪魔ボイス。卯畑まお（©Oz Chat/Trippy）（CV: ねゆたろ / https://x.com/___neyu_zzz）\nクレジットして頂ける際は「AivisSpeech: まお」をご利用ください。",
+  "lic": "ACML 1.0",
+  "styles": [
+   [
+    "ノーマル",
+    "ふつー",
+    "あまあま",
+    "おちつき",
+    "からかい",
+    "せつなめ"
+   ]
+  ],
+  "tags": [
+   "オズチャット"
+  ]
+ },
  "f5017410-fbb5-49e1-97cb-e785f42e15f5": {
   "name": "凛音エル",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 15706,
+  "downloads": 15760,
   "likes": 82,
   "desc": "電脳天使工業のAIキャラクター「凛音エル」のボイスモデルです。",
   "lic": "ACML 1.0",
@@ -231,35 +254,12 @@
    "台湾で人気の牛肉火鍋を堪能"
   ]
  },
- "a59cb814-0083-4369-8542-f51a29e72af7": {
-  "name": "まお",
-  "license": null,
-  "category": "OriginalCharacter",
-  "voice_timbre": "YouthfulFemale",
-  "downloads": 92134,
-  "likes": 81,
-  "desc": "いたずらっ子な小悪魔ボイス。卯畑まお（©Oz Chat/Trippy）（CV: ねゆたろ / https://x.com/___neyu_zzz）\nクレジットして頂ける際は「AivisSpeech: まお」をご利用ください。",
-  "lic": "ACML 1.0",
-  "styles": [
-   [
-    "ノーマル",
-    "ふつー",
-    "あまあま",
-    "おちつき",
-    "からかい",
-    "せつなめ"
-   ]
-  ],
-  "tags": [
-   "オズチャット"
-  ]
- },
  "59f96896-64d2-4378-830a-4d5feb3d81aa": {
   "name": "ほのか(~現実20代女子AIボイチェン~リアボVC公式モデル)",
   "license": null,
   "category": "Other",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 8170,
+  "downloads": 8195,
   "likes": 66,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルほのかです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -274,33 +274,13 @@
   ],
   "tags": null
  },
- "7fc08a41-b64d-456d-8b22-8e1284674775": {
-  "name": "zonoko",
-  "license": null,
-  "category": "OriginalCharacter",
-  "voice_timbre": "YouthfulFemale",
-  "downloads": 4113,
-  "likes": 63,
-  "desc": "OpenGameArtのCC0英語ボイスから音声クローンツールZonosを使用して生成した日本語ボイスを学習させたものです。\n元ボイスのライセンスを継承してcc0とします\n",
-  "lic": "CC0",
-  "styles": [
-   [
-    "ノーマル",
-    "A",
-    "B",
-    "C",
-    "D"
-   ]
-  ],
-  "tags": null
- },
  "9f36ec0d-8dac-42dc-aff4-149c5f99faad": {
   "name": "らせつん",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "Neutral",
-  "downloads": 7487,
-  "likes": 62,
+  "downloads": 7520,
+  "likes": 63,
   "desc": "こずかた学園プロジェクト「らせつん」の音声合成モデルです。\n親しみやすさのある中性ボイスです。\n\n声：上戸恵里（ https://x.com/agato_eri )",
   "lic": "ACML 1.0",
   "styles": [
@@ -319,12 +299,32 @@
    "はじめまして"
   ]
  },
+ "7fc08a41-b64d-456d-8b22-8e1284674775": {
+  "name": "zonoko",
+  "license": null,
+  "category": "OriginalCharacter",
+  "voice_timbre": "YouthfulFemale",
+  "downloads": 4131,
+  "likes": 63,
+  "desc": "OpenGameArtのCC0英語ボイスから音声クローンツールZonosを使用して生成した日本語ボイスを学習させたものです。\n元ボイスのライセンスを継承してcc0とします\n",
+  "lic": "CC0",
+  "styles": [
+   [
+    "ノーマル",
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  ],
+  "tags": null
+ },
  "70a875a9-feae-41e6-a586-8cf9e47c6c0b": {
   "name": "猩々博士 (雑談ボイス)",
   "license": null,
   "category": "LivingPerson",
   "voice_timbre": "AdultMale",
-  "downloads": 5972,
+  "downloads": 6002,
   "likes": 57,
   "desc": "Vtuber 猩々博士の配信音声から作成したボイスモデルです",
   "lic": "ACML 1.0",
@@ -342,7 +342,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulMale",
-  "downloads": 5961,
+  "downloads": 5987,
   "likes": 52,
   "desc": "澤原 玄二郎（さわばる げんじろう）\nCV：古山キリヲ\n\nせっかちでヤンチャな猫ヤロー\n好物はピッツァ\nノイズ強めなのは仕様です　\nちゃんと出力後にノイズ除去かけてあげてね",
   "lic": "ACML 1.0",
@@ -364,7 +364,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 4103,
+  "downloads": 4115,
   "likes": 48,
   "desc": "人の世界で生活をするために人の格好をしている天使。\n優しい声で話します。",
   "lic": "ACML-NC 1.0",
@@ -383,7 +383,7 @@
   "license": null,
   "category": "FictionalPerson",
   "voice_timbre": "YouthfulMale",
-  "downloads": 4417,
+  "downloads": 4438,
   "likes": 46,
   "desc": "Style-Bert-VITS2に付属のデフォルト男性２モデル\nボイスサンプル：スタイルの強さ2.0\n\nCC BY-SA 4.0のため再配布",
   "lic": "Custom",
@@ -408,7 +408,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 3234,
+  "downloads": 3247,
   "likes": 41,
   "desc": "水巻咲　みずまきさき　Mizumaki Saki　(CodeName:MIZUMAKI_SAKI)",
   "lic": "Custom",
@@ -430,7 +430,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 2204,
+  "downloads": 2212,
   "likes": 36,
   "desc": "大日椛　だいにちもみじ　Dainichi Momiji　(CodeName:DAINIC^I_MOMIZ^I)",
   "lic": "Custom",
@@ -448,7 +448,7 @@
   "license": null,
   "category": "Other",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 4540,
+  "downloads": 4554,
   "likes": 36,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルかりんです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -468,7 +468,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 2524,
+  "downloads": 2531,
   "likes": 33,
   "desc": "七日週　なのかめぐる　Nanoka Meguru　(CodeName:NANOKA_MEGURU)",
   "lic": "Custom",
@@ -486,7 +486,7 @@
   "license": null,
   "category": "Other",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 4037,
+  "downloads": 4064,
   "likes": 31,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルわかなです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -508,7 +508,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "MiddleAgedMale",
-  "downloads": 2320,
+  "downloads": 2331,
   "likes": 30,
   "desc": "匿名インタビュー風の演技でセリフ収録したボイスモデルです。\nピッチシフターで声を加工しています。",
   "lic": "ACML 1.0",
@@ -524,7 +524,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 3255,
+  "downloads": 3270,
   "likes": 30,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルれなです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -544,7 +544,7 @@
   "license": null,
   "category": "Other",
   "voice_timbre": "AdultMale",
-  "downloads": 5436,
+  "downloads": 5455,
   "likes": 30,
   "desc": "滑舌がそんなに良くないので、頑張って出した声です。\n頑張った結果、少しマイクが近かったかもしれません。",
   "lic": "ACML 1.0",
@@ -560,7 +560,7 @@
   "license": null,
   "category": "Other",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 3057,
+  "downloads": 3075,
   "likes": 27,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルさつきです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -580,7 +580,7 @@
   "license": null,
   "category": "Other",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 2872,
+  "downloads": 2881,
   "likes": 27,
   "desc": "🌸現実20代女子に声変わり無料最新AIボイチェンソフト「リアボVC」搭載モデルもえです🌸\n入手→ poipoipoi.booth.pm\n[声は(x.com/dopoiro)のAI]等とクレジット表記お願いします\n声提供アルバイト一般女性から権利購入&マージ済み&顔画像はAI",
   "lic": "ACML 1.0",
@@ -600,7 +600,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 9350,
+  "downloads": 9399,
   "likes": 26,
   "desc": "こずかた学園プロジェクト「みちのくあいり」の音声合成モデルです。\n落ち着きのあるかわいらしい女性ボイスです。\n\n声：上戸恵里（ https://x.com/agato_eri )",
   "lic": "ACML 1.0",
@@ -624,7 +624,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "ElderlyMale",
-  "downloads": 5365,
+  "downloads": 5400,
   "likes": 26,
   "desc": "YouTubeの自動字幕読上げナレーション用に自作してみました。\nまだ未完成なところは、少しずつ改善していきたいと思います。",
   "lic": "ACML 1.0",
@@ -646,7 +646,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulMale",
-  "downloads": 4838,
+  "downloads": 4893,
   "likes": 27,
   "desc": "Lux（ルクス）はStyle-Bert-VITS2 JP-Extra対応TTSモデル。96kHz/16bit録音のプロ音声（ノイズ・反響除去済）とITAコーパス424文で学習済み。",
   "lic": "ACML 1.0",
@@ -662,7 +662,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "MiddleAgedMale",
-  "downloads": 4530,
+  "downloads": 4551,
   "likes": 24,
   "desc": "落ち着いた中年男性のモデルです。",
   "lic": "ACML-NC 1.0",
@@ -680,7 +680,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulMale",
-  "downloads": 3711,
+  "downloads": 3734,
   "likes": 16,
   "desc": "男声の音声モデルです\n\n作成者 : yukyu \n連絡先\nx: @yukyu30",
   "lic": "ACML 1.0",
