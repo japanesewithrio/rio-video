@@ -7,7 +7,7 @@ BG = {"two": ("pp_bg_cafe.png", 3), "cu": ("pp_bg_cafe.png", 8), "scenes": {"rm"
 FULL = {"rio": "myanmar", "mio": "myanmar"}
 FULL_FIT = (128, .44)
 SWAY = 0
-HOOK = "၁၀၀ ယန်ဆိုင်မှာ<br>အကုန် ၁၀၀ ယန်ပဲလို့ ထင်ရင် မှားတယ်! 😱"
+HOOK = "100 ယန်ဆိုင်မှာ<br>အကုန် 100 ယန်ပဲလို့ ထင်ရင် မှားတယ်! 😱"
 R, M, D = "rio", "mio", "dad"
 _V = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gv", "out")
 def _rms(n):
