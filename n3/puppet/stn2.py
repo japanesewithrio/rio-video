@@ -28,7 +28,6 @@ def scene_tap():
     s += t(805, 383, "残額不足", 34, "#ff5a5a")
     s += "<rect x='420' y='470' width='520' height='20' rx='8' fill='#e03a3a' stroke='%s' stroke-width='4'/>" % LN       # red flap
     s += "".join("<line x1='%d' y1='%d' x2='%d' y2='%d' stroke='#e03a3a' stroke-width='5'/>" % (700 + a * 26, 140, 690 + a * 40, 100) for a in range(-3, 4))
-    s += card(560, 330, 330, -14)
     return wrap(s)
 def passenger(x, seated, col, hair, kind=0):
     y0 = 392 if seated else 470; s = "<g transform='translate(%d 0)'>" % x

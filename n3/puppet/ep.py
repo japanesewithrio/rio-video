@@ -93,6 +93,21 @@ def _run_arm(c, side, sleeve, t, swing=0):
     wy = 350 - 130 * max(-.25, p) - (0 if p > -.25 else (p + .25) * 120)
     wr = (sx + (18 + 20 * (1 - max(0, p))) * side, wy)
     return FB.limb(((sx, 220), el, wr), sleeve) + FB.hand(c, wr[0], wr[1] + 10, 0, side)
+def card_svg(lt):
+    k = min(1, lt / .6); k = 1 - (1 - k) ** 3
+    x = -140 + (590 + 140) * k; y = 560 + (330 - 560) * k; rot = -22 + 8 * k
+    sh = 0
+    if lt > .65: sh = 7 * math.sin(lt * 60) * math.exp(-(lt - .65) * 4)
+    w = 330; h = w * .63; col = "#2fa86a"
+    o = "<g transform='translate(%.1f %.1f) rotate(%.1f)'>" % (x + sh, y, rot)
+    o += "<rect x='%d' y='%d' width='%d' height='%d' rx='18' fill='%s' %s/>" % (-w / 2, -h / 2, w, h, col, LN + " stroke-width='5'")
+    o += "<rect x='%d' y='%d' width='%d' height='%d' rx='18' fill='#fff' opacity='.18'/><circle cx='%d' cy='%d' r='34' fill='#fff'/>" % (-w / 2, -h / 2, w, h * .38, -w / 2 + 62, -h / 2 + 58)
+    o += "<text x='%d' y='%d' font-size='44' fill='%s' text-anchor='middle' font-family='Noto Sans CJK JP' font-weight='bold'>R</text>" % (-w / 2 + 62, -h / 2 + 72, col)
+    o += "<text x='%d' y='%d' font-size='26' fill='#fff' text-anchor='end' font-family='Noto Sans CJK JP' font-weight='bold'>Rio Card</text>" % (w / 2 - 20, h / 2 - 22)
+    o += "<text x='%d' y='%d' font-size='24' fill='#fff' font-family='Noto Sans CJK JP' font-weight='bold'>ICカード</text></g>" % (-w / 2 + 24, h / 2 - 22)
+    if lt > .65:
+        o += "<rect width='1080' height='608' fill='#e03a3a' opacity='%.2f'/>" % (.28 * abs(math.sin((lt - .65) * 12)) * math.exp(-(lt - .65) * 1.2))
+    return o
 def run_scene(ev, lt, t, p, raw):
     """Front view: Rio runs toward the camera on the road (world layers rush out of the vanishing point)."""
     STOP = ev.get("stop", ev["d"] - 1.2)
@@ -455,6 +470,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                     wx, wy, ww, wh, wsc = ev["win"]; wx += dep * 1300
                     chars += ("<clipPath id='win'><rect x='%.1f' y='%d' width='%d' height='%d'/></clipPath><rect x='%.1f' y='%d' width='%d' height='%d' fill='#9fd3ee' stroke='#3b2a24' stroke-width='4'/>"
                               "<g clip-path='url(#win)'>%s</g>" % (wx, wy, ww, wh, wx, wy, ww, wh, char(GIRL, wx + ww / 2, wy + wh * .52, wsc, pm, t, po.get("mio", ""))))
+                if ev.get("card"):
+                    chars += card_svg(lt)
                 if ev.get("notes"):
                     for kk, (nx, ny) in enumerate(((70, 250), (130, 200), (730, 210), (1000, 250))):
                         chars += "<text x='%d' y='%.0f' font-size='54' fill='#ffb703' stroke='#3b2a24' stroke-width='2' opacity='%.2f' font-family='Noto Sans CJK JP'>♪</text>" % (nx, ny - 14 * abs(math.sin(t * 5 + kk)), .6 + .4 * math.sin(t * 6 + kk))
