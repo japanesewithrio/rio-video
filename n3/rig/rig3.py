@@ -10,7 +10,7 @@ def dark(im,f):
     return Image.merge('RGBA',[c.point(lambda v:int(v*f)) for c in (r,g,b)]+[a])
 Pd={k:dark(v,.72) for k,v in Ps.items()}
 # pivots in local (orig px) coords
-PIV={**{'e_'+_n:(378,750) for _n in ['smile','happy','surprise','worried','laugh','talk1','talk2','sad']},'hem':(267,10),'chest':(267,455),'pelvis':(267,204),'head':(378,750),'torso':(267,764),'uparm':(112,62),'forearm':(73,61),'thigh':(118,73),'shin':(132,68),'shoe':(83,55)}
+PIV={**{'e_'+_n:(378,750) for _n in ['smile','happy','surprise','worried','laugh','talk1','talk2','sad']},'hem':(267,10),'chest':(267,455),'pelvis':(267,204),'head':(378,750),'torso':(267,764),'uparm':(112,62),'forearm':(93,61),'thigh':(118,73),'shin':(132,68),'shoe':(83,55)}
 def put(canvas,key,target,ang,far=False,sx=1,sy=1):
     im=(Pd if far else Ps)[key]; px,py=PIV[key]; px*=S; py*=S
     if sx!=1 or sy!=1:
