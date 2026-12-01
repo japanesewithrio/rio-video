@@ -6,3 +6,7 @@ Code: `rig4.py` -> `pose(canvas, phase, x, ground_y, mode, head=..., near_arm=..
 Modes: run (8 poses, held 2/1 frames at 30fps), walk, idle, sit. Wave/bow via near_arm / lean_extra.
 Arms: AS=0.78 (length scale), fist x1.2. Approved clips in `ref/` and `run_approved.mp4`.
 TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
+
+## front3 / wave_art (Dec 2)
+- front3.py: front-view rig v3 (sockets removed, shoulder pivots at torso edge, raised-arm upper arm drawn behind torso, palm x1.3). Parts in front3/.
+- wave_art/: ChatGPT upper-body wave sheet (user-preferred style, slightly 3/4). piece.png = forearm+hand (pivot ~(112,592) in p1.png), base.png = body without it. Demo: ref/wave_new.mp4.
