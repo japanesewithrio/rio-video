@@ -14,3 +14,7 @@ TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
 ## poses/ and hands/ (Dec 2, ChatGPT sheets)
 - poses/p01..p12: headless upper bodies (relaxed, wave, point side, point up, thumb, OK, explain, welcome, hand-on-chest, stand/bow, arms crossed, chin). info.json: {idx:[neck_cx,neck_top,neck_w,bbox]} in sheet coords; chin.json: chin anchor (x,y) of exp2/smile.png. Head placement: scale 0.93, chin -> (neck_cx, neck_top+22).
 - hands/: palm,cup,fist,point,thumb,ok,peace,card (IC card),phone,pen,pinch,offer.
+
+## runs/ (Dec 2): full-body flipbooks
+- runs/side/s01..s12 = side RUN cycle (12 frames @24fps), s13..s24 = WALK cycle. runs/front/f01..f04 standing/shocked/sad/thumb (waist-up), f05..f08 run toward camera (4), f09..f12 walk toward camera (4).
+- Anchor: x = mean x of top 45% (head/torso); y = bottom of crop = ground.
