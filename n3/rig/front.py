@@ -2,10 +2,10 @@ import math,sys
 from PIL import Image
 S=0.5
 D='n3/rig/front/'
-names=['head','torso','fa_l','fa_r','thigh','shin','shoe_l','shoe_r']+['e%d'%i for i in range(6)]
+names=['head','torso','fa_l','fa_r','leg','shoe_l','shoe_r']+['e%d'%i for i in range(6)]
 P={n:Image.open(D+n+'.png').convert('RGBA') for n in names}
 Ps={k:v.resize((int(v.width*S),int(v.height*S)),Image.LANCZOS) for k,v in P.items()}
-PIV={'head':(197.5,395),'torso':(232,455),'fa_l':(48,22),'fa_r':(68,22),'thigh':(61,22),'shin':(71,18),'shoe_l':(68,12),'shoe_r':(68,12)}
+PIV={'head':(197.5,395),'torso':(232,455),'fa_l':(48,22),'fa_r':(68,22),'leg':(100,24),'shoe_l':(68,12),'shoe_r':(68,12)}
 for i,cx in enumerate([208,208,208.5,208,209.5,209]): PIV['e%d'%i]=(cx,395)
 def put(c,key,target,ang=0,sx=1,sy=1):
     im=Ps[key]; px,py=PIV[key]; px*=S; py*=S
@@ -18,20 +18,17 @@ def put(c,key,target,ang=0,sx=1,sy=1):
 def pose(c,t,gx,gy,head='head',sway=1.0,talk_bob=0.0):
     tw=2*math.pi*t
     # legs planted: thigh 340-ish tall, shin ~ 320: total vertical
-    LS=0.8
-    th=313*S*LS; sh=330*S*LS
-    hipy=gy-(th+sh)-10*S*LS+26*S*LS
+    LY=1.2; LL=(496-30)*S*LY
+    hipy=gy-LL-12*S+20*S
     shift=3*math.sin(tw)*sway      # weight shift
     hip=(gx+shift,hipy+ 1.5*math.sin(2*tw)*sway)
     br=1+0.012*math.sin(2*tw)
     # torso pivot is bottom center (232,455)
     for side,dx in (('l',-62),('r',62)):
-        top=(hip[0]+dx*S,hip[1]-26*S*LS)
-        kn=(top[0],top[1]+th)
-        an=(kn[0]-0.5,kn[1]+sh)
-        put(c,'thigh',top,0,sx=LS,sy=LS)
-        put(c,'shin',kn,0,sx=LS,sy=LS)
-        put(c,'shoe_l' if side=='l' else 'shoe_r',an,0,sx=LS,sy=LS)
+        top=(hip[0]+dx*S,hip[1]-20*S)
+        an=(top[0]-1,top[1]+LL)
+        put(c,'leg',top,0,sx=1.0,sy=LY)
+        put(c,'shoe_l' if side=='l' else 'shoe_r',an,0)
     ta=1.2*math.sin(tw+.4)*sway
     # arms behind torso: pivots at torso sleeve cuffs (42,285),(418,285)
     def tpt(x,y): 
