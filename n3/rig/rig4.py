@@ -1,6 +1,7 @@
 import math
 from PIL import Image, ImageDraw
 from rig3 import put,rot,add,down,key,LEN,S,sstep
+AS=0.88   # arm length/size scale (shorter arms)
 def wkey(p):
     tw=2*math.pi*p
     th=24*math.sin(tw)
@@ -69,14 +70,14 @@ def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head',nea
         lagt=.14 if mode=='run' else .07
         a=arm_ang(p); al=arm_ang(p-lagt)
         spt=(sh_pt[0],sh_pt[1]+(2.5*math.sin(2*(tw+(p-ph)*2*math.pi)-0.5) if mode=='run' else 0))
-        el=add(spt,down(a,590*S))
+        el=add(spt,down(a,590*S*AS))
         if mode=='run': fa=al+62+0.75*max(al,-20)+8*math.sin(2*math.pi*p+0.9)
         elif mode=='walk': fa=al+18+0.6*max(al,0)
         elif mode=='sit': fa=al+55
         else: fa=al+14
         if near_arm and not far: a,fa=near_arm
-        el=add(spt,down(a,590*S))
-        put(canvas,'forearm',el,fa,far); put(canvas,'uparm',spt,a,far)
+        el=add(spt,down(a,590*S*AS))
+        put(canvas,'forearm',el,fa,far,sx=AS,sy=AS); put(canvas,'uparm',spt,a,far,sx=AS,sy=AS)
     draw_arm(ph,True); draw_leg(L2,True)
     put(canvas,head,head_pt,head_a+head_extra)
     put(canvas,'pelvis',hip,pel)
