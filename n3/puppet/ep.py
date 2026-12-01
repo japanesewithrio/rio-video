@@ -454,7 +454,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                 if ev.get("win"):      # Mio inside the train window (moves off with the train)
                     wx, wy, ww, wh, wsc = ev["win"]; wx += dep * 1300
                     chars += ("<clipPath id='win'><rect x='%.1f' y='%d' width='%d' height='%d'/></clipPath><rect x='%.1f' y='%d' width='%d' height='%d' fill='#9fd3ee' stroke='#3b2a24' stroke-width='4'/>"
-                              "<g clip-path='url(#win)'>%s</g>" % (wx, wy, ww, wh, wx, wy, ww, wh, char(GIRL, wx + ww / 2, wy + wh + 14, wsc, pm, t, po.get("mio", ""))))
+                              "<g clip-path='url(#win)'>%s</g>" % (wx, wy, ww, wh, wx, wy, ww, wh, char(GIRL, wx + ww / 2, wy + wh * .52, wsc, pm, t, po.get("mio", ""))))
                 if ev.get("notes"):
                     for kk, (nx, ny) in enumerate(((70, 250), (130, 200), (730, 210), (1000, 250))):
                         chars += "<text x='%d' y='%.0f' font-size='54' fill='#ffb703' stroke='#3b2a24' stroke-width='2' opacity='%.2f' font-family='Noto Sans CJK JP'>♪</text>" % (nx, ny - 14 * abs(math.sin(t * 5 + kk)), .6 + .4 * math.sin(t * 6 + kk))
