@@ -1,7 +1,7 @@
 import math
 from PIL import Image, ImageDraw
 from rig3 import put,rot,add,down,key,LEN,S,sstep
-AS=0.88   # arm length/size scale (shorter arms)
+AS=0.78   # arm length/size scale (shorter arms)
 def wkey(p):
     tw=2*math.pi*p
     th=24*math.sin(tw)
