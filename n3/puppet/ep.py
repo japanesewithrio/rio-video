@@ -143,7 +143,7 @@ def run_scene(ev, lt, t, p, raw):
             fx += "<path d='M %d %d q 10 16 0 26 q -12 -10 0 -26 z' fill='#8fd3ff' stroke='#3b8ab8' stroke-width='3' opacity='%.2f' transform='translate(0 %.0f)'/>" % (440 + i * 90, 150, pant * (1 - d), d * 60)
     svg = "<svg style='position:absolute;left:0;top:0' xmlns='http://www.w3.org/2000/svg' width='1080' height='608' viewBox='0 0 1080 608'>%s%s%s%s</svg>" % (P.DEFS, FB.PAT, fx, chars)
     def layer(off):
-        q = (cam + off) % 1; s2 = 1 + q * 1.1; op = min(1, q / .12) * min(1, (1 - q) / .25) * (1 - min(1, max(0, (lt - STOP) / .7)))
+        q = (cam + off) % 1; s2 = 1 + q * 1.1; op = (0 if ev.get('nolayers') else 1) * min(1, q / .12) * min(1, (1 - q) / .25) * (1 - min(1, max(0, (lt - STOP) / .7)))
         return "<img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px;transform-origin:540px 250px;transform:scale(%.3f);opacity:%.2f'>" % (raw, s2, op)
     sh = math.sin(t * 40) * 2.5 * run
     return ("<div style='position:absolute;inset:0;transform:translate(%.1fpx,%.1fpx) scale(1.03)'><img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px'>%s%s%s</div>"

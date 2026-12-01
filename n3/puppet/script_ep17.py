@@ -36,9 +36,9 @@ EP = [
     dict(V("07", "rio", shot="two", bg="mach", fit=(160, .42), pos={"rio": 440}, nomio=True, jp="えっと……[二千円《にせんえん》]！ お願《ねが》いします！", mm="အင်း… 2,000 ယန်! ကျေးဇူးပြုပြီး!", ex={R: dict(eye=1.15, brow=.8, worry=.5, sweat=1, smile=.2, look=.7)}, end={R: dict(eye=1.2, brow=.5, worry=.1, smile=.6, look=.7)}, pose={R: "point"}, sfx="beep", sfxat=1.6, post=.6)),
     dict(V("08", "rio", shot="two", bg="mach", fit=(160, .42), pos={"rio": 440}, nomio=True, jp="できた！ [急《いそ》ごう]！", mm="ရပြီ! အမြန်သွားမယ်!", ex={R: dict(shut=1, smile=1, spark=1, nod=5, brow=.7, bounce=.8)})),
     # 5 platform: melody, announcement, Rio dashes in
-    dict(shot="run", bg="plat", dur=3.4, stop=2.9, jp="", mm="ရထားထွက်မယ့် သီချင်း ♪ (発車メロディ) – ပြေးနေတယ်!", sfx="melody", ex={R: dict(mouth=.6)}),
+    dict(shot="run", bg="plat", nolayers=True, dur=3.4, stop=2.9, jp="", mm="ရထားထွက်မယ့် သီချင်း ♪ (発車メロディ) – ပြေးနေတယ်!", sfx="melody", ex={R: dict(mouth=.6)}),
     dict(V("09", "mio", shot="two", bg="plat", fit=(314, .25), pos={"rio": 430}, nomio=True, notes=True, jp="ご注意《ちゅうい》ください。[駆《か》け込《こ》み乗車《じょうしゃ》]は、危《あぶ》ないので、おやめください。", mm="သတိပြုပါ။ ရထားပေါ် ပြေးတက်တာ အန္တရာယ်ရှိလို့ မလုပ်ပါနဲ့။", ex={R: dict(eye=1.3, brow=1, worry=.8, sweat=1, smile=0, shake=.4, look=.6)}, sfxv=.9)),
-    dict(V("10", "rio", shot="run", bg="plat", dur=2.7, stop=2.5, jp="待《ま》って！ 待《ま》って！ 乗《の》ります！", mm="ခဏစောင့်! ခဏစောင့်! စီးမယ်!", sfx="doors", sfxat=1.5, ex={R: dict(mouth=.9)})),
+    dict(V("10", "rio", shot="run", bg="plat", nolayers=True, dur=2.7, stop=2.5, jp="待《ま》って！ 待《ま》って！ 乗《の》ります！", mm="ခဏစောင့်! ခဏစောင့်! စီးမယ်!", sfx="doors", sfxat=1.5, ex={R: dict(mouth=.9)})),
     # 6 missed: train departs with Mio waving in the window
     dict(V("11", "mio", shot="two", bg="miss", fit=(314, .25), pos={"rio": 680}, nomio=True, win=(175, 290, 140, 62, .17), depart=(1.2, 1.9), jp="リオ！ [次《つぎ》の電車《でんしゃ》]で、来《き》てね！", mm="Rio! နောက်ရထားနဲ့ လာခဲ့နော်!", sfx="leave", sfxat=.9, ex={R: dict(eye=.9, brow=.9, worry=1, sweat=1, smile=0, mouth=.4, wide=.5, look=-.6), M: dict(smile=1, brow=.5, eye=1.1, tilt=-4, mouth=.6)}, pose={M: "wave"}, post=1.2)),
     dict(V("12", "rio", shot="two", bg="gone", fit=(314, .25), pos={"rio": 540}, nomio=True, jp="あー……[乗《の》り遅《おく》れた]……。", mm="အာ… ရထားလွတ်သွားပြီ…။", ex={R: dict(SAD, mouth=.3, look=-.5)}, end={R: dict(SAD, droop=1, tilt=5, nod=5, bow=.5)}, post=.5)),
