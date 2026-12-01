@@ -8,16 +8,20 @@ def wkey(p):
     return th, th-flex
 def ikey(p):  # idle: feet planted
     return (4,2) if p==0 else (-5,-3)
-def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head'):
+def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head',near_arm=None,lean_extra=0.0):
     tw=2*math.pi*ph
     if mode=='run':
         lean=4.5+2.0*math.cos(2*tw)+3.0*math.sin(tw); kf=key; ths=.95
         lf=lambda p:key(p)
     elif mode=='walk':
         lean=2.0+1.2*math.cos(2*tw)+1.5*math.sin(tw); lf=wkey; ths=1
+    elif mode=='sit':
+        lean=1.0+0.5*math.sin(tw)
+        lf=lambda p:(86,-2) if p%1<.5 else (80,6)
     else:
         lean=1.0+0.6*math.sin(tw); 
         lf=lambda p:ikey(0 if p%1<.5 else 1)
+    lean+=lean_extra
     def leg(p):
         th,sh=lf(p); th*=(.95 if mode=='run' else 1)
         k=down(th,LEN['thigh']); f=add(k,down(sh,LEN['shin']))
@@ -34,7 +38,7 @@ def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head'):
         hip=(hip[0],hip[1]+ (0))
         pel=lean*.5+2.0*math.sin(tw); up=lean-2.0*math.sin(tw+.1)
         sy=0.985+0.03*hop; hem_k=4
-    else:
+    elif mode in('idle','sit'):
         br=math.sin(tw)
         hip=(hip[0],hip[1]+2*br)
         pel=0.5*math.sin(tw+.3); up=lean+0.8*math.sin(tw+.5)
@@ -60,7 +64,7 @@ def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head'):
     def arm_ang(p):
         if mode=='run': return -key(p)[0]*1.15+6
         if mode=='walk': return -wkey(p)[0]*0.75+3
-        return 3+2*math.sin(2*math.pi*p+.8)+arm_raise
+        return (40 if mode=='sit' else 3)+2*math.sin(2*math.pi*p+.8)+arm_raise
     def draw_arm(p,far):
         lagt=.14 if mode=='run' else .07
         a=arm_ang(p); al=arm_ang(p-lagt)
@@ -68,7 +72,10 @@ def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head'):
         el=add(spt,down(a,590*S))
         if mode=='run': fa=al+62+0.75*max(al,-20)+8*math.sin(2*math.pi*p+0.9)
         elif mode=='walk': fa=al+18+0.6*max(al,0)
+        elif mode=='sit': fa=al+55
         else: fa=al+14
+        if near_arm and not far: a,fa=near_arm
+        el=add(spt,down(a,590*S))
         put(canvas,'forearm',el,fa,far); put(canvas,'uparm',spt,a,far)
     draw_arm(ph,True); draw_leg(L2,True)
     put(canvas,head,head_pt,head_a+head_extra)
