@@ -3,13 +3,14 @@ from PIL import Image, ImageEnhance
 S=0.38
 P={n:Image.open('n3/rig/rio/%s.png'%n).convert('RGBA') for n in ['head','torso','chest','hem','pelvis','uparm','forearm','thigh','shin','shoe']}
 def sc(im): return im.resize((max(1,int(im.width*S)),max(1,int(im.height*S))),Image.LANCZOS)
+for _n in ['smile','happy','surprise','worried','laugh','talk1','talk2','sad']: P['e_'+_n]=Image.open('n3/rig/rio/e_%s.png'%_n).convert('RGBA')
 Ps={k:sc(v) for k,v in P.items()}
 def dark(im,f):
     r,g,b,a=im.split(); 
     return Image.merge('RGBA',[c.point(lambda v:int(v*f)) for c in (r,g,b)]+[a])
 Pd={k:dark(v,.72) for k,v in Ps.items()}
 # pivots in local (orig px) coords
-PIV={'hem':(267,10),'chest':(267,455),'pelvis':(267,204),'head':(378,750),'torso':(267,764),'uparm':(112,62),'forearm':(73,61),'thigh':(118,73),'shin':(132,68),'shoe':(83,55)}
+PIV={**{'e_'+_n:(378,750) for _n in ['smile','happy','surprise','worried','laugh','talk1','talk2','sad']},'hem':(267,10),'chest':(267,455),'pelvis':(267,204),'head':(378,750),'torso':(267,764),'uparm':(112,62),'forearm':(73,61),'thigh':(118,73),'shin':(132,68),'shoe':(83,55)}
 def put(canvas,key,target,ang,far=False,sx=1,sy=1):
     im=(Pd if far else Ps)[key]; px,py=PIV[key]; px*=S; py*=S
     if sx!=1 or sy!=1:

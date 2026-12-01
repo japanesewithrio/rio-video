@@ -8,7 +8,7 @@ def wkey(p):
     return th, th-flex
 def ikey(p):  # idle: feet planted
     return (4,2) if p==0 else (-5,-3)
-def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0):
+def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0,head='head'):
     tw=2*math.pi*ph
     if mode=='run':
         lean=4.5+2.0*math.cos(2*tw)+3.0*math.sin(tw); kf=key; ths=.95
@@ -71,7 +71,7 @@ def pose(canvas,ph,gx,gy,mode='run',head_extra=0.0,arm_raise=0.0):
         else: fa=al+14
         put(canvas,'forearm',el,fa,far); put(canvas,'uparm',spt,a,far)
     draw_arm(ph,True); draw_leg(L2,True)
-    put(canvas,'head',head_pt,head_a+head_extra)
+    put(canvas,head,head_pt,head_a+head_extra)
     put(canvas,'pelvis',hip,pel)
     hem_ang=up+hem_k*math.sin(tw-1.0)+0.35*hem_k*math.cos(2*tw)
     put(canvas,'chest',W,up,sx=sx,sy=sy); put(canvas,'hem',tpt(267,445),hem_ang,sx=sx,sy=sy)
