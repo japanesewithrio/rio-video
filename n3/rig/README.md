@@ -10,3 +10,7 @@ TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
 ## front3 / wave_art (Dec 2)
 - front3.py: front-view rig v3 (sockets removed, shoulder pivots at torso edge, raised-arm upper arm drawn behind torso, palm x1.3). Parts in front3/.
 - wave_art/: ChatGPT upper-body wave sheet (user-preferred style, slightly 3/4). piece.png = forearm+hand (pivot ~(112,592) in p1.png), base.png = body without it. Demo: ref/wave_new.mp4.
+
+## poses/ and hands/ (Dec 2, ChatGPT sheets)
+- poses/p01..p12: headless upper bodies (relaxed, wave, point side, point up, thumb, OK, explain, welcome, hand-on-chest, stand/bow, arms crossed, chin). info.json: {idx:[neck_cx,neck_top,neck_w,bbox]} in sheet coords; chin.json: chin anchor (x,y) of exp2/smile.png. Head placement: scale 0.93, chin -> (neck_cx, neck_top+22).
+- hands/: palm,cup,fist,point,thumb,ok,peace,card (IC card),phone,pen,pinch,offer.
