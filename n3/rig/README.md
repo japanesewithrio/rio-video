@@ -18,3 +18,4 @@ TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
 ## runs/ (Dec 2): full-body flipbooks
 - runs/side/s01..s12 = side RUN cycle (12 frames @24fps), s13..s24 = WALK cycle. runs/front/f01..f04 standing/shocked/sad/thumb (waist-up), f05..f08 run toward camera (4), f09..f12 walk toward camera (4).
 - Anchor: x = mean x of top 45% (head/torso); y = bottom of crop = ground.
+- runs/run8/r1..r8: 8-pose run (contact/down/passing/up x2), info.json has feet height above ground; play at 12fps.
