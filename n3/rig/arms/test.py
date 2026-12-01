@@ -1,7 +1,7 @@
 import numpy as np, math, subprocess, os
 from PIL import Image
 F=[Image.open(f'a{i}.png') for i in range(1,5)]
-N=Image.open('arm_near.png'); Fa=Image.open('arm_near.png'); import numpy as _n; _a=_n.array(Fa).astype(float); _a[...,:3]*=0.88; Fa=Image.fromarray(_a.astype('uint8'))
+N=Image.open('arm_near.png'); Fa=Image.open('arm_far2.png')
 def hood(im):
     a=np.array(im);m=(a[...,3]>128)&(a[...,:3].min(2)>185)&((a[...,:3].max(2)-a[...,:3].min(2))<22)
     ys,xs=np.where(m); ys2=ys[ys>im.height*0.12]; 
