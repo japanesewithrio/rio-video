@@ -66,6 +66,74 @@ LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 GRAN = dict(P.MIO, skin="#f3d3bf", shade="#e2b9a3", hair="#c9c9d2", hair2="#e6e6ee", brow="#8a8a92", cloth="#cfe3d4", cloth2="#a8c4b0", blouse="#c9bfe6", gran=True)
 GIRL = dict(P.MIO, skin="#fbe3d2", shade="#f0c4ad", hair="#26222e", hair2="#4a4560", brow="#2a2330", cloth="#ffd9a0", cloth2="#e8bb78", style="casual", girl=True)
 RIO_DATE = dict(P.RIO, jacket="#8a2f3c")
+STAFF = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#26222e", hair2="#3a3544", brow="#2a2330", style="casual", cloth="#2c3a5c", cloth2="#1f2a45", dad=True)
+def cap_svg(x, y, sc):
+    return ("<g transform='translate(%.1f %.1f) scale(%.3f)'><path d='M -105 -40 Q -100 -150 0 -150 Q 100 -150 105 -40 L 105 -20 Q 0 -45 -105 -20 Z' fill='#243456' stroke='#3b2a24' stroke-width='6'/>"
+            "<path d='M -118 -22 Q 0 -60 118 -22 L 118 -4 Q 0 -36 -118 -4 Z' fill='#162038' stroke='#3b2a24' stroke-width='5'/><circle cx='0' cy='-96' r='20' fill='#f2c200' stroke='#3b2a24' stroke-width='4'/></g>") % (x, y, sc)
+PH = [0.0, 1.0, 0.0]   # run phase, run strength, pant
+def _run_legs(c, pants, shoe, t, step=0):
+    s = ""; ph, k, pant = PH
+    for side in (-1, 1):
+        psi = ph + (0 if side < 0 else math.pi)
+        up = max(0, math.sin(psi)) * k; lift = up * 165
+        x = 55 * side + up * 12 * side; h = 430 - lift
+        s += "<rect x='%d' y='560' width='86' height='%d' rx='30' fill='%s' %s/>" % (x - 43, h, pants, LN)
+        if up > .15:
+            s += "<ellipse cx='%d' cy='%d' rx='46' ry='30' fill='%s' %s/>" % (x, 560 + h - 70, pants, LN)
+        sc = 1 + .25 * up
+        s += "<ellipse cx='%d' cy='%d' rx='%d' ry='%d' fill='%s' %s/>" % (x + 10 * side, 1010 - lift, 56 * sc, 26 * sc, shoe, LN)
+    return s
+def _run_arm(c, side, sleeve, t, swing=0):
+    ph, k, pant = PH; sx = 122 * side
+    if pant > 0:
+        el = (sx + 40 * side, 360 + 40 * pant); wr = (sx * .85, 360 + 160 * pant + 5 * math.sin(t * 9))
+        return FB.limb(((sx, 220), el, wr), sleeve) + FB.hand(c, wr[0], wr[1] + 10, 0, side)
+    psi = ph + (math.pi if side < 0 else 0); p = math.sin(psi) * k
+    el = (sx + 52 * side, 345)
+    wy = 350 - 130 * max(-.25, p) - (0 if p > -.25 else (p + .25) * 120)
+    wr = (sx + (18 + 20 * (1 - max(0, p))) * side, wy)
+    return FB.limb(((sx, 220), el, wr), sleeve) + FB.hand(c, wr[0], wr[1] + 10, 0, side)
+def run_scene(ev, lt, t, p, raw):
+    """Front view: Rio runs toward the camera on the road (world layers rush out of the vanishing point)."""
+    STOP = ev.get("stop", ev["d"] - 1.2)
+    run = min(1, lt / .3) * (1 if lt < STOP else max(0, 1 - (lt - STOP) / .6))
+    pant = 0 if lt < STOP + .3 else min(1, (lt - STOP - .3) / .4)
+    ph = 2 * math.pi * 2.3 * .85 * min(lt, STOP + .3)
+    PH[0], PH[1], PH[2] = ph, run, pant
+    cam = .35 * min(lt, STOP + .6) * (.3 + .7 * run)
+    breath = math.sin(t * 7.5)
+    p = dict(p); p.update(tilt=3 * math.sin(ph) * run, nod=6 * pant, bow=.45 * pant)
+    if ev.get("runface") is None:
+        p.update(eye=1.1, brow=.7 * run + .4 * pant, worry=.4 * run + .6 * pant, sweat=1, smile=.05, wide=.7)
+        p["mouth"] = max(p.get("mouth", 0), (.45 + .4 * abs(math.sin(ph)) * run) if pant == 0 else .5 + .35 * (breath * .5 + .5))
+    bob = abs(math.sin(ph)) * 24 * run
+    lean = 4 * run * math.sin(ph) * .6
+    u = min(1, lt / STOP); u = u * u * (3 - 2 * u) * .35 + u * .65
+    sc = .2 + .27 * u ** 1.1; foot = 482 + (590 - 482) * u ** 1.1
+    old = FB.legs, FB.arm_down; FB.legs, FB.arm_down = _run_legs, _run_arm
+    try:
+        chars = ("<g transform='translate(0 %.1f) rotate(%.2f 540 %.0f)'>" % (-bob * sc / .44 + 3 * pant * breath, lean, foot)) + char(ev.get("rio_style") or dict(P.RIO, style="casual"), 540, foot - 1010 * sc, sc, p, t, "") + "</g>"
+    finally:
+        FB.legs, FB.arm_down = old
+    fx = ""
+    for i in range(14):
+        ang = i * 2 * math.pi / 14 + .2; d = (t * 1.6 + i * .37) % 1
+        r0 = 120 + d * 520; r1 = r0 + 40 + d * 120
+        fx += "<line x1='%.0f' y1='%.0f' x2='%.0f' y2='%.0f' stroke='#fff' stroke-width='5' stroke-linecap='round' opacity='%.2f'/>" % (
+            540 + r0 * math.cos(ang) * 1.5, 250 + r0 * math.sin(ang), 540 + r1 * math.cos(ang) * 1.5, 250 + r1 * math.sin(ang), .55 * run * (1 - d * .4))
+    fx += "<ellipse cx='540' cy='%.0f' rx='%d' ry='%d' fill='#000' opacity='.2'/>" % (foot, (270 * sc) - 30 * sc * abs(math.sin(ph)) * run, 30 * sc)
+    if pant > 0:
+        for i in range(3):
+            d = (t * 1.1 + i / 3) % 1
+            fx += "<path d='M %d %d q 10 16 0 26 q -12 -10 0 -26 z' fill='#8fd3ff' stroke='#3b8ab8' stroke-width='3' opacity='%.2f' transform='translate(0 %.0f)'/>" % (440 + i * 90, 150, pant * (1 - d), d * 60)
+    svg = "<svg style='position:absolute;left:0;top:0' xmlns='http://www.w3.org/2000/svg' width='1080' height='608' viewBox='0 0 1080 608'>%s%s%s%s</svg>" % (P.DEFS, FB.PAT, fx, chars)
+    def layer(off):
+        q = (cam + off) % 1; s2 = 1 + q * 1.1; op = min(1, q / .12) * min(1, (1 - q) / .25) * (1 - min(1, max(0, (lt - STOP) / .7)))
+        return "<img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px;transform-origin:540px 250px;transform:scale(%.3f);opacity:%.2f'>" % (raw, s2, op)
+    sh = math.sin(t * 40) * 2.5 * run
+    return ("<div style='position:absolute;inset:0;transform:translate(%.1fpx,%.1fpx) scale(1.03)'><img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px'>%s%s%s</div>"
+            % (sh, abs(sh), raw, layer(0), layer(.5), svg))
+
 DAD = dict(P.RIO, skin="#d9a47c", shade="#c08a62", hair="#6d6d73", hair2="#9a9aa2", brow="#4a4a50", jacket="#6b4f3a", dad=True)
 SLEEVE = {("rio", "myanmar"): "#2c3550", ("mio", "myanmar"): "#f7c6d0"}
 def arm(c, sh, el, hd, front=False, fist=None, osc=0):
@@ -354,14 +422,16 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
     sway = math.sin(t * 1.9) * 5 if ev.get("sway", SWAY) else 0
     if ev.get("quake"):         # camera shake that dies out
         sway += ev["quake"] * 26 * math.sin(t * 70) * math.exp(-lt * 3.5)
-    if ev["shot"] == "moon":
+    if ev["shot"] == "run":
+        body += "<div class='band'>%s</div>" % run_scene(ev, lt, t, params(ev, "rio", t, env, i), bgs[ev["bg"] + "_raw"])
+    elif ev["shot"] == "moon":
         body += "<div class='band'><img src='file://%s' style='transform:scale(%.3f)'><div class='cap'>%s</div></div>" % (bgs["moon"], 1 + .04 * lt, ev["mm"])
     else:
         if ev["shot"] in ("two", "two_up"):
             po = ev.get("pose", {})
             pr, pm = params(ev, "rio", t, env, i), params(ev, "mio", t, env, i)
             if FULL:
-                xs = {"rio": 350, "mio": 730}; ys, sc = FULL_FIT
+                xs = {"rio": 350, "mio": 730}; ys, sc = ev.get("fit", FULL_FIT)
                 xs.update(ev.get("pos", {}))
                 for who, en in ev.get("enter", {}).items():     # walk from x0 (after an optional delay)
                     x0, dur0, dl = (tuple(en) + (0,))[:3]
@@ -372,7 +442,22 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                     k4 = (lt - t0) / d0
                     if 0 <= k4 <= 1:
                         (pr if who == "rio" else pm)["spin"] = k4
-                chars = char(RIO_DATE if ev.get("date") else P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) + char(GIRL if ev.get("girl") else P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
+                dep = 0
+                if ev.get("depart"):
+                    d0, d1 = ev["depart"]; k5 = max(0, min(1, (lt - d0) / d1)); dep = k5 * k5 * (3 - 2 * k5)
+                second = ""
+                if ev.get("staff"):
+                    second = char(STAFF, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", "")) + cap_svg(xs["mio"], ys + 6, sc * .97)
+                elif not ev.get("nomio"):
+                    second = char(GIRL if ev.get("girl") else P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
+                chars = (char(RIO_DATE if ev.get("date") else P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) if not ev.get("norio") else "") + second
+                if ev.get("win"):      # Mio inside the train window (moves off with the train)
+                    wx, wy, ww, wh, wsc = ev["win"]; wx += dep * 1300
+                    chars += ("<clipPath id='win'><rect x='%.1f' y='%d' width='%d' height='%d'/></clipPath><rect x='%.1f' y='%d' width='%d' height='%d' fill='#9fd3ee' stroke='#3b2a24' stroke-width='4'/>"
+                              "<g clip-path='url(#win)'>%s</g>" % (wx, wy, ww, wh, wx, wy, ww, wh, char(GIRL, wx + ww / 2, wy + wh + 14, wsc, pm, t, po.get("mio", ""))))
+                if ev.get("notes"):
+                    for kk, (nx, ny) in enumerate(((70, 250), (130, 200), (730, 210), (1000, 250))):
+                        chars += "<text x='%d' y='%.0f' font-size='54' fill='#ffb703' stroke='#3b2a24' stroke-width='2' opacity='%.2f' font-family='Noto Sans CJK JP'>♪</text>" % (nx, ny - 14 * abs(math.sin(t * 5 + kk)), .6 + .4 * math.sin(t * 6 + kk))
             else:
                 chars = char(P.RIO, 330, 250, .95, pr, t, po.get("rio", "")) + char(P.MIO, 750, 262, .92, pm, t, po.get("mio", ""))
         elif ev["shot"] == "gran":
@@ -400,7 +485,11 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             chars += tb
         svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='608' viewBox='0 0 1080 608'>%s"
                "<g transform='translate(%.1f 0) translate(540 304) scale(%.4f) translate(-540 -304)'>%s</g></svg>" % (P.DEFS + FB.PAT, sway, zoom, chars))
-        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, svg,
+        gone = ""
+        if ev.get("depart"):
+            d0, d1 = ev["depart"]; k5 = max(0, min(1, (lt - d0) / d1)); k5 = k5 * k5 * (3 - 2 * k5)
+            gone = "<img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px;clip-path:inset(255px %.0fpx 216px 0)'>" % (bgs["gone_raw"], max(0, 1080 - k5 * 1300))
+        body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s%s%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, gone, svg,
             "<div style='position:absolute;inset:0;background:#0a1238;opacity:%.2f'></div>" % ev["dark"] if ev.get("dark") else "")
     if ev.get("follow"):
         pz = 1 + .06 * abs(math.sin(t * 5))
@@ -449,6 +538,44 @@ def sfx(kind):
         for k, f in enumerate(notes):
             st2 = k * .16; m = (t >= st2) & (t < st2 + .15); tt = t[m] - st2
             x[m] += (np.sign(np.sin(2 * np.pi * f * tt)) * .1).astype(np.float32)
+    elif kind == "beep":     # IC card ピッ
+        m = t < .12; x[m] += (np.sin(2 * np.pi * 2000 * t[m]) * .35).astype(np.float32)
+    elif kind == "buzz":     # gate closed: ピンポーン + red flap
+        for st2, f in ((0, 1100), (.22, 1100)):
+            m = (t >= st2) & (t < st2 + .18); tt = t[m] - st2
+            x[m] += (np.sign(np.sin(2 * np.pi * f * tt)) * .16 + np.sin(2 * np.pi * f * 1.5 * tt) * .1).astype(np.float32)
+    elif kind == "chime":    # ding-dong
+        for st2, f in ((0, 880), (.5, 659)):
+            m = t >= st2; tt = t[m] - st2
+            x[m] += (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 3.2) * .3).astype(np.float32)
+    elif kind == "melody":   # 発車メロディ (original short jingle)
+        n2 = int(SR * 3.2); t = np.arange(n2) / SR; x = np.zeros(n2, np.float32)
+        for k, f in enumerate((784, 988, 1175, 988, 1319, 1175, 988, 1175, 1568, 1319, 1175, 988)):
+            st2 = k * .24; m = (t >= st2) & (t < st2 + .6); tt = t[m] - st2
+            x[m] += ((np.sin(2 * np.pi * f * tt) + .3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 5) * .16).astype(np.float32)
+    elif kind == "doors":    # プシュー + close thud
+        rng = np.random.default_rng(4); n2 = int(SR * 1.6); t = np.arange(n2) / SR; x = np.zeros(n2, np.float32)
+        nz = rng.standard_normal(n2); nz = np.convolve(nz, np.ones(6) / 6, "same")
+        x += (nz * np.exp(-t * 2.5) * .22).astype(np.float32); m = t > .9
+        x[m] += (np.sin(2 * np.pi * 80 * (t[m] - .9)) * np.exp(-(t[m] - .9) * 14) * .6).astype(np.float32)
+    elif kind == "leave":    # train rumbling away
+        rng = np.random.default_rng(6); n2 = int(SR * 3.5); t = np.arange(n2) / SR
+        nz = np.convolve(rng.standard_normal(n2), np.ones(40) / 40, "same")
+        x = (nz * np.minimum(1, t * 2) * np.exp(-np.maximum(0, t - 1.2) * 1.1) * .9 + np.sin(2 * np.pi * (60 + 25 * t) * t) * np.exp(-np.maximum(0, t - 1) * 1.2) * .2).astype(np.float32)
+    elif kind == "arrive":   # train arriving: rising rumble + hiss
+        rng = np.random.default_rng(8); n2 = int(SR * 3.5); t = np.arange(n2) / SR
+        nz = np.convolve(rng.standard_normal(n2), np.ones(30) / 30, "same")
+        x = (nz * np.minimum(1, t / 2.5) * np.exp(-np.maximum(0, t - 2.8) * 3) * .8).astype(np.float32)
+    elif kind == "runsteps":   # footsteps while running toward the camera, then panting
+        n2 = int(SR * 5.0); x = np.zeros(n2, np.float32); rng = np.random.default_rng(2)
+        for st2 in np.arange(.15, 3.6, .256):
+            k = np.arange(int(.12 * SR)) / SR; th = np.sin(2 * math.pi * 95 * k) * np.exp(-k * 38) * .5 + rng.standard_normal(len(k)) * np.exp(-k * 90) * .08
+            s0 = int(st2 * SR); x[s0:s0 + len(th)] += th.astype(np.float32)
+        for k0 in np.arange(4.1, 4.8, .85):
+            L = int(.4 * SR); env = np.sin(np.linspace(0, math.pi, L)) ** 2; nz = np.convolve(rng.standard_normal(L), np.ones(8) / 8, "same")
+            s0 = int(k0 * SR); x[s0:s0 + L] += (nz * env * .18).astype(np.float32)
+    elif kind == "step":
+        m = t < .1; x[m] += (np.sin(2 * np.pi * 110 * t[m]) * np.exp(-t[m] * 40) * .5).astype(np.float32)
     return x
 
 
@@ -522,6 +649,7 @@ def main():
     im.crop((180, 60, 900, 465)).resize((1080, 608)).filter(ImageFilter.GaussianBlur(BG["cu"][1])).save(os.path.join(tmp, "cu.jpg")); bgs["cu"] = os.path.join(tmp, "cu.jpg")
     for nm, f in BG.get("scenes", {}).items():
         im = Image.open(os.path.join(A, f)).convert("RGB").resize((1080, 608))
+        im.save(os.path.join(tmp, nm + "_raw.jpg")); bgs[nm + "_raw"] = os.path.join(tmp, nm + "_raw.jpg")
         im.filter(ImageFilter.GaussianBlur(BG["two"][1])).save(os.path.join(tmp, nm + "_two.jpg")); bgs[nm + "_two"] = os.path.join(tmp, nm + "_two.jpg")
         im.crop((180, 60, 900, 465)).resize((1080, 608)).filter(ImageFilter.GaussianBlur(BG["cu"][1])).save(os.path.join(tmp, nm + "_cu.jpg")); bgs[nm + "_cu"] = os.path.join(tmp, nm + "_cu.jpg")
     if BG.get("moon"):
