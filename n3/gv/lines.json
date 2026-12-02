@@ -100,5 +100,41 @@
   "voice": "Achird",
   "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: sleepy, sheepish. Say only the line.",
   "text": "授業中、寝ちゃった……。"
+ },
+ {
+  "out": "ml_18.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: suspicious, half smiling. Say only the line.",
+  "text": "じゃあ、なんで遅れたの？"
+ },
+ {
+  "out": "ml_19.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: small guilty voice, then a little laugh. Say only the line.",
+  "text": "……実は、寝坊しちゃった。"
+ },
+ {
+  "out": "ml_20.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: triumphant, laughing. Say only the line.",
+  "text": "やっぱり！"
+ },
+ {
+  "out": "ml_21.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: apologetic but cheerful, generous. Say only the line.",
+  "text": "ごめんね！ お詫びに、ジュースおごるよ！"
+ },
+ {
+  "out": "ml_22.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: happy, then suddenly realizing something, deflating. Say only the line.",
+  "text": "やった！ ……あれ？ 財布、家に忘れちゃった……。"
+ },
+ {
+  "out": "ml_23.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing hard, teasing. Say only the line.",
+  "text": "リオも「ちゃった」じゃん！"
  }
 ]
