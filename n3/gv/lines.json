@@ -136,5 +136,29 @@
   "voice": "Laomedeia",
   "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing hard, teasing. Say only the line.",
   "text": "リオも「ちゃった」じゃん！"
+ },
+ {
+  "out": "ml_02b.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice. Speak this Japanese line clearly and naturally, at normal native speed, in this manner: apologizing loudly, a little out of breath but every word clear. Pronounce every word clearly. Say exactly the line and nothing else: no extra sounds, no laughing, no fillers.",
+  "text": "ごめーん！ 遅れちゃった！"
+ },
+ {
+  "out": "ml_07b.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line clearly and naturally, at normal native speed, in this manner: shocked, short and loud. Pronounce every word clearly. Say exactly the line and nothing else: no extra sounds, no laughing, no fillers.",
+  "text": "とおっ！"
+ },
+ {
+  "out": "ml_10b.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice. Speak this Japanese line clearly and naturally, at normal native speed, in this manner: teasing, playful smile in the voice. Pronounce every word clearly. Say exactly the line and nothing else: no extra sounds, no laughing, no fillers.",
+  "text": "うそうそ。駅からだよ〜。"
+ },
+ {
+  "out": "ml_17b.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line clearly and naturally, at normal native speed, in this manner: sleepy, sheepish. Pronounce every word clearly. Say exactly the line and nothing else: no extra sounds, no laughing, no fillers.",
+  "text": "授業中、寝ちゃった……。"
  }
 ]
