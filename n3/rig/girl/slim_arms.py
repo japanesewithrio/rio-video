@@ -40,7 +40,7 @@ for k in range(1, 13):
     bgm = ~opq; bgm[-3:] = False
     dbg = ndi.gaussian_filter(ndi.distance_transform_edt(~bgm), 2.5)  # smooth: no wobbly new edge
     dh = ndi.distance_transform_edt(~hands) if hands.any() else np.full((H, W), 1e9)
-    Dmap = D * np.clip((dh - 6) / 40, 0, 1)
+    Dmap = D * np.clip((dh - 4) / 22, 0, 1)   # short taper: forearms get slimmer too
     f = dbg - Dmap                                    # >0 stays
     out = a.copy()
     sel = region & (Dmap > 0.3)
