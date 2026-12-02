@@ -5,7 +5,7 @@ import os, shutil
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-SLOPE = 0.15; LINE = np.array([77, 45, 50], np.float32); T = 3.5
+SLOPE = 0.15; BULGE = 28; LINE = np.array([77, 45, 50], np.float32); T = 3.5
 for k in range(1, 5):
     fn = f'girl/arms/b{k}.png'; raw = f'girl/arms/b{k}_raw.png'
     if not os.path.exists(raw): shutil.copy(fn, raw)
@@ -18,7 +18,14 @@ for k in range(1, 5):
     yr = y_b - 25
     x_low = np.where(al[yr])[0].min() + 2
     yy = np.arange(a.shape[0])[:, None]; xx = np.arange(a.shape[1])[None, :]
-    back = x_low + (yr - yy) * SLOPE
+    # curved back: quadratic Bezier from the shoulder top to the hem, bulging backwards (shoulder blade)
+    p0 = np.array([x_low + (yr - y_t) * SLOPE + 10, y_t - 8.0])   # shoulder top
+    p2 = np.array([float(x_low), float(yr)])
+    p1 = np.array([min(p0[0], p2[0]) - BULGE, y_t + 0.35 * (yr - y_t)])
+    t = np.linspace(0, 1, 400)[:, None]
+    curve = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t ** 2 * p2
+    xb = np.interp(np.arange(a.shape[0]), curve[:, 1], curve[:, 0])
+    back = xb[:, None] + 0 * yy
     hair = a[..., :3].max(2) < 90
     cut = al & (xx < back) & (yy >= y_t - 10) & (yy <= yr) & ~hair
     keep = al & ~cut

@@ -11,7 +11,7 @@ B = [Image.open(f'{D}/b{i}.png') for i in range(1, 5)]
 BI = json.load(open(f'{D}/body_info.json'))
 NEAR = Image.open(f'{D}/arm_near.png'); FAR = Image.open(f'{D}/arm_far.png')
 PIV = json.load(open(f'{D}/arm_info.json'))['pivot']
-ARM_S = 0.21                     # arm piece -> body scale (Ye: smaller arms)
+ARM_S = 0.19                     # arm piece -> body scale (Ye: smaller arms)
 SWING = 28                       # degrees each way
 CENTER = -8                      # rest angle: forearm about horizontal at chest height
 OUT_W, OUT_H, VIEW = 700, 640, 0.56
@@ -30,8 +30,8 @@ def shoulder(im):
 
 SH = [shoulder(b) for b in B]
 
-PONY_SWING = [2, 8, -2, -6]      # ponytail angle per body frame (deg, + = tail end goes down)
-BUST = [1, -4, 3, 2]             # bust offset per body frame (px, lags the body bob)
+PONY_SWING = [3, 12, -3, -9]      # ponytail angle per body frame (deg, + = tail end goes down)
+BUST = [1, -6, 4, 3]             # bust offset per body frame (px, lags the body bob)
 
 
 def split_pony(im, info):
@@ -110,7 +110,7 @@ def frame(k):
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); put_arm(lay, FAR, (sh[0] + 10, sh[1] - 4), thf); c.alpha_composite(lay)
     rest, pony, piv, bust = PARTS[i]
     big = Image.new('RGBA', body.size, (0, 0, 0, 0)); big.alpha_composite(pony)
-    big = big.rotate(PONY_SWING[i] + 3 * math.sin(ph), resample=Image.BICUBIC, center=piv)
+    big = big.rotate(PONY_SWING[i] + 5 * math.sin(ph), resample=Image.BICUBIC, center=piv)
     c.alpha_composite(big, (ox, oy))
     c.alpha_composite(bounce(rest, bust, BUST[i]), (ox, oy))
     c.alpha_composite(BASES[i], (ox, oy))          # un-rotated ponytail root hides the seam at the hair tie
