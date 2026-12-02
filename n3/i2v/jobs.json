@@ -1,142 +1,135 @@
 [
  {
-  "in": "mv_01.jpg",
-  "out": "mv_01.mp4",
-  "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "An anime girl with round glasses and a black ponytail runs fast along a sunny autumn street toward the right, arms pumping, ponytail flying, side view, the camera tracks with her so she stays in frame, the background scrolls by. Keep exactly the same flat 2D anime art style, the same face, glasses, hair and clothes. Smooth natural running animation."
- },
- {
   "in": "mv_11.jpg",
-  "out": "mv_11.mp4",
+  "out": "mvc_11.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Both laugh together. The boy puts his hand on his chest, relieved, laughing. The girl with glasses laughs with her eyes closed. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Both smile happily. The boy puts his hand on his chest, relieved. The girl with glasses smiles with her eyes closed, shoulders shaking with laughter. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_17.jpg",
-  "out": "mv_17.mp4",
+  "out": "mvc_17.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "The girl with glasses laughs hard and teases the boy with her arms open. The boy is embarrassed with a worried smile. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The girl with glasses smiles widely and teases the boy with her arms open. The boy is embarrassed with a worried smile. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_02.jpg",
-  "out": "mv_02.mp4",
+  "out": "mvc_02.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "The girl with round glasses and a black ponytail is out of breath, palms pressed together, apologizing and bowing her head slightly while talking quickly. The boy in the grey hoodie looks surprised and blinks. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The girl with round glasses and a black ponytail is out of breath, palms pressed together, apologizing with small bows of her head. The boy in the grey hoodie looks surprised and blinks. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_09.jpg",
-  "out": "mv_09.mp4",
+  "out": "mvc_09.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "The boy is totally shocked and shouts at the girl. The girl with glasses smiles proudly with a thumbs up. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The boy is totally shocked and stares at the girl. The girl with glasses smiles proudly with a thumbs up. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_16.jpg",
-  "out": "mv_16.mp4",
+  "out": "mvc_16.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the boy: happy at first, then he suddenly freezes, looks worried and pale, and talks slowly. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy: happy at first, then he suddenly freezes and looks worried. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_10.jpg",
-  "out": "mv_10.mp4",
+  "out": "mvc_10.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses laughing and teasing, waving one hand as if saying just kidding, talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses smiling and teasing, waving one hand as if saying just kidding. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_14.jpg",
-  "out": "mv_14.mp4",
+  "out": "mvc_14.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "The boy laughs triumphantly, pointing his finger up as if saying I knew it. The girl with glasses is embarrassed and looks away. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The boy grins triumphantly, pointing his finger up as if saying I knew it. The girl with glasses is embarrassed and looks away. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_22.jpg",
-  "out": "mv_22.mp4",
+  "out": "mvc_22.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Both wave goodbye to the viewer, smiling and laughing, the girl's ponytail swings. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Both wave goodbye to the viewer, smiling, the girl's ponytail swings. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_08.jpg",
-  "out": "mv_08.mp4",
+  "out": "mvc_08.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses, proud and cheerful, thumbs up, talking happily, her ponytail bounces. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, proud and cheerful, thumbs up, her ponytail bounces. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_07.jpg",
-  "out": "mv_07.mp4",
+  "out": "mvc_07.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the boy, shocked, his jaw drops and he leans back, shouting one short word. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, shocked, eyes wide, he leans back in surprise. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_15.jpg",
-  "out": "mv_15.mp4",
+  "out": "mvc_15.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses, palms together apologizing, then smiling generously and talking cheerfully. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, palms together apologizing, then a generous smile. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_13.jpg",
-  "out": "mv_13.mp4",
+  "out": "mvc_13.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chin, confessing with an awkward little laugh. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chin, awkward smile. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_04.jpg",
-  "out": "mv_04.mp4",
+  "out": "mvc_04.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chest, looking away shyly, blushing, talking in a small voice. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chest, looking away shyly and blushing. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_00.jpg",
-  "out": "mv_00.mp4",
+  "out": "mvc_00.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of an anime boy in a grey hoodie waiting on the street with his arms crossed, worried and a little bored, he sighs, glances to the side and mutters. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of an anime boy in a grey hoodie waiting on the street with his arms crossed, worried and a little bored, he sighs through his nose, glances to the side and taps his arm. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_03.jpg",
-  "out": "mv_03.mp4",
+  "out": "mvc_03.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the boy smiling kindly, giving a thumbs up, nodding and talking in a teasing friendly way. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy smiling kindly, giving a thumbs up and nodding, a little teasing look. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_05.jpg",
-  "out": "mv_05.mp4",
+  "out": "mvc_05.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the boy, surprised, eyes wide, pointing to the side and talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, surprised, eyes wide, pointing to the side. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_06.jpg",
-  "out": "mv_06.mp4",
+  "out": "mvc_06.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses, guilty, looking down, saying one small word, fidgeting. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, guilty, looking down, fidgeting. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_12.jpg",
-  "out": "mv_12.mp4",
+  "out": "mvc_12.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the boy, suspicious, hand on his chin, narrowing his eyes, asking a question with a small smile. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, suspicious, hand on his chin, narrowing his eyes with a small smile. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  },
  {
   "in": "mv_18.jpg",
-  "out": "mv_18.mp4",
+  "out": "mvc_18.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
-  "prompt": "Close-up of the girl with glasses explaining with her index finger up, friendly teacher smile, talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Vertical 9:16 anime shot. Smooth natural anime acting, blinking."
+  "neg": "talking, open mouth, teeth, extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, glasses on the boy, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses explaining with her index finger up, friendly teacher smile, nodding. IMPORTANT: mouths stay gently closed the whole time, nobody talks or opens the mouth. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. The boy never wears glasses. Static camera. Smooth natural anime acting, blinking. Vertical 9:16 anime shot."
  }
 ]
