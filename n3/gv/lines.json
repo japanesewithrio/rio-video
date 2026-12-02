@@ -76,5 +76,29 @@
   "voice": "Laomedeia",
   "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: cheerful goodbye. Say only the line.",
   "text": "バイバーイ！"
+ },
+ {
+  "out": "ml_14.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: friendly, explaining to viewers. Say only the line.",
+  "text": "「〜ちゃった」は、「しまった！」っていう気持ちだよ。"
+ },
+ {
+  "out": "ml_15.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: embarrassed, scratching his head. Say only the line.",
+  "text": "宿題、忘れちゃった。"
+ },
+ {
+  "out": "ml_16.wav",
+  "voice": "Laomedeia",
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: guilty but cute. Say only the line.",
+  "text": "ケーキ、全部食べちゃった。"
+ },
+ {
+  "out": "ml_17.wav",
+  "voice": "Achird",
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: sleepy, sheepish. Say only the line.",
+  "text": "授業中、寝ちゃった……。"
  }
 ]
