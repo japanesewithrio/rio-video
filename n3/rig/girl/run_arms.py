@@ -31,7 +31,7 @@ def shoulder(im):
 SH = [shoulder(b) for b in B]
 
 PONY_SWING = [3, 12, -3, -9]      # ponytail angle per body frame (deg, + = tail end goes down)
-BUST = [2, -9, 6, 4]             # bust offset per body frame (px, lags the body bob)
+BUST = [3, -14, 9, 6]             # bust offset per body frame (px, lags the body bob)
 
 
 def split_pony(im, info):
@@ -64,7 +64,7 @@ def split_pony(im, info):
     return (Image.fromarray(rest.astype(np.uint8)), Image.fromarray(pony.astype(np.uint8)), (float(tx), float(ty + 6)), bust)
 
 
-def bounce(im, centre, dy, sigma=42):
+def bounce(im, centre, dy, sigma=48):
     if centre is None or dy == 0: return im
     from scipy.ndimage import map_coordinates
     a = np.asarray(im).astype(np.float32); H, W = a.shape[:2]
