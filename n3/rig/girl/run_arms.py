@@ -31,7 +31,7 @@ def shoulder(im):
 SH = [shoulder(b) for b in B]
 
 PONY_SWING = [3, 12, -3, -9]      # ponytail angle per body frame (deg, + = tail end goes down)
-BUST = [1, -6, 4, 3]             # bust offset per body frame (px, lags the body bob)
+BUST = [2, -9, 6, 4]             # bust offset per body frame (px, lags the body bob)
 
 
 def split_pony(im, info):
