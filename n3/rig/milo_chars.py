@@ -84,3 +84,25 @@ def milo(pose, head, pad=60):
     can.alpha_composite(body, (int(x0 - L), int(y0 - T)))
     can.alpha_composite(hd, (int(round(hx - L)), int(round(hy - T))))
     return can, (cx - L, B - T)
+
+
+# mouth of each head in its own _c image (centre x, centre y, width, height) - measured by eye on a_big_c / a_c
+MOUTH = {'rio': (315, 420, 92, 72), 'milo': (408, 500, 66, 62)}   # y = closed mouth line
+
+
+def mouth_in(who, pose, head):
+    """mouth centre/size inside the composed puppet image returned by rio()/milo() (same pad=60)"""
+    pad = 60
+    if who == 'rio':
+        cx, ntop, nw, (x0, y0, x1, y1) = RINFO[str(pose)]
+        s = 0.93 / 0.96; hd = _img('exp2/%s_c.png' % head)
+        chx, chy = _chin_c(head); hx, hy = cx - chx * s, ntop + 14 - chy * s
+        hw = round(hd.width * s)
+    else:
+        cx, ntop, nw, (x0, y0, x1, y1) = GINFO[str(pose)]
+        s = 0.47; hd = _img('girl/exp/%s_c.png' % head)
+        hx, hy = cx - GCHIN[head][0] * s, ntop + 6 - GCHIN[head][1] * s
+        hw = round(hd.width * s)
+    L, T = min(x0, hx) - pad, min(y0, hy) - pad
+    mx, my, mw, mh = MOUTH[who]
+    return (round(hx - L) + mx * s, round(hy - T) + my * s, mw * s, mh * s)

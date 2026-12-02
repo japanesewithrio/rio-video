@@ -18,11 +18,13 @@ I2V = os.path.join(ROOT, 'n3/i2v/out')
 TITLE = ('リオとミロ', '第1話', '遅《おく》れちゃった！')
 HOOK = 'Milo ဘာလို့ နောက်ကျတာလဲ? 🤔'
 CLIP_OF = {23: 22, 19: 11, 20: 11, 21: 11}
-MAXF = {16: 12, 5: 26}          # Wan drifted later in these clips (Rio grew glasses)
+MAXF = {16: 18, 5: 26, 7: 36}          # Wan drifted later in these clips (Rio grew glasses)
+LIPSYNC = {11: False}                  # set {shot: False} to switch our mouth off for a shot
+ENV = None
 SPEED = {16: 0.5}               # play slower (the usable part of clip 16 is short)          # Wan drifted later in these clips (Rio grew glasses): use only the first frames    # outro 'bye' continues the line before; recap plays over shot 11 (both laughing)
 
 CSS = E.CSS + """
-.sub{position:absolute;left:30px;right:30px;bottom:150px;text-align:center}
+.sub{position:absolute;left:30px;right:30px;top:230px;text-align:center}   /* top: never covers the mouths */
 .sj{font-family:Round,'Noto Sans CJK JP';color:#fff;line-height:1.5;-webkit-text-stroke:12px #1a1a2e;paint-order:stroke fill}
 .sj rt{font-size:.42em;color:#fff;-webkit-text-stroke:6px #1a1a2e}
 .sj .hl{color:#ffe14d}
@@ -66,7 +68,7 @@ def card_html(k):
 
 
 def follow_html(z):
-    return page(("<div style='position:absolute;left:0;right:0;top:300px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);"
+    return page(("<div style='position:absolute;left:0;right:0;top:1560px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);"
                  "background:#fe2c55;color:#fff;border-radius:60px;padding:22px 56px;font-family:Round;font-size:58px;box-shadow:0 8px 0 #b81e3d'>"
                  "＋ Follow　Learn with Rio ♡</span></div>") % z)
 
@@ -102,7 +104,9 @@ def clip(i):
     """frames for shot i at 1080x1920: vertical clip (cover) > landscape clip (blurred fill) > None"""
     if i in _clip: return _clip[i]
     _clip.clear()
-    v = os.path.join(I2V, 'mv_%02d.mp4' % i); l = os.path.join(I2V, 'me_%02d.mp4' % i)
+    v = os.path.join(I2V, 'mvc_%02d.mp4' % i)            # closed-mouth version (we draw the talking mouth)
+    if not os.path.exists(v): v = os.path.join(I2V, 'mv_%02d.mp4' % i)
+    l = os.path.join(I2V, 'me_%02d.mp4' % i)
     fr = None
     if os.path.exists(v):
         fr = decode(v, 'scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,unsharp=5:5:0.6' % (W, H, W, H))
@@ -110,7 +114,45 @@ def clip(i):
         fr = decode(l, ("split[a][b];[a]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,boxblur=30:2,eq=brightness=-0.08[bg];"
                         "[b]scale=%d:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2-120") % (W, H, W, H, W))
     _clip[i] = fr
+    _track.clear()
     return fr
+
+
+# ---------------- lip-sync (lipsync.py) ----------------
+import lipsync
+from milo_chars import mouth_in
+import milo_vshots as VSH
+_track = {}
+CIN = 2 / 3; COUT = 1920 / 832; CX0 = 14       # input 720x1280 -> clip 480x832 (cover, y-10) -> output 1108x1920 (crop x 14)
+
+
+def mouth_out(ev, base, who):
+    """mouth (x, y, w, h) of `who` in output space for the composition of shot `base` (clip frame 0)"""
+    shot = ev[base]['shot']
+    if shot not in VSH.VS or who not in VSH.VS[shot]: return None
+    st = E.state(ev, base, who)
+    if st is None: return None
+    pose, head, _ = st
+    sc, x, b = VSH.VS[shot][who]
+    im, anc = E.puppet(who, pose, head, sc)
+    mx, my, mw, mh = mouth_in(who, pose, head)
+    ix, iy = x - anc[0] + mx * sc, b - anc[1] + my * sc
+    return (ix * CIN * COUT - CX0, (iy * CIN - 10) * COUT, mw * sc * CIN * COUT, mh * sc * CIN * COUT)
+
+
+def offsets(fr, base, who, m):
+    key = (base, who)
+    if key not in _track:
+        t = lipsync.Tracker(fr[0], (m[0], m[1]), (m[2], m[3]))
+        _track[key] = [t.track(f) for f in fr]
+    return _track[key]
+
+
+def mouth_level(env, who, fi):
+    """3 anime mouth shapes, changed every 2 frames: 0 closed, .45 half, .9 open"""
+    f2 = fi - fi % 2
+    lv = max(env[who][f2:f2 + 2]) if f2 < len(env[who]) else 0
+    return 0 if lv < .15 else (.45 if lv < .5 else .9), ('o' if (f2 // 2) % 5 == 3 else 'a')
 
 
 def still(ev, i):
@@ -131,7 +173,17 @@ def frame(ev, fi, ov):
     n = min(len(fr), MAXF.get(base, 999)); k = int((lt + off) * 16 * SPEED.get(base, 1))
     if n > 1:
         k %= (2 * n - 2); k = k if k < n else 2 * n - 2 - k
-    im = Image.fromarray(fr[max(0, min(n - 1, k))]).convert('RGBA')
+    kk = max(0, min(n - 1, k))
+    im = Image.fromarray(fr[kk]).convert('RGBA')
+    who = e.get('who')
+    if who and 'x' in e and e['shot'] not in ('recap', 'run') and LIPSYNC.get(base, True):
+        for c in (E.R, E.M):                     # speaker: mouth follows the voice; listener: mouth kept closed
+            m = mouth_out(ev, base, c)
+            if m is None or len(fr) < 2: continue
+            dx, dy = offsets(fr, base, c, m)[kk]
+            X, Y = m[0] + dx, m[1] + dy
+            lv, shp = mouth_level(ENV, c, fi) if c == who else (0, 'a')
+            lipsync.draw_mouth(im, X, Y, m[2], m[3], lv, shp, True, lipsync.skin_colour(fr[kk], X, Y, m[2], m[3]))
     if e.get('shake') and lt < .5:
         dx = int(14 * math.sin(lt * 60) * (1 - lt / .5)); im = im.transform(im.size, Image.AFFINE, (1, 0, -dx, 0, 1, 0))
     if e['shot'] == 'recap':
@@ -151,8 +203,9 @@ def frame(ev, fi, ov):
 
 
 def main(out, preview=None):
+    global ENV
     ev, total = E.plan()
-    env, y = E.audio(ev, total)
+    env, y = E.audio(ev, total); ENV = env
     tmp = tempfile.mkdtemp()
     items = [('title', title_html())] + [('card%d' % k, card_html(k)) for k in range(4)]
     items += [('sub%d' % i, sub_html(e)) for i, e in enumerate(ev) if e.get('jp')]
