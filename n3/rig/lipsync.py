@@ -3,6 +3,7 @@
 2. Track the face in every clip frame (OpenCV template match of the eyes/nose area) -> mouth moves with the head.
 3. Paint over the clip's own mouth with skin colour and draw an anime mouth whose openness follows the voice.
 Works in output space (1080x1920, clip cover-scaled)."""
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -50,20 +51,77 @@ def skin_colour(f, x, y, w, h):
     return tuple(int(v) for v in np.median(p[ok], 0)) if ok.sum() > 20 else (250, 215, 200)
 
 
-def draw_mouth(img, cx, cy, w, h, level, shape='a', erase=True, skin=None):
+def _keep_outline(img, al, X0, Y0):
+    """don't paint over the face outline (chin/jaw line): dark strokes that continue OUTSIDE the patch keep their pixels"""
+    bw, bh = al.size; m = 24
+    a = np.asarray(img.convert('RGB').crop((X0 - m, Y0 - m, X0 + bw + m, Y0 + bh + m))).astype(np.int16)
+    dark = ((a.sum(2) < 260)).astype(np.uint8)
+    n, lab = cv2.connectedComponents(dark, connectivity=8)
+    A = np.asarray(al).copy()
+    inside = np.zeros_like(dark); inside[m:m + bh, m:m + bw] = np.asarray(al) > 40
+    for k in range(1, n):
+        comp = lab == k
+        if comp.sum() < 30: continue
+        if (comp & (inside == 0)).sum() > 0.25 * comp.sum():   # mostly outside the patch -> outline, keep it
+            c = comp[m:m + bh, m:m + bw]
+            c = cv2.dilate(c.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+            A[c] = 0
+    return Image.fromarray(A).filter(ImageFilter.GaussianBlur(1))
+
+
+def _inpaint_mouth(img, cx, cy, w, h, skin, force_patch=False):
+    """mask = pixels inside a wide rounded box around the mouth that are clearly not skin/blush
+    (dark lines, red mouth inside, teeth), minus the face outline; then cv2 inpaint from the
+    surrounding skin, so cheeks/blush gradients stay natural (no flat patch edge)."""
+    ew, top, bot = w * 0.95, h * 0.62, h * 1.0
+    M = int(max(20, w * 0.25))
+    X0, Y0, X1, Y1 = int(cx - ew - M), int(cy - top - M), int(cx + ew + M), int(cy + bot + M)
+    X0, Y0 = max(0, X0), max(0, Y0); X1, Y1 = min(img.width, X1), min(img.height, Y1)
+    reg = img.crop((X0, Y0, X1, Y1)); rgb = np.asarray(reg.convert('RGB')).copy()
+    zone = np.zeros(rgb.shape[:2], np.uint8)
+    cv2.ellipse(zone, (int(cx - X0), int(cy - Y0 + (bot - top) / 2)), (int(ew), int((top + bot) / 2)), 0, 0, 360, 1, -1)
+    a = rgb.astype(np.int16); sk = np.array(skin, np.int16)
+    dark = a.sum(2) < sk.sum() - 130
+    red = (a[..., 0] - a[..., 1]) > (sk[0] - sk[1]) + 55
+    pink = ((a[..., 2] - a[..., 1]) > (sk[2] - sk[1]) + 16) & (a[..., 0] > 190)   # Wan's light pink lips (bluer than skin/blush)
+    white = (a.min(2) > 225) & (sk.min() < 215)               # teeth
+    feat = (dark | red | pink | white).astype(np.uint8)
+    # outline (chin/jaw/hair): dark strokes that continue well outside the zone are kept
+    n, lab = cv2.connectedComponents(feat, connectivity=8)
+    mask = np.zeros_like(feat)
+    H_, W_ = feat.shape
+    for k in range(1, n):
+        comp = lab == k
+        if comp.sum() < 6: continue
+        ys, xs = np.nonzero(comp)
+        if ys.min() == 0 or xs.min() == 0 or ys.max() == H_ - 1 or xs.max() == W_ - 1: continue   # runs out of the box: outline/hair
+        if not (comp & (zone > 0)).any(): continue                                               # nothing to do with the mouth
+        mask[comp] = 1
+    if force_patch:                                           # clip with smeary light lips: soft patch over the lower zone
+        mask = zone.copy(); mask[:int(cy - Y0 - h * 0.5)] = 0
+    if not mask.any(): return
+    if force_patch or mask.sum() > 0.30 * zone.sum():                        # clip's own mouth wide open: inpaint smears -> soft skin patch
+        al = cv2.GaussianBlur(cv2.dilate(mask, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), max(2, w * 0.04))
+        al = np.clip(al * 1.6, 0, 1)[..., None]
+        out = rgb * (1 - al) + np.array(skin, np.float32) * al
+        reg2 = Image.fromarray(out.astype(np.uint8)).convert('RGBA'); reg2.putalpha(reg.getchannel('A'))
+        img.paste(reg2, (X0, Y0)); return
+    mask = cv2.dilate(mask, np.ones((5, 5), np.uint8), iterations=3)
+    out = cv2.inpaint(rgb, mask * 255, 7, cv2.INPAINT_TELEA)
+    out = cv2.GaussianBlur(out, (0, 0), 1.2) * (mask[..., None] > 0) + out * (mask[..., None] == 0)
+    reg2 = Image.fromarray(out.astype(np.uint8)).convert('RGBA'); reg2.putalpha(reg.getchannel('A'))
+    img.paste(reg2, (X0, Y0))
+
+
+def draw_mouth(img, cx, cy, w, h, level, shape='a', erase=True, skin=None, force_patch=False):
     """img: PIL RGBA (modified). level 0..1 = how open. cx, cy = where the closed mouth line sits."""
     S = 4
     bw, bh = int(w * 1.7), int(h * 2.0)
     lay = Image.new('RGBA', (bw * S, bh * S), OUTLINE + (0,)); d = ImageDraw.Draw(lay)
     ox, oy = bw * S / 2, bh * S * 0.3                      # mouth line at 30% from the top of the layer
     lw = max(2, int(w * 0.055)) * S
-    if erase and skin is not None:                          # cover the clip's own mouth (soft-edged patch, own layer)
-        pat = Image.new('RGBA', (bw * S, bh * S), skin + (0,)); pd = ImageDraw.Draw(pat)   # skin-coloured transparent: no dark halo
-        ew, eh = w * 0.80 * S, h * 1.05 * S
-        pd.ellipse([ox - ew, oy - eh * 0.55, ox + ew, oy + eh * 1.25], fill=skin + (255,))
-        al = pat.getchannel('A').resize((bw, bh), Image.LANCZOS).filter(ImageFilter.GaussianBlur(max(1.5, w * 0.05)))
-        pat = Image.new('RGBA', (bw, bh), skin + (255,)); pat.putalpha(al)       # solid colour, only alpha soft
-        img.alpha_composite(pat, (int(cx - bw / 2), int(cy - bh * 0.3)))
+    if erase and skin is not None:                          # remove the clip's own mouth: inpaint only its lines/red parts
+        _inpaint_mouth(img, cx, cy, w, h, skin, force_patch)
     mw = w * (0.30 + 0.12 * level) * S if shape != 'o' else w * (0.17 + 0.05 * level) * S
     mh = h * (0.05 + 0.85 * level) * S if shape != 'o' else h * (0.25 + 0.55 * level) * S
     if level < 0.12:                                        # closed: small soft smile line

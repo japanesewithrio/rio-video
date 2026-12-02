@@ -19,7 +19,8 @@ TITLE = ('リオとミロ', '第1話', '遅《おく》れちゃった！')
 HOOK = 'Milo ဘာလို့ နောက်ကျတာလဲ? 🤔'
 CLIP_OF = {23: 22, 19: 11, 20: 11, 21: 11}
 MAXF = {16: 18, 5: 26, 7: 36}          # Wan drifted later in these clips (Rio grew glasses)
-LIPSYNC = {11: False}                  # set {shot: False} to switch our mouth off for a shot
+LIPSYNC = {11: False}
+FORCE_PATCH = {16}          # Wan left light pink smeared lips in this clip
 ENV = None
 SPEED = {16: 0.5}               # play slower (the usable part of clip 16 is short)          # Wan drifted later in these clips (Rio grew glasses): use only the first frames    # outro 'bye' continues the line before; recap plays over shot 11 (both laughing)
 
@@ -183,7 +184,7 @@ def frame(ev, fi, ov):
             dx, dy = offsets(fr, base, c, m)[kk]
             X, Y = m[0] + dx, m[1] + dy
             lv, shp = mouth_level(ENV, c, fi) if c == who else (0, 'a')
-            lipsync.draw_mouth(im, X, Y, m[2], m[3], lv, shp, True, lipsync.skin_colour(fr[kk], X, Y, m[2], m[3]))
+            lipsync.draw_mouth(im, X, Y, m[2], m[3], lv, shp, True, lipsync.skin_colour(fr[kk], X, Y, m[2], m[3]), base in FORCE_PATCH)
     if e.get('shake') and lt < .5:
         dx = int(14 * math.sin(lt * 60) * (1 - lt / .5)); im = im.transform(im.size, Image.AFFINE, (1, 0, -dx, 0, 1, 0))
     if e['shot'] == 'recap':
