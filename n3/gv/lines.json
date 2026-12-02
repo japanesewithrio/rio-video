@@ -1,354 +1,80 @@
 [
  {
-  "out": "kb_01.wav",
-  "voice": "Puck",
-  "style": "A young Japanese convenience store clerk; quick, polite, routine service voice. Speak this Japanese line naturally, at normal native speed, in this manner: polite and quick, the usual question at the register. Say only the line.",
-  "text": "袋、いりますか？"
- },
- {
-  "out": "kb_02.wav",
+  "out": "ml_01.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: flustered, he did not really catch the question, hesitant then answering too fast. Say only the line.",
-  "text": "あっ、えっと……大丈夫です。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: waiting at the station, looking at his watch, a little bored. Say only the line.",
+  "text": "ミロ、おそいなあ……。"
  },
  {
-  "out": "kb_03.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: muttering quietly to himself, regretful, almost a whisper. Say only the line.",
-  "text": "いや、全然大丈夫じゃないんだけど……。"
- },
- {
-  "out": "kb_04.wav",
+  "out": "ml_02.wav",
   "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a friend. Speak this Japanese line naturally, at normal native speed, in this manner: amused, teasing, laughing a little. Say only the line.",
-  "text": "ちょっと、持ちすぎじゃない？　ふふっ"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: out of breath after running, apologizing loudly. Say only the line.",
+  "text": "ごめーん！ 遅れちゃった！"
  },
  {
-  "out": "kb_05.wav",
+  "out": "ml_03.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: embarrassed, with an awkward little laugh. Say only the line.",
-  "text": "いや、袋いらないって言っちゃってさ。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: kind, smiling, teasing a little. Say only the line.",
+  "text": "大丈夫。また寝坊？"
  },
  {
-  "out": "kb_06.wav",
+  "out": "ml_04.wav",
   "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a friend. Speak this Japanese line naturally, at normal native speed, in this manner: surprised, then laughing. Say only the line.",
-  "text": "えっ、なんで？　あはは"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: embarrassed, small voice. Say only the line.",
+  "text": "ううん……電車、間違えちゃった……。"
  },
  {
-  "out": "kb_07.wav",
+  "out": "ml_05.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: sheepish, scratching his head, honest. Say only the line.",
-  "text": "聞き取れたと思ったんだけど、よく分かってなかったんだよね。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: surprised. Say only the line.",
+  "text": "えっ、どこまで行っちゃったの？"
  },
  {
-  "out": "kb_08.wav",
+  "out": "ml_06.wav",
   "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a friend. Speak this Japanese line naturally, at normal native speed, in this manner: kind and encouraging, warm smile. Say only the line.",
-  "text": "まあ、最初はそんなもんだよ。次から「お願いします」って言えばいいよ。"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: very small, guilty voice. Say only the line.",
+  "text": "……横浜。"
  },
  {
-  "out": "kb_09.wav",
+  "out": "ml_07.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: convinced and cheerful again. Say only the line.",
-  "text": "なるほどね。じゃあ、次はちゃんと言ってみるわ。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: shocked, short and loud. Say only the line.",
+  "text": "遠っ！"
  },
  {
-  "out": "kb_10.wav",
+  "out": "ml_08.wav",
   "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a friend. Speak this Japanese line naturally, at normal native speed, in this manner: cheering him on with a small laugh. Say only the line.",
-  "text": "うん、頑張って。ふふ"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: proud, cheerful. Say only the line.",
+  "text": "だから、走ってきた！"
  },
  {
-  "out": "kb_11.wav",
+  "out": "ml_09.wav",
   "voice": "Achird",
-  "style": "Say this in Japanese, as a young man talking to himself with a wry smile:",
-  "text": "日本語って、分かったつもりでも、実際に話すと難しいんだよな。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: totally shocked, voice cracking. Say only the line.",
+  "text": "横浜から！？"
  },
  {
-  "out": "kb_12.wav",
+  "out": "ml_10.wav",
   "voice": "Laomedeia",
-  "style": "Say this in Japanese, as a gentle warm female narrator:",
-  "text": "でも、少しずつ慣れていけばいい。"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing, teasing. Say only the line.",
+  "text": "うそうそ。駅からだよ〜。"
  },
  {
-  "out": "kb_14.wav",
+  "out": "ml_11.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: proud and confident, a bit too loud, very pleased with himself. Say only the line.",
-  "text": "お願いします！"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: relieved and laughing, playful complaint. Say only the line.",
+  "text": "もう〜、びっくりしちゃった！"
  },
  {
-  "out": "kb_15.wav",
-  "voice": "Puck",
-  "style": "A young Japanese convenience store clerk; quick, polite, routine service voice. Speak this Japanese line naturally, at normal native speed, in this manner: polite and quick, the usual follow-up question. Say only the line.",
-  "text": "お箸はおつけしますか？"
- },
- {
-  "out": "kb_16.wav",
+  "out": "ml_12.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: panicking, tiny weak voice, stammering. Say only the line.",
-  "text": "だ、大丈夫です……。"
+  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: bright and friendly, inviting. Say only the line.",
+  "text": "リオとミロをフォローしてね！"
  },
  {
-  "out": "kb_17.wav",
-  "voice": "Achird",
-  "style": "Say this in Japanese, as a young man whispering to himself in despair:",
-  "text": "……また、やっちゃった。"
- },
- {
-  "out": "rm_00.wav",
-  "voice": "Algenib",
-  "style": "A friendly Japanese ramen shop cook about 45; warm, energetic, a little gruff, typical ramen shop voice. Speak this Japanese line naturally, at normal native speed, in this manner: loud cheerful shop greeting. Say only the line.",
-  "text": "いらっしゃいませー！"
- },
- {
-  "out": "rm_01.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: calling the staff casually, a bit too relaxed. Say only the line.",
-  "text": "すみませーん、注文いいですか？"
- },
- {
-  "out": "rm_02.wav",
-  "voice": "Algenib",
-  "style": "A friendly Japanese ramen shop cook about 45; warm, energetic, a little gruff, typical ramen shop voice. Speak this Japanese line naturally, at normal native speed, in this manner: friendly but quick, pointing to the entrance. Say only the line.",
-  "text": "あ、先に食券をお願いします。"
- },
- {
-  "out": "rm_03.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: confused murmur to himself, quiet. Say only the line.",
-  "text": "しょっけん……？　なにそれ……。"
- },
- {
-  "out": "rm_04.wav",
+  "out": "ml_13.wav",
   "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, playful voice, talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: teasing, amused, explaining. Say only the line.",
-  "text": "ほら、入口に機械あるでしょ。あれで買ってから座るんだよ。"
- },
- {
-  "out": "rm_05.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: complaining, half laughing. Say only the line.",
-  "text": "えっ、先に言ってくれればいいのに！"
- },
- {
-  "out": "rm_06.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, playful voice, talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing, playful. Say only the line.",
-  "text": "だって、面白そうだったから。あはは"
- },
- {
-  "out": "rm_07.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: overwhelmed, muttering. Say only the line.",
-  "text": "全部漢字じゃん……。これ、ラーメンっぽい？"
- },
- {
-  "out": "rm_08.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, playful voice, talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: flat deadpan, holding back a laugh. Say only the line.",
-  "text": "それ、ギョーザ。"
- },
- {
-  "out": "rm_09.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: proud and confident, handing over the ticket. Say only the line.",
-  "text": "お願いします！"
- },
- {
-  "out": "rm_10.wav",
-  "voice": "Algenib",
-  "style": "A friendly Japanese ramen shop cook about 45; warm, energetic, a little gruff, typical ramen shop voice. Speak this Japanese line naturally, at normal native speed, in this manner: quick routine question, friendly. Say only the line.",
-  "text": "麺のかたさは、どうしますか？"
- },
- {
-  "out": "rm_11.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: caught off guard, stammering. Say only the line.",
-  "text": "か、かたさ……？"
- },
- {
-  "out": "rm_12.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, playful voice, talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: whispering quietly. Say only the line.",
-  "text": "「ふつうで」って言えばいいよ。"
- },
- {
-  "out": "rm_13.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: nervous but trying hard, a little loud. Say only the line.",
-  "text": "ふ、ふつうでお願いします！"
- },
- {
-  "out": "rm_14.wav",
-  "voice": "Algenib",
-  "style": "A friendly Japanese ramen shop cook about 45; warm, energetic, a little gruff, typical ramen shop voice. Speak this Japanese line naturally, at normal native speed, in this manner: quick and cheerful follow-up question. Say only the line.",
-  "text": "ニンニク入れますか？"
- },
- {
-  "out": "rm_15.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: panicking, tiny weak voice. Say only the line.",
-  "text": "……だ、大丈夫です。"
- },
- {
-  "out": "rm_16.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a friendly, cheerful Japanese young woman about 22; soft, lively, playful voice, talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing, teasing. Say only the line.",
-  "text": "また「大丈夫」？"
- },
- {
-  "out": "rm_17.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who recently moved to Japan and is still learning Japanese; natural, slightly shy, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: eating, then truly moved and happy. Say only the line.",
-  "text": "うまっ！　日本語は難しいけど、ラーメンは最高だな。"
- },
- {
-  "out": "pp_01.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: whispering to himself, nervous but determined. Say only the line.",
-  "text": "今日こそ……言うぞ。"
- },
- {
-  "out": "pp_02.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a cheerful, warm Japanese young woman about 22; soft, bright, natural voice. Speak this Japanese line naturally at normal native speed, in this manner: curious and a little worried, gentle. Say only the line.",
-  "text": "リオくん、どうしたの？ 顔、赤いよ。"
- },
- {
-  "out": "pp_03.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: very nervous, voice shaking a little, then trying to sound cool. Say only the line.",
-  "text": "え、えっと……ミオさん。月が、綺麗ですね。"
- },
- {
-  "out": "pp_04.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a cheerful, warm Japanese young woman about 22; soft, bright, natural voice. Speak this Japanese line naturally at normal native speed, in this manner: innocent and delighted, looking up at the sky. Say only the line.",
-  "text": "ほんとだ！ まんまるだね〜。"
- },
- {
-  "out": "pp_05.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: panicking whisper to himself. Say only the line.",
-  "text": "……伝わってない！"
- },
- {
-  "out": "pp_06.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: flustered, stumbling over words. Say only the line.",
-  "text": "い、いや、そうじゃなくて……ずっと前から、その……"
- },
- {
-  "out": "pp_07.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a cheerful, warm Japanese young woman about 22; soft, bright, natural voice. Speak this Japanese line naturally at normal native speed, in this manner: softly curious. Say only the line.",
-  "text": "うん？"
- },
- {
-  "out": "pp_08.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: barely audible, embarrassed. Say only the line.",
-  "text": "……す、すき……"
- },
- {
-  "out": "pp_09.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a cheerful, warm Japanese young woman about 22; soft, bright, natural voice. Speak this Japanese line naturally at normal native speed, in this manner: excited and happy. Say only the line.",
-  "text": "すき焼き？ いいね！ 今度一緒に食べに行こう！"
- },
- {
-  "out": "pp_10.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: deflated, sighing to himself. Say only the line.",
-  "text": "……すき焼きじゃない……。"
- },
- {
-  "out": "pp_11.wav",
-  "voice": "Laomedeia",
-  "style": "Mio is a cheerful, warm Japanese young woman about 22; soft, bright, natural voice. Speak this Japanese line naturally at normal native speed, in this manner: quiet and tender, smiling, almost shy. Say only the line.",
-  "text": "……でも、月、ほんとに綺麗だね。"
- },
- {
-  "out": "pp_12.wav",
-  "voice": "Achird",
-  "style": "Rio is a shy young Burmese man in his twenties living in Japan, secretly in love with his friend Mio; soft, nervous, natural young male voice. Speak this Japanese line naturally at normal native speed, in this manner: surprised, then gently happy. Say only the line.",
-  "text": "……うん。"
- },
- {
-  "out": "p2_01.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "じゃあ、面接の練習しよう！ 私が店長ね。"
- },
- {
-  "out": "p2_02.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "よろしくお願いします！"
- },
- {
-  "out": "p2_03.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "では、志望動機を教えてください。"
- },
- {
-  "out": "p2_04.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "えっと……お腹が空いているからです！"
- },
- {
-  "out": "p2_05.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "……正直すぎ！"
- },
- {
-  "out": "p2_06.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "え、だめ？"
- },
- {
-  "out": "p2_07.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "「御社で成長したいからです」って言うの。"
- },
- {
-  "out": "p2_08.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "おんしゃ……？"
- },
- {
-  "out": "p2_09.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "じゃあ、もう一回。志望動機は？"
- },
- {
-  "out": "p2_10.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "御社で、まかないを食べて成長したいからです！"
- },
- {
-  "out": "p2_11.wav",
-  "voice": "Laomedeia",
-  "style": "",
-  "text": "あはは！……合格、かも。"
- },
- {
-  "out": "p2_12.wav",
-  "voice": "Achird",
-  "style": "",
-  "text": "やった……のかな？"
+  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: cheerful goodbye. Say only the line.",
+  "text": "バイバーイ！"
  }
 ]
-
-
-
-
