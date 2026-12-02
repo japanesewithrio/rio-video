@@ -11,8 +11,9 @@ B = [Image.open(f'{D}/b{i}.png') for i in range(1, 5)]
 BI = json.load(open(f'{D}/body_info.json'))
 NEAR = Image.open(f'{D}/arm_near.png'); FAR = Image.open(f'{D}/arm_far.png')
 PIV = json.load(open(f'{D}/arm_info.json'))['pivot']
-ARM_S = 0.27                     # arm piece -> body scale
-SWING = 38                       # degrees each way
+ARM_S = 0.24                     # arm piece -> body scale (compact arms like Rio)
+SWING = 28                       # degrees each way
+CENTER = -8                      # rest angle: forearm about horizontal at chest height
 OUT_W, OUT_H, VIEW = 700, 640, 0.56
 
 
@@ -46,9 +47,10 @@ def frame(k):
     gx, gy = W // 2, H - 60
     ox = int(gx - info['head_cx']); oy = int(gy - info['above'] - body.height)
     ph = 2 * math.pi * k / 8
-    th = SWING * math.cos(ph)
+    th = CENTER + SWING * math.cos(ph)
+    thf = CENTER - SWING * math.cos(ph)
     sh = (SH[i][0] + ox, SH[i][1] + oy)
-    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); put_arm(lay, FAR, (sh[0] + 10, sh[1] - 4), -th); c.alpha_composite(lay)
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); put_arm(lay, FAR, (sh[0] + 10, sh[1] - 4), thf); c.alpha_composite(lay)
     c.alpha_composite(body, (ox, oy))
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); put_arm(lay, NEAR, sh, th); c.alpha_composite(lay)
     return c.resize((OUT_W, OUT_H), Image.LANCZOS).convert('RGB')
