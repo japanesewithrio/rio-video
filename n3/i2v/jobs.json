@@ -1,16 +1,135 @@
 [
  {
-  "in": "milo_two.jpg",
-  "out": "milo_t1.mp4",
+  "in": "me_11.jpg",
+  "out": "me_11.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, watermark, deformed face, changing face, realistic photo, 3d render, blurry, camera shake",
-  "prompt": "Two anime friends on a sunny autumn street. The girl with glasses and ponytail laughs and talks happily, her ponytail swings, she gestures with her hands. The boy in the grey hoodie laughs, shoulders shaking, then looks at her. Natural lively anime acting, blinking, small head movements. Keep exactly the same flat 2D anime art style and faces. Static camera."
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Both laugh together. The boy puts his hand on his chest, relieved, laughing. The girl with glasses laughs with her eyes closed. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
  },
  {
-  "in": "milo_cu.jpg",
-  "out": "milo_t2.mp4",
+  "in": "me_17.jpg",
+  "out": "me_17.mp4",
   "dur": 4,
-  "neg": "extra person, new character, text, letters, watermark, deformed face, changing face, realistic photo, 3d render, blurry, camera shake",
-  "prompt": "Close-up of an anime girl with round glasses and a black ponytail, embarrassed, she looks away shyly, blushes, touches her chest, blinks, then smiles a little while talking. Hair moves slightly in the wind. Keep exactly the same flat 2D anime art style and face. Static camera."
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The girl with glasses laughs hard and teases the boy with her arms open. The boy is embarrassed with a worried smile. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_02.jpg",
+  "out": "me_02.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The girl with round glasses and a black ponytail is out of breath, palms pressed together, apologizing and bowing her head slightly while talking quickly. The boy in the grey hoodie looks surprised and blinks. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_09.jpg",
+  "out": "me_09.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The boy is totally shocked and shouts at the girl. The girl with glasses smiles proudly with a thumbs up. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_16.jpg",
+  "out": "me_16.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy: happy at first, then he suddenly freezes, looks worried and pale, and talks slowly. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_10.jpg",
+  "out": "me_10.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses laughing and teasing, waving one hand as if saying just kidding, talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_14.jpg",
+  "out": "me_14.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "The boy laughs triumphantly, pointing his finger up as if saying I knew it. The girl with glasses is embarrassed and looks away. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_22.jpg",
+  "out": "me_22.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Both wave goodbye to the viewer, smiling and laughing, the girl's ponytail swings. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_08.jpg",
+  "out": "me_08.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, proud and cheerful, thumbs up, talking happily, her ponytail bounces. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_07.jpg",
+  "out": "me_07.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, shocked, his jaw drops and he leans back, shouting one short word. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_15.jpg",
+  "out": "me_15.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, palms together apologizing, then smiling generously and talking cheerfully. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_13.jpg",
+  "out": "me_13.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chin, confessing with an awkward little laugh. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_04.jpg",
+  "out": "me_04.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, embarrassed, hand on her chest, looking away shyly, blushing, talking in a small voice. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_00.jpg",
+  "out": "me_00.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of an anime boy in a grey hoodie waiting on the street with his arms crossed, worried and a little bored, he sighs, glances to the side and mutters. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_03.jpg",
+  "out": "me_03.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy smiling kindly, giving a thumbs up, nodding and talking in a teasing friendly way. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_05.jpg",
+  "out": "me_05.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, surprised, eyes wide, pointing to the side and talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_06.jpg",
+  "out": "me_06.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses, guilty, looking down, saying one small word, fidgeting. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_12.jpg",
+  "out": "me_12.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the boy, suspicious, hand on his chin, narrowing his eyes, asking a question with a small smile. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
+ },
+ {
+  "in": "me_18.jpg",
+  "out": "me_18.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, subtitles, watermark, deformed face, changing face, different person, realistic photo, 3d render, blurry, camera shake, zoom",
+  "prompt": "Close-up of the girl with glasses explaining with her index finger up, friendly teacher smile, talking. Keep exactly the same flat 2D anime art style, the same faces, glasses, hair and clothes. Static camera. Smooth natural anime acting, blinking."
  }
 ]
