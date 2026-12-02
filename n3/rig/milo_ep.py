@@ -222,8 +222,43 @@ def state(ev, idx, who):
     return None
 
 
+I2V = os.path.join(ROOT, 'n3/i2v/out')
+CLIP_OF = {23: (22, None)}         # outro: 'bye' continues the clip of the line before it
+_clip = {}
+
+
+def clip_frames(name):
+    """Wan 2.2 clip -> list of 1080x608 RGB frames (cover-crop); only the current clip is kept in memory"""
+    if name not in _clip:
+        _clip.clear()
+        path = os.path.join(I2V, name)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'scale=1080:-2:flags=lanczos,crop=1080:608', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             capture_output=True).stdout
+        n = len(raw) // (1080 * 608 * 3)
+        fr = np.frombuffer(raw, np.uint8)[:n * 1080 * 608 * 3].reshape(n, 608, 1080, 3)
+        _clip[name] = fr
+    return _clip[name]
+
+
+def clip_for(ev, idx):
+    base, _ = CLIP_OF.get(idx, (idx, None))
+    name = 'me_%02d.mp4' % base
+    if os.path.exists(os.path.join(I2V, name)) and not os.environ.get('NO_I2V'):
+        return name, ev[idx]['st'] - ev[base]['st']
+    return None, 0
+
+
 def band(ev, idx, t, fi, env, bgs):
     e = ev[idx]; lt = t - e['st']; shot = e['shot']
+    cname, off = clip_for(ev, idx) if shot not in ('recap', 'run') else (None, 0)
+    if cname:
+        fr = clip_frames(cname); n = len(fr); k = int((lt + off) * 16)
+        if n > 1:
+            k = k % (2 * n - 2); k = k if k < n else 2 * n - 2 - k      # ping-pong when the line is longer than the clip
+        im = Image.fromarray(fr[max(0, min(n - 1, k))]).convert('RGBA')
+        if e.get('shake') and lt < .5:
+            dx = int(10 * math.sin(lt * 60) * (1 - lt / .5)); im = im.transform(im.size, Image.AFFINE, (1, 0, -dx, 0, 1, 0))
+        return im
     if shot == 'recap':
         prev = max(i for i in range(idx) if ev[i]['shot'] != 'recap'); shot = 'two'; e2 = ev[prev]
     else:
