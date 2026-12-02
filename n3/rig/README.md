@@ -19,3 +19,11 @@ TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
 - runs/side/s01..s12 = side RUN cycle (12 frames @24fps), s13..s24 = WALK cycle. runs/front/f01..f04 standing/shocked/sad/thumb (waist-up), f05..f08 run toward camera (4), f09..f12 walk toward camera (4).
 - Anchor: x = mean x of top 45% (head/torso); y = bottom of crop = ground.
 - runs/run8/r1..r8: 8-pose run (contact/down/passing/up x2), info.json has feet height above ground; play at 12fps.
+
+## NEW CHARACTER: glasses girl (Dec 2, Ye's ChatGPT art) — keep going from here
+- Girl = black ponytail (grey tie), straight bangs, round thin glasses (refs: Ye sent a 4-head sheet: surprised / worried+sweat / crying / looking up pursed lips). Boy ref = Rio-style hoodie wave (white-grey hoodie, black undershirt, blue jeans).
+- Plan = same pipeline as Rio: (1) 12 aligned expression heads (4 given + 8 new: smile, laugh, happy blush, angry, embarrassed, thinking, mouth "a", mouth "o") -> cut + align like `exp2/` ; (2) headless upper-body poses ; (3) hands ; (4) run/walk flipbook ; (5) armless torso + arm pieces. Prompts were given to Ye in Burmese chat; he runs them in ChatGPT and sends the images back.
+- Ye wants Claude to REMEMBER this project state ("မှတ်ထား"): read this README at the start of any rig/puppet chat before asking him anything.
+
+## Puppet episodes status (Dec 2)
+- EP15 (12/2 20:00 JST) and EP16 (12/3) are scheduled in Make; EP17 has NO Make scenario; EP18 (konbini 「大丈夫です」) is rendered, Make scenario 8926161 (12/5 20:00 JST) exists but INACTIVE (free plan = 2 active scenarios).
