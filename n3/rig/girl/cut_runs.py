@@ -25,7 +25,12 @@ for g in groups:
 wm = work.min(2)
 lab, _ = ndi.label(wm > 232)
 border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
-fg = ndi.binary_fill_holes(~np.isin(lab, list(border)))
+fg0 = ~np.isin(lab, list(border)); fg = ndi.binary_fill_holes(fg0)
+# enclosed background (gap between arm and body): neutral near-white blobs stay transparent
+neutral = (wm > 248) & ((work.max(2) - wm) < 5)
+hl_, hn_ = ndi.label(neutral & ~np.isin(lab, list(border)))
+for j in range(1, hn_ + 1):
+    if (hl_ == j).sum() > 800: fg &= ~(hl_ == j)
 fg = ndi.binary_opening(fg, iterations=1)
 lab2, n = ndi.label(fg); sz = ndi.sum(fg, lab2, range(1, n + 1))
 names = [f'r{i}' for i in range(1, 9)] + [f'w{i}' for i in range(1, 5)]

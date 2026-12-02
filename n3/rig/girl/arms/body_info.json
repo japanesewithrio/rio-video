@@ -1,0 +1,50 @@
+{
+"b1": {
+"box": [
+99,
+199,
+766,
+1205
+],
+"ground": 1199,
+"above": -3,
+"head_cx": 312.0,
+"sheet": "armless_sheet.jpg"
+},
+"b2": {
+"box": [
+759,
+206,
+1259,
+1205
+],
+"ground": 1199,
+"above": -3,
+"head_cx": 260.3,
+"sheet": "armless_sheet.jpg"
+},
+"b3": {
+"box": [
+1366,
+194,
+1772,
+1205
+],
+"ground": 1199,
+"above": -3,
+"head_cx": 152.3,
+"sheet": "armless_sheet.jpg"
+},
+"b4": {
+"box": [
+1826,
+194,
+2538,
+1100
+],
+"ground": 1199,
+"above": 102,
+"head_cx": 310.4,
+"sheet": "armless_sheet.jpg"
+}
+}
