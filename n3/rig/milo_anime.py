@@ -18,7 +18,8 @@ I2V = os.path.join(ROOT, 'n3/i2v/out')
 TITLE = ('リオとミロ', '第1話', '遅《おく》れちゃった！')
 HOOK = 'Milo ဘာလို့ နောက်ကျတာလဲ? 🤔'
 CLIP_OF = {23: 22, 19: 11, 20: 11, 21: 11}
-MAXF = {16: 22, 5: 30}          # Wan drifted later in these clips (Rio grew glasses): use only the first frames    # outro 'bye' continues the line before; recap plays over shot 11 (both laughing)
+MAXF = {16: 12, 5: 26}          # Wan drifted later in these clips (Rio grew glasses)
+SPEED = {16: 0.5}               # play slower (the usable part of clip 16 is short)          # Wan drifted later in these clips (Rio grew glasses): use only the first frames    # outro 'bye' continues the line before; recap plays over shot 11 (both laughing)
 
 CSS = E.CSS + """
 .sub{position:absolute;left:30px;right:30px;bottom:150px;text-align:center}
@@ -127,7 +128,7 @@ def frame(ev, fi, ov):
     fr = clip(base)
     if fr is None: fr = still(ev, base)
     off = e['st'] - ev[base]['st'] if base != idx else 0
-    n = min(len(fr), MAXF.get(base, 999)); k = int((lt + off) * 16)
+    n = min(len(fr), MAXF.get(base, 999)); k = int((lt + off) * 16 * SPEED.get(base, 1))
     if n > 1:
         k %= (2 * n - 2); k = k if k < n else 2 * n - 2 - k
     im = Image.fromarray(fr[max(0, min(n - 1, k))]).convert('RGBA')
