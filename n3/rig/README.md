@@ -28,3 +28,10 @@ TODO assets from ChatGPT: Mio parts sheet, Rio front-view parts sheet.
 
 ## Puppet episodes status (Dec 2)
 - EP15 (12/2 20:00 JST) and EP16 (12/3) are scheduled in Make; EP17 has NO Make scenario; EP18 (konbini 「大丈夫です」) is rendered, Make scenario 8926161 (12/5 20:00 JST) exists but INACTIVE (free plan = 2 active scenarios).
+
+## Rio & Milo story videos (Dec 2) — the glasses girl is named **Milo** (ミロ)
+- `milo_chars.py`: rio(pose, head) / milo(pose, head) -> waist-up RGBA + anchor. Rio = poses/pNN + exp2/<head>_c (scale 0.93/0.96, chin -> neck_top+14); avoid Rio poses 7/8 (neighbour bits in the crops). Milo = girl/poses + girl/exp (0.47). Rio drawn at 0.80 of Milo's scale (bigger chibi head).
+- `milo_story.py`: LINES list (shot rio/run/two/recap/quiz, who, voice ml_XX, jp with 漢字《かな》 and [highlight], mm, c={char:(pose, head, talk)}), hook card, title, subtitle panel (HTML -> PNG via playwright), mouth swap by voice RMS (TALK heads), breathing, pop on pose change, shake, run-in from girl/arms/run_frames (exported by `girl/run_arms.py export`), YOUR TURN quiz with 3-2-1 + self-made tick/ding, whoosh on the run. 1080x1920 30fps, loudnorm -14.
+- Voices: n3/gv/lines.json -> gvl workflow (Rio Achird, Milo Laomedeia), files n3/gv/out/ml_01..17.wav.
+- Render on GitHub (Myanmar font only there): n3/puppet/trigger.txt = "script_milo1 <ts>" -> puppet workflow imports n3/puppet/script_milo1.py, which renders n3/puppet/out/milo_ep1.mp4 and exits. Local preview: `python3 n3/rig/milo_story.py --preview 3,10,30` (Burmese shows as Unifont locally).
+- EP.1 「遅れちゃった！」 (〜ちゃった), 61.1s: Milo is late (took the wrong train to Yokohama... joke: she ran from the station).
