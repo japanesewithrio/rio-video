@@ -1,45 +1,45 @@
 {
- "time_jst": "2026-12-01 19:41",
- "price": 159.77,
- "change_24h": 0.063,
- "high_24h": 159.98,
- "low_24h": 159.453,
- "week_change": 0.523,
+ "time_jst": "2026-12-02 17:47",
+ "price": 160.98,
+ "change_24h": 1.234,
+ "high_24h": 160.997,
+ "low_24h": 159.687,
+ "week_change": 1.581,
  "trend": "up",
- "rsi": 56.2,
- "atr": 0.127,
+ "rsi": 71.5,
+ "atr": 0.153,
  "paper": {
-  "balance": 851.26,
+  "balance": 871.19,
   "start": 1000.0,
-  "day_pnl": 0.0,
+  "day_pnl": 19.93,
   "halted_today": false,
   "open_position": {
    "side": "buy",
-   "entry": 159.613,
-   "units": 7941,
-   "stop": 159.412,
-   "tp": 160.016,
-   "ts": "2026-11-30T14:00:00+00:00"
+   "entry": 160.843,
+   "units": 6599,
+   "stop": 160.599,
+   "tp": 161.33,
+   "ts": "2026-12-02T07:00:00+00:00"
   },
   "trades_24h": [
    {
     "side": "buy",
-    "entry": 159.621,
-    "exit": 159.458,
-    "open": "2026-11-30T07:00:00+00:00",
-    "close": "2026-11-30T13:00:00+00:00",
-    "pnl": -10.15,
-    "why": "stop"
+    "entry": 159.613,
+    "exit": 160.014,
+    "open": "2026-11-30T14:00:00+00:00",
+    "close": "2026-12-01T15:00:00+00:00",
+    "pnl": 19.93,
+    "why": "target"
    }
   ],
-  "total_trades": 52,
-  "win_rate": 28.8,
+  "total_trades": 53,
+  "win_rate": 30.2,
   "scorecard": {
    "since": "2026-09-28",
    "months": 2.1,
-   "trades": 52,
-   "win_rate": 28.8,
-   "profit_factor": 0.59,
+   "trades": 53,
+   "win_rate": 30.2,
+   "profit_factor": 0.64,
    "max_drawdown": 171.5,
    "checks": {
     "months_6": false,
@@ -52,7 +52,7 @@
   "role": "control bot: 2-year test showed no edge, kept running only to compare against B/C",
   "backtest_30d": {
    "trades": 29,
-   "pnl": -50.59,
+   "pnl": -31.44,
    "win_rate": 37.9
   },
   "rules": "EMA20/EMA50 trend + RSI, stop 1.5xATR, target 3xATR, $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
@@ -83,7 +83,7 @@
   },
   "C": {
    "label": "Bot C – နေ့စဉ် Trend (EMA20/100)",
-   "balance": 997.26,
+   "balance": 997.31,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -121,7 +121,7 @@
    }
   }
  },
- "daily_bots_updated_jst": "2026-12-01 19:41",
+ "daily_bots_updated_jst": "2026-12-02 17:47",
  "daily_bots_note": "Bot B (daily 20-day breakout, 3xATR stop) and Bot C (daily EMA20/100 trend, 3xATR stop) each start with $1000 fake money, $10 risk/trade, swap counted. Research: profitable on 2010-2019 (train) AND 2020-2026 (unseen test), but only ~3 trades per year and helped by the strong 2021-2024 USD/JPY uptrend. fx/research2.json tested the same rules on 11 pairs since 2010: they lost on 9 of 11 (profit factor 0.78), so Bot C's USD/JPY edge is probably luck; Bot C+ (11 pairs) was turned off.",
  "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice."
 }
