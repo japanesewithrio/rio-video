@@ -1,16 +1,16 @@
 [
  {
-  "in": "rm_ext.jpg",
-  "out": "d213_ext.mp4",
-  "dur": 3,
-  "neg": "extra person, new character, text, letters, watermark, deformed face, changing face, realistic photo, 3d render, blurry, camera shake, people",
-  "prompt": "Night street in front of the ramen shop: the noren curtain sways gently in the wind, the red lantern swings a little, steam drifts from the vent, light rain drops sparkle. Slow camera push in toward the door. Korean web animation style, keep exactly the same flat 2D art style. Smooth, natural motion."
+  "in": "milo_two.jpg",
+  "out": "milo_t1.mp4",
+  "dur": 4,
+  "neg": "extra person, new character, text, letters, watermark, deformed face, changing face, realistic photo, 3d render, blurry, camera shake",
+  "prompt": "Two anime friends on a sunny autumn street. The girl with glasses and ponytail laughs and talks happily, her ponytail swings, she gestures with her hands. The boy in the grey hoodie laughs, shoulders shaking, then looks at her. Natural lively anime acting, blinking, small head movements. Keep exactly the same flat 2D anime art style and faces. Static camera."
  },
  {
-  "in": "rm_walk.jpg",
-  "out": "d213_walk.mp4",
-  "dur": 2.5,
+  "in": "milo_cu.jpg",
+  "out": "milo_t2.mp4",
+  "dur": 4,
   "neg": "extra person, new character, text, letters, watermark, deformed face, changing face, realistic photo, 3d render, blurry, camera shake",
-  "prompt": "The young man walks away from the counter toward the ticket machine at the entrance; the young woman sitting at the counter watches him with an amused grin. Camera still. Korean web animation style, keep exactly the same flat 2D art style. Smooth, natural motion."
+  "prompt": "Close-up of an anime girl with round glasses and a black ponytail, embarrassed, she looks away shyly, blushes, touches her chest, blinks, then smiles a little while talking. Hair moves slightly in the wind. Keep exactly the same flat 2D anime art style and face. Static camera."
  }
 ]
