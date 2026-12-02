@@ -15,6 +15,7 @@ ARM_S = 0.19                     # arm piece -> body scale (Ye: smaller arms)
 SWING = 28                       # degrees each way
 CENTER = -8                      # rest angle: forearm about horizontal at chest height
 OUT_W, OUT_H, VIEW = 700, 640, 0.56
+CLEAR = False                    # True: transparent full-size frames (export_frames)
 
 
 def shoulder(im):
@@ -100,7 +101,7 @@ def put_arm(canvas, arm, at, ang):
 def frame(k):
     i = k % 4; body = B[i]; info = BI[f'b{i + 1}']
     W, H = int(OUT_W / VIEW), int(OUT_H / VIEW)
-    c = Image.new('RGBA', (W, H), (255, 255, 255, 255))
+    c = Image.new('RGBA', (W, H), (0, 0, 0, 0) if CLEAR else (255, 255, 255, 255))
     gx, gy = W // 2, H - 60
     ox = int(gx - info['head_cx']); oy = int(gy - info['above'] - body.height)
     ph = 2 * math.pi * k / 8
@@ -115,10 +116,23 @@ def frame(k):
     c.alpha_composite(bounce(rest, bust, BUST[i]), (ox, oy))
     c.alpha_composite(BASES[i], (ox, oy))          # un-rotated ponytail root hides the seam at the hair tie
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); put_arm(lay, NEAR, sh, th); c.alpha_composite(lay)
+    if CLEAR: return c, (gx, gy)
     return c.resize((OUT_W, OUT_H), Image.LANCZOS).convert('RGB')
 
 
+def export_frames(d='girl/arms/run_frames'):
+    """transparent RGBA run frames f0..f7.png, cropped; anchor.json = [x of head centre, ground y] per frame"""
+    global CLEAR
+    CLEAR = True; os.makedirs(d, exist_ok=True); anc = []
+    for k in range(8):
+        c, (gx, gy) = frame(k); bb = c.getbbox(); c = c.crop(bb); c.save(f'{d}/f{k}.png')
+        anc.append([gx - bb[0], gy - bb[1]])
+    json.dump(anc, open(f'{d}/anchor.json', 'w')); CLEAR = False
+
+
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'export':
+        export_frames(); sys.exit()
     out = sys.argv[1] if len(sys.argv) > 1 else 'girl/arms/run_arms.mp4'
     os.makedirs('/tmp/gra', exist_ok=True)
     fr = [frame(k) for k in range(8)]
