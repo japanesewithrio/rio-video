@@ -27,8 +27,14 @@ class Fake:
         self.webhook = ""
         self.conflict = False
         self.next_mid = 100
+        self.prompts = []
 
     def gemini(self, prompt, search=False, as_json=True):
+        self.prompts.append(prompt)
+        for role, key in (("You are the COACH", "COACH"), ("You are the SKEPTIC", "SKEPTIC")):
+            if role in prompt:
+                r = self.replies.get(key)
+                return (None if r is None else (r if isinstance(r, str) else json.dumps(r, ensure_ascii=False))), False
         for role in ("NEWS", "CHART", "RISK", "RIO"):
             if "ROLE: " + role in prompt:
                 r = self.replies.get(role)
@@ -292,7 +298,8 @@ def t_schedule_and_hold():
     check(not F.texts(), "only one meeting per day")
     NOW[0] = dt.datetime(2026, 12, 12, 9, 0, tzinfo=JST)  # Saturday
     run(s, b)
-    check(not F.texts(), "no meeting on Saturday")
+    check(not any("Rio:" in x for x in F.texts()), "no meeting on Saturday")
+    F.sent.clear()
     NOW[0] = dt.datetime(2026, 12, 14, 6, 50, tzinfo=JST)  # Monday before 7
     run(s, b)
     check(not F.texts(), "no meeting before 07:00")
@@ -319,7 +326,7 @@ def t_test_mode():
     run(s, b, force_meeting=True)
     check(s == before, "test mode leaves state untouched")
     tx = F.texts()
-    check(len(tx) == 1 and tx[0].startswith("\U0001f9ea TEST") and not F.buttons(), "test message, no buttons")
+    check(len(tx) == 2 and all(x.startswith("\U0001f9ea TEST") for x in tx) and not F.buttons(), "test messages, no buttons")
     check(not any(m == "getUpdates" for m, _ in F.sent), "test mode never reads button presses")
     check("button mode OK" in tx[0], "webhook empty -> button mode OK")
 
@@ -503,6 +510,133 @@ def t_regressions():
     os.environ.pop("TG_OWNER")
 
 
+def t_weekly_review():
+    saved_min = A.REVIEW_MIN
+    A.REVIEW_MIN = 3  # small log in this test
+    b = hours(dt.datetime(2026, 12, 7, 7, 10, tzinfo=JST) - dt.timedelta(hours=30), 30)
+    sat = dt.datetime(2026, 12, 12, 9, 7, tzinfo=JST)
+    # not enough data -> short note, once per week, no Gemini call
+    reset()
+    s = {}
+    NOW[0] = sat
+    run(s, b)
+    tx = F.texts()
+    check(len(tx) == 1 and "0" in tx[0] and not F.buttons() and not F.prompts, "review: not enough data")
+    F.sent.clear()
+    NOW[0] = sat + dt.timedelta(hours=2)
+    run(s, b)
+    check(not F.texts(), "review only once per week")
+    # build a week of meetings with outcomes
+    reset()
+    s = {}
+    for d in range(7, 12):
+        NOW[0] = dt.datetime(2026, 12, d, 7, 10, tzinfo=JST)
+        team(judge="hold")
+        run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=150 + d))
+    check(len([e for e in s["ai"]["log"] if e.get("p1")]) == 4, "4 scored meetings")
+    check(s["ai"]["log"][-1]["why"]["rio"], "reasons logged")
+    F.replies["COACH"] = {"proposals": [
+        {"op": "add", "lesson": "Before FOMC, prefer size 0.5", "lesson_my": "FOMC မတိုင်ခင် size ထက်ဝက်", "evidence": "3 of 4"},
+        {"op": "add", "lesson": "Always buy", "lesson_my": "အမြဲဝယ်", "evidence": "1 trade"},
+        {"op": "remove", "lesson_id": 99, "evidence": "x"}, "junk"],
+        "ideas_my": ["stop ကို 2 ATR စမ်းကြည့်"], "summary_my": "ဒီအပတ် ဈေးတက်တယ်"}
+    F.replies["SKEPTIC"] = {"keep": [0, 7, "x"], "why_my": "အမြဲဝယ် ဆိုတာ ကံပဲ"}
+    F.sent.clear()
+    NOW[0] = sat
+    run(s, hours(sat - dt.timedelta(hours=30), 30, price=163))
+    a = s["ai"]
+    check(a["review_pending"] and len(a["review_pending"]["proposals"]) == 1, "skeptic kept 1 (bad index, unknown id dropped)")
+    check(len(F.buttons()) == 1 and a["review_pending"]["msg_id"] == F.next_mid, "review buttons + msg id")
+    tx = F.texts()[0]
+    check("FOMC" in tx and "2 ATR" in tx and "\u2795" in tx, "review text")
+    check(a["ideas"] and a["ideas"][-1]["idea_my"].startswith("stop"), "idea stored")
+    # approve -> lesson active and used in the next meeting prompts
+    press(a["review_pending"]["id"], "y", upd=3)
+    NOW[0] = sat + dt.timedelta(hours=1)
+    run(s, hours(sat - dt.timedelta(hours=30), 30, price=163))
+    check(a["review_pending"] is None and [l["text"] for l in a["lessons"]] == ["Before FOMC, prefer size 0.5"], "lesson applied")
+    check(any("\u2705" in x for x in F.texts()), "approval message")
+    F.prompts.clear()
+    NOW[0] = dt.datetime(2026, 12, 14, 7, 10, tzinfo=JST)
+    team()
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    check(sum("FOMC မတိုင်ခင်" in p for p in F.prompts) == 4, "approved Burmese lesson in all 4 agent prompts")
+    check(a["log"][-1]["lessons"] == [1], "meeting records which lessons were active")
+    # the decision probe must not swallow a review tap: next Saturday, remove the lesson, reject first
+    NOW[0] = dt.datetime(2026, 12, 19, 9, 7, tzinfo=JST)
+    a["pending"] = None
+    F.replies["COACH"] = {"proposals": [{"op": "remove", "lesson_id": 1, "evidence": "FOMC passed"}], "summary_my": "x"}
+    F.replies["SKEPTIC"] = {"keep": [0]}
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    check(a["review_pending"] and a["review_pending"]["proposals"][0]["op"] == "remove", "remove proposal")
+    press(a["review_pending"]["id"], "n", upd=8)
+    NOW[0] += dt.timedelta(hours=1)
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    check(a["review_pending"] is None and len(a["lessons"]) == 1, "reject keeps lessons")
+    # expiry after 48 h
+    NOW[0] = dt.datetime(2026, 12, 26, 9, 7, tzinfo=JST)
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    rid = a["review_pending"]["id"]
+    NOW[0] += dt.timedelta(hours=A.REVIEW_HOURS + 1)
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    check(a["review_pending"] is None and a["reviews"][-1]["answer"] == "expired" and len(a["lessons"]) == 1, "review expiry")
+    # garbage coach / skeptic down -> nothing kept, no crash
+    F.replies["COACH"] = "garbage"
+    a["review_week"] = None
+    NOW[0] = dt.datetime(2027, 1, 2, 9, 7, tzinfo=JST)
+    run(s, hours(NOW[0] - dt.timedelta(hours=30), 30, price=163))
+    check(a["review_pending"] is None, "garbage coach -> no proposals")
+    # cap on lessons
+    for i in range(12):
+        A.apply_lessons(a, [{"op": "add", "lesson": "L%d" % i, "lesson_my": "m%d" % i}], "2027-01-02")
+    check(len(a["lessons"]) == A.MAX_LESSONS and len({l["id"] for l in a["lessons"]}) == A.MAX_LESSONS, "lesson cap, unique ids")
+    check(json.loads(json.dumps(s)) == s, "review state is JSON")
+    # ids are never reused after a removal
+    a["lessons"] = a["lessons"][:1]
+    top = a["lesson_seq"]
+    A.apply_lessons(a, [{"op": "add", "lesson": "N", "lesson_my": "new"}], "2027-01-02")
+    check(a["lessons"][-1]["id"] == top + 1, "lesson ids never reused")
+    A.apply_lessons(a, [{"op": "add", "lesson": "N", "lesson_my": "new"}], "2027-01-02")
+    check(len(a["lessons"]) == 2, "duplicate lesson skipped")
+    # clean_proposals: one add only; make_room at the cap shows the removal
+    a["lessons"] = [{"id": i, "text": "t", "text_my": "m%d" % i, "since": "x"} for i in range(1, A.MAX_LESSONS + 1)]
+    props = A.clean_proposals(a, [{"op": "add", "lesson": "a", "lesson_my": "A1"}, {"op": "add", "lesson": "b", "lesson_my": "B1"}])
+    check(len(props) == 1, "max one add a week")
+    props = A.make_room(a, props)
+    check(len(props) == 2 and props[1]["op"] == "remove" and props[1]["lesson_id"] == 1, "cap -> oldest removal shown")
+    A.apply_lessons(a, props, "x")
+    check(len(a["lessons"]) == A.MAX_LESSONS and a["lessons"][-1]["text_my"] == "A1", "cap respected")
+    # skeptic "0.0" / "1e0" -> no crash
+    reset()
+    a2 = A.fresh_state("2026-11-01")
+    a2["log"] = [{"id": str(i), "day": "2026-11-%02d" % (i + 1), "p0": 150.0, "p1": 151.0, "views": {"news": "buy", "chart": "buy", "judge": "flat"}} for i in range(5)]
+    F.replies = {"COACH": {"proposals": [{"op": "add", "lesson": "x", "lesson_my": "y", "evidence": "e"}], "summary_my": "s"},
+                 "SKEPTIC": {"keep": ["0.0", "1e0", 0.5]}}
+    rv = A.weekly_review(a2, "2026-12-12")
+    check(rv and len(rv["proposals"]) == 1, "skeptic float strings ok")
+    # skeptic down -> nothing kept, honest wording
+    F.replies["SKEPTIC"] = None
+    rv = A.weekly_review(a2, "2026-12-12")
+    check(rv["proposals"] == [] and not rv["sk_ok"] and "Skeptic" in A.review_text(rv, a2), "skeptic down wording")
+    # coach down -> no message, retried next hour, max REVIEW_TRIES
+    s2 = {"ai": a2}
+    a2["last_ts"] = "2026-12-01T00:00:00+00:00"
+    F.replies = {}
+    F.prompts.clear()
+    for h in range(5):
+        NOW[0] = dt.datetime(2026, 12, 12, 9 + h, 7, tzinfo=JST)
+        F.sent.clear()
+        run(s2, hours(NOW[0] - dt.timedelta(hours=3), 3))
+        check(not F.texts(), "coach down -> no message")
+    coach_calls = sum("You are the COACH" in p for p in F.prompts)
+    check(coach_calls == A.REVIEW_TRIES, f"coach retried {coach_calls}x")
+    # no buttons possible -> no approve question
+    rv = {"summary_my": "s", "proposals": [{"op": "add", "lesson_my": "x"}], "dropped": 0, "skeptic_my": "", "ideas_my": [], "sk_ok": True}
+    t1, t2 = A.review_text(rv, a2, True), A.review_text(rv, a2, False)
+    check("\U0001f447" in t1 and "\U0001f447" not in t2, "approve line only when buttons")
+    A.REVIEW_MIN = saved_min
+
+
 def t_fx_aitest_saves_nothing():
     """3) an AITEST push (even on main) must not save state, send other bots' alerts or use up the evening report"""
     import numpy as np, pandas as pd, tempfile
@@ -529,7 +663,7 @@ def t_fx_aitest_saves_nothing():
         fx.run()
         check(not os.path.exists("fx/state.json") and not os.path.exists("fx/report.json"), "AITEST saves nothing")
         tx = F.texts()
-        check(len(tx) == 1 and tx[0].startswith("\U0001f9ea TEST"), "AITEST sends only the Bot D test message")
+        check(len(tx) == 2 and all(x.startswith("\U0001f9ea TEST") for x in tx), "AITEST sends only the Bot D test messages")
     finally:
         os.environ.pop("GITHUB_EVENT_NAME")
         os.environ.pop("FX_REPORT")
@@ -543,11 +677,11 @@ def fuzz(n=3000, seed=7):
     for k in range(n):
         reset()
         s = {}
-        t = dt.datetime(2026, 12, 7, 6, 0, tzinfo=JST) + dt.timedelta(hours=rnd.randint(0, 200))
+        t = dt.datetime(2026, 12, 7, 6, 0, tzinfo=JST) + dt.timedelta(hours=rnd.randint(0, 340))
         price = rnd.uniform(140, 165)
         bars = []
         upd = 1
-        for h in range(rnd.randint(5, 60)):
+        for h in range(rnd.randint(5, 120)):
             NOW[0] = t + dt.timedelta(hours=h)
             o = price
             price = max(50.0, price + rnd.gauss(0, rnd.choice([0.05, 0.3, 2.0])))
@@ -558,8 +692,13 @@ def fuzz(n=3000, seed=7):
                                               "size": rnd.choice([0, 0.5, 1, "1", None, -3]), "veto": rnd.choice([True, False, "true"]),
                                               "action": rnd.choice(["buy", "sell", "close", "hold", "??"]), "reason_my": "x" * rnd.randint(0, 500)},
                                              "garbage", None])) for r in ("NEWS", "CHART", "RISK", "RIO")}
+                F.replies["COACH"] = rnd.choice([None, "x", {"proposals": [rnd.choice([
+                    {"op": "add", "lesson": "L", "lesson_my": "m"}, {"op": "remove", "lesson_id": rnd.randint(0, 3)},
+                    {"op": "add"}, 5]) for _ in range(rnd.randint(0, 5))], "ideas_my": rnd.choice([None, ["i"], "s"]),
+                    "summary_my": rnd.choice([None, "x"])}])
+                F.replies["SKEPTIC"] = rnd.choice([None, {"keep": rnd.choice([[0], [0, 1, 2], [-1, "a", 9], "all", None])}])
             F.conflict = rnd.random() < 0.05
-            pend = (s.get("ai") or {}).get("pending")
+            pend = (s.get("ai") or {}).get(rnd.choice(["pending", "review_pending"]))
             if pend and rnd.random() < 0.4:
                 press(pend["id"] if rnd.random() < 0.8 else "zzz", rnd.choice("yn"), uid=rnd.choice([555, 555, 1]), upd=upd)
                 upd += 1
@@ -578,8 +717,9 @@ def fuzz(n=3000, seed=7):
                 ok &= (p["entry"] - p["stop"]) * sg > 0 and (p["tp"] - p["entry"]) * sg > 0 and p["units"] > 0
             ok &= not (a["pending"] and a["pending"]["action"] == "hold")
             ok &= all(abs(x["pnl"]) < 200 for x in a["trades"])  # $10 risk can't produce huge numbers (gaps aside)
-            ok &= len([1 for x in F.sent if x[0] == "sendMessage" and "reply_markup" in x[1]]) <= 1
             ok &= out["balance"] == a["balance"]
+            ok &= len(a["lessons"]) <= A.MAX_LESSONS and not (a["review_pending"] and not a["review_pending"]["proposals"])
+            ok &= len([1 for x in F.sent if x[0] == "sendMessage" and "reply_markup" in x[1]]) <= 2
             if not ok:
                 bad += 1
                 print("fuzz invariant broken", k, h, json.dumps(a)[:400])
@@ -588,11 +728,58 @@ def fuzz(n=3000, seed=7):
     check(bad == 0, f"fuzz {n} runs")
 
 
+def fuzz_review(n=1500, seed=11):
+    """weekly review paths with a full meeting log: random coach/skeptic answers, taps, expiries"""
+    rnd = random.Random(seed)
+    bad = applied = asked = 0
+    for k in range(n):
+        reset()
+        a = A.fresh_state("2026-11-01")
+        a["log"] = [{"id": str(i), "day": "2026-11-%02d" % (i + 1), "p0": 150.0 + i, "p1": 150.5 + i, "action": "hold",
+                     "views": {"news": rnd.choice(["buy", "sell", "flat"]), "chart": "buy", "judge": "flat"}} for i in range(rnd.randint(5, 16))]
+        a["lessons"] = [{"id": i + 1, "text": "L", "text_my": "m", "since": "x"} for i in range(rnd.randint(0, A.MAX_LESSONS))]
+        a["last_ts"] = "2026-12-01T00:00:00+00:00"
+        s = {"ai": a}
+        t = dt.datetime(2026, 12, 12, 8, 0, tzinfo=JST) + dt.timedelta(hours=rnd.randint(0, 60))
+        upd = 1
+        for h in range(rnd.randint(1, 70)):
+            NOW[0] = t + dt.timedelta(hours=h)
+            F.replies = {"COACH": rnd.choice([None, "x"] + 4 * [{"proposals": [rnd.choice([
+                {"op": "add", "lesson": "L" * rnd.randint(1, 400), "lesson_my": "m"}, {"op": "remove", "lesson_id": rnd.randint(0, 10)},
+                {"op": "ADD", "lesson": "x", "lesson_my": ""}, None]) for _ in range(rnd.randint(0, 5))],
+                "ideas_my": rnd.choice([None, ["i", None, "j", "k"], 3]), "summary_my": rnd.choice([None, "x" * 900])}]),
+                "SKEPTIC": rnd.choice([None, "y"] + 4 * [{"keep": rnd.choice([[0], [0, 1, 2, 2], [-1, "1", 9.0], "all", None])}])}
+            rp = a.get("review_pending")
+            if rp and rnd.random() < 0.5:
+                press(rp["id"] if rnd.random() < 0.9 else "R1", rnd.choice("yn"), uid=rnd.choice([555, 555, 3]), upd=upd)
+                upd += 1
+            F.conflict = rnd.random() < 0.03
+            try:
+                run(s, hours(NOW[0] - dt.timedelta(hours=3), 3, price=160))
+            except Exception as e:
+                bad += 1
+                print("review fuzz crash", k, type(e).__name__, e)
+                break
+            asked += bool(a.get("review_pending"))
+            ok = len(a["lessons"]) <= A.MAX_LESSONS and len({l["id"] for l in a["lessons"]}) == len(a["lessons"])
+            ok &= all(len(l["text"]) <= 200 and l["text_my"] for l in a["lessons"])
+            ok &= not (a["review_pending"] and not a["review_pending"]["proposals"])
+            ok &= json.loads(json.dumps(s)) == s
+            if not ok:
+                bad += 1
+                print("review fuzz invariant", k, json.dumps(a)[:300])
+                break
+            applied += any("\u2705" in x and "Bot D:" in x for x in F.texts())
+            F.sent.clear()
+    check(bad == 0 and asked > 50 and applied > 10, f"review fuzz {n} (asked {asked}, applied {applied})")
+
+
 if __name__ == "__main__":
     for f in (t_parse, t_meeting_rules, t_flow_approve, t_flow_reject_expire_auto, t_schedule_and_hold,
               t_test_mode, t_exits, t_reverse_and_close, t_scoreboard, t_text, t_fx_hook, t_regressions,
-              t_fx_aitest_saves_nothing):
+              t_fx_aitest_saves_nothing, t_weekly_review):
         f()
     fuzz()
+    fuzz_review()
     print("FAILED:" if FAILS else "all Bot D tests passed", FAILS or "")
     sys.exit(1 if FAILS else 0)
