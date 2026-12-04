@@ -63,6 +63,7 @@ F = Fake()
 A.gemini = F.gemini
 A.tg = F.tg
 A.yahoo_headlines = lambda: ["Yen weakens"]
+A.rss_headlines = lambda: ["12/05 01:00 Yen weakens"]
 A.log = lambda *a: A.LOGS.append(" ".join(map(str, a)))  # quiet
 NOW = [dt.datetime(2026, 12, 7, 7, 10, tzinfo=JST)]  # Monday
 A.now_jst = lambda: NOW[0]
@@ -404,6 +405,7 @@ def t_fx_hook():
     fx.load_daily = lambda t, m=0: pd.DataFrame({"Open": [150.0] * 120, "High": [150.5] * 120, "Low": [149.5] * 120,
                                                   "Close": [150.0] * 120, "atr": [1.0] * 120},
                                                  index=pd.date_range("2026-06-01", periods=120, freq="D"))
+    ev = os.environ.pop("GITHUB_EVENT_NAME", None)  # CI pushes with AITEST must not turn this into a test run
     out = fx.run_ai_team(s, df, done, {"B": {"open_position": None}}, rep)
     check(out and out["pending_decision"] and s["ai_out"] is out, "fx hook runs meeting")
     msg = [p for m, p in F.sent if m == "sendMessage"]
@@ -417,6 +419,8 @@ def t_fx_hook():
     except Exception:
         check(False, "fx hook raised")
     A.run = saved
+    if ev:
+        os.environ["GITHUB_EVENT_NAME"] = ev
     # fallback report includes Bot D
     r = {"time_jst": "x", "price": 1, "change_24h": 0, "high_24h": 1, "low_24h": 1, "trend": "up", "rsi": 50,
          "paper": {"balance": 1000, "open_position": None, "scorecard": None}, "daily_bots": {},

@@ -32,7 +32,9 @@ MEETING_HOUR = 7       # JST, Mon-Fri
 SWAP_DIFF = 3.3        # % per year, long USD earns, short pays (same rough number as Bot B/C)
 LOG_KEEP = 120
 WARN = "\n\n\u26a0\ufe0f \u1004\u103d\u1031\u1010\u102f paper trading \u1015\u102b"
-# Google Search grounding is free only on 2.5 Flash (others: paid tier) -> try it first for the news agent
+# Google Search grounding: free only on 2.5 Flash, which this key can't use (404); 3.x search = paid tier (429).
+# Tested 2026-12-05 -> off. The news agent reads Google News RSS headlines instead (free, no key).
+USE_SEARCH = False
 SEARCH_MODELS = ["gemini-2.5-flash", "gemini-3.6-flash", "gemini-3.8-flash"]
 MODELS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash"]
 VIEWS = ("buy", "sell", "flat")
@@ -207,7 +209,7 @@ def p_common(ctx):
 
 
 def p_news(ctx, headlines):
-    h = ("\nRecent Yahoo headlines (may be old or unrelated):\n- " + "\n- ".join(headlines)) if headlines else ""
+    h = ("\nLatest headlines (JST time, newest first; some may be unrelated):\n- " + "\n- ".join(headlines)) if headlines else "\n(No headlines could be loaded today.)"
     return (p_common(ctx) + "ROLE: NEWS agent. Look for the latest USD/JPY-moving news of the last 1-2 days "
             "(Bank of Japan, Federal Reserve, US data, Japanese intervention talk, risk sentiment) and scheduled events in the "
             "next 5 days (BOJ/FOMC meetings, US jobs report, CPI). If you cannot see fresh news, say so and answer flat."
@@ -248,6 +250,35 @@ def p_judge(ctx, news, chart, risk):
 
 
 # ---------------------------------------------------------------- meeting
+def rss_headlines(max_age_h=48):
+    """latest USD/JPY headlines from Google News RSS (English + Japanese), newest first"""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    out = []
+    for q, hl in (("USD JPY yen", "hl=en-US&gl=US&ceid=US:en"), ("\u30c9\u30eb\u5186", "hl=ja&gl=JP&ceid=JP:ja")):
+        try:
+            url = "https://news.google.com/rss/search?q=" + urllib.parse.quote(q + " when:2d") + "&" + hl
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            root = ET.fromstring(urllib.request.urlopen(req, timeout=20).read())
+            for it in root.iter("item"):
+                title = (it.findtext("title") or "").strip()
+                try:
+                    when = parsedate_to_datetime(it.findtext("pubDate"))
+                except Exception:
+                    when = None
+                if title and when and (dt.datetime.now(dt.timezone.utc) - when).total_seconds() < max_age_h * 3600:
+                    out.append((when, when.astimezone(JST).strftime("%m/%d %H:%M") + " " + short(title, 140)))
+        except Exception as e:
+            log("rss", hl[:5], type(e).__name__)
+    seen, res = set(), []
+    for when, t in sorted(out, key=lambda x: x[0], reverse=True):
+        k = t[12:60]
+        if k not in seen:
+            seen.add(k)
+            res.append(t)
+    return res[:15]
+
+
 def yahoo_headlines():
     try:
         import yfinance as yf
@@ -266,7 +297,7 @@ def yahoo_headlines():
 
 def meeting(ctx, headlines=None):
     _DEADLINE[0] = dt.datetime.now().timestamp() + BUDGET_SEC
-    news = ask_agent(p_news(ctx, headlines or []), search=True)
+    news = ask_agent(p_news(ctx, headlines or []), search=USE_SEARCH)
     chart = ask_agent(p_chart(ctx))
     risk = ask_agent(p_risk(ctx))
     size = num(risk.get("size"), None)
@@ -621,7 +652,8 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                             "weekday": now.strftime("%A"), "bot_d_balance": a["balance"],
                             "bot_d_last_5_trades_pnl": recent, "bot_d_open_position": (
                                 {k: a["position"][k] for k in ("side", "entry", "stop", "tp", "ts")} if a["position"] else None)}}
-            res = meeting(ctx, yahoo_headlines())
+            heads = rss_headlines() or yahoo_headlines()
+            res = meeting(ctx, heads)
             did = now.strftime("%y%m%d%H%M")
             dec = {"id": did, "day": today, "created": now.isoformat(), "price": round(price, 3),
                    "atr_d": facts["atr_daily"], "action": res["action"], "size": res["size"],
@@ -640,7 +672,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 ok = bool(wh and wh.get("ok") and not (wh.get("result") or {}).get("url"))
                 OUT.append({"text": "\U0001f9ea TEST (\u1010\u1000\u101a\u103a \u1019\u101c\u102f\u1015\u103a\u1018\u1030\u1038)\n"
                             + ("\u2705 button mode OK" if ok else "\u26a0\ufe0f button \u1019\u101b - auto mode \u1016\u103c\u1005\u103a\u1019\u101a\u103a")
-                            + f" \u00b7 news search: {'on' if res['news']['search'] else 'off'}\n\n" + decision_text(dec, False)})
+                            + f" \u00b7 \u101e\u1010\u1004\u103a\u1038\u1001\u1031\u102b\u1004\u103a\u1038\u1005\u1009\u103a {len(heads)} \u1001\u102f\n\n" + decision_text(dec, False)})
                 needs_ok = False
             auto = needs_ok and not buttons_possible(a)
             if needs_ok and not auto:
