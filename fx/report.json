@@ -1,34 +1,37 @@
 {
- "time_jst": "2026-12-05 01:53",
- "price": 160.557,
- "change_24h": -0.308,
+ "time_jst": "2026-12-05 08:49",
+ "price": 160.706,
+ "change_24h": -0.153,
  "high_24h": 161.166,
  "low_24h": 160.367,
- "week_change": 1.042,
+ "week_change": 1.183,
  "trend": "up",
- "rsi": 40.8,
- "atr": 0.201,
+ "rsi": 48.0,
+ "atr": 0.191,
  "paper": {
-  "balance": 880.96,
+  "balance": 879.9,
   "start": 1000.0,
-  "day_pnl": 0.0,
+  "day_pnl": -1.06,
   "halted_today": false,
-  "open_position": {
-   "side": "buy",
-   "entry": 160.709,
-   "units": 4552,
-   "stop": 160.356,
-   "tp": 161.416,
-   "ts": "2026-12-03T15:00:00+00:00"
-  },
-  "trades_24h": [],
-  "total_trades": 55,
-  "win_rate": 30.9,
+  "open_position": null,
+  "trades_24h": [
+   {
+    "side": "buy",
+    "entry": 160.709,
+    "exit": 160.672,
+    "open": "2026-12-03T15:00:00+00:00",
+    "close": "2026-12-04T19:00:00+00:00",
+    "pnl": -1.06,
+    "why": "weekend"
+   }
+  ],
+  "total_trades": 56,
+  "win_rate": 30.4,
   "scorecard": {
    "since": "2026-09-28",
    "months": 2.2,
-   "trades": 55,
-   "win_rate": 30.9,
+   "trades": 56,
+   "win_rate": 30.4,
    "profit_factor": 0.68,
    "max_drawdown": 171.5,
    "checks": {
@@ -41,9 +44,9 @@
   },
   "role": "control bot: 2-year test showed no edge, kept running only to compare against B/C",
   "backtest_30d": {
-   "trades": 29,
-   "pnl": -31.43,
-   "win_rate": 37.9
+   "trades": 30,
+   "pnl": -32.49,
+   "win_rate": 36.7
   },
   "rules": "EMA20/EMA50 trend + RSI, stop 1.5xATR, target 3xATR, $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
   "backtest_2y": "about break-even over ~2.7 years (profit factor ~1.0, max drawdown ~$330-530): no proven edge"
@@ -119,5 +122,69 @@
  },
  "daily_bots_updated_jst": "2026-12-04 16:46",
  "daily_bots_note": "Bot B (daily 20-day breakout, 3xATR stop) and Bot C (daily EMA20/100 trend, 3xATR stop) each start with $1000 fake money, $10 risk/trade, swap counted. Research: profitable on 2010-2019 (train) AND 2020-2026 (unseen test), but only ~3 trades per year and helped by the strong 2021-2024 USD/JPY uptrend. fx/research2.json tested the same rules on 11 pairs since 2010: they lost on 9 of 11 (profit factor 0.78), so Bot C's USD/JPY edge is probably luck; Bot C+ (11 pairs) was turned off.",
- "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice."
+ "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice.",
+ "ai_team": {
+  "label": "Bot D – AI Research Team (Gemini ၄ ကောင် + Ye ခွင့်ပြုချက်)",
+  "balance": 1000.0,
+  "open_position": null,
+  "pending_decision": null,
+  "total_trades": 0,
+  "last_trades": [],
+  "scorecard": {
+   "since": "2026-12-05",
+   "months": 0.0,
+   "trades": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "max_drawdown": 0.0,
+   "checks": {
+    "months_6": false,
+    "trades_30": false,
+    "pf_1.3": false,
+    "dd_under_100": true
+   },
+   "ready": false
+  },
+  "last_meeting": null,
+  "agent_scoreboard": {
+   "news": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   },
+   "chart": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   },
+   "judge": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   }
+  },
+  "mode": "approval buttons",
+  "rules": "Once per weekday 07:00 JST: news (Google Search), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
+ }
 }

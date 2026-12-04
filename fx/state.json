@@ -1,16 +1,9 @@
 {
- "balance": 880.96,
- "position": {
-  "side": "buy",
-  "entry": 160.709,
-  "units": 4552,
-  "stop": 160.356,
-  "tp": 161.416,
-  "ts": "2026-12-03T15:00:00+00:00"
- },
- "last_ts": "2026-12-04T15:00:00+00:00",
+ "balance": 879.9,
+ "position": null,
+ "last_ts": "2026-12-04T20:00:00+00:00",
  "day": "2026-12-05",
- "day_pnl": 0.0,
+ "day_pnl": -1.06,
  "halted": false,
  "trades": [
   {
@@ -507,6 +500,15 @@
    "close": "2026-12-02T23:00:00+00:00",
    "pnl": -10.09,
    "why": "stop"
+  },
+  {
+   "side": "buy",
+   "entry": 160.709,
+   "exit": 160.672,
+   "open": "2026-12-03T15:00:00+00:00",
+   "close": "2026-12-04T19:00:00+00:00",
+   "pnl": -1.06,
+   "why": "weekend"
   }
  ],
  "daily": {
@@ -569,11 +571,11 @@
  "report_day": "2026-11-05",
  "since": "2026-09-28",
  "stats": {
-  "n": 55,
+  "n": 56,
   "wins": 17,
   "win_sum": 252.74,
-  "loss_sum": 371.78,
-  "eq": -119.04,
+  "loss_sum": 372.84,
+  "eq": -120.1,
   "peak": 20.04,
   "dd": 171.5
  },
@@ -651,5 +653,90 @@
     "ready": false
    }
   }
+ },
+ "ai": {
+  "balance": 1000.0,
+  "since": "2026-12-05",
+  "position": null,
+  "trades": [],
+  "pending": null,
+  "meeting_day": null,
+  "log": [],
+  "tg_offset": 0,
+  "mode": null,
+  "last_ts": "2026-12-04T20:00:00+00:00",
+  "stats": {
+   "n": 0,
+   "wins": 0,
+   "win_sum": 0.0,
+   "loss_sum": 0.0,
+   "eq": 0.0,
+   "peak": 0.0,
+   "dd": 0.0
+  }
+ },
+ "ai_out": {
+  "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)",
+  "balance": 1000.0,
+  "open_position": null,
+  "pending_decision": null,
+  "total_trades": 0,
+  "last_trades": [],
+  "scorecard": {
+   "since": "2026-12-05",
+   "months": 0.0,
+   "trades": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "max_drawdown": 0.0,
+   "checks": {
+    "months_6": false,
+    "trades_30": false,
+    "pf_1.3": false,
+    "dd_under_100": true
+   },
+   "ready": false
+  },
+  "last_meeting": null,
+  "agent_scoreboard": {
+   "news": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   },
+   "chart": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   },
+   "judge": {
+    "next_day": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    },
+    "week": {
+     "calls": 0,
+     "right": 0,
+     "pct": null
+    }
+   }
+  },
+  "mode": "approval buttons",
+  "rules": "Once per weekday 07:00 JST: news (Google Search), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
  }
 }
