@@ -1,16 +1,16 @@
 {
- "balance": 871.19,
+ "balance": 880.96,
  "position": {
   "side": "buy",
-  "entry": 160.843,
-  "units": 6599,
-  "stop": 160.599,
-  "tp": 161.33,
-  "ts": "2026-12-02T07:00:00+00:00"
+  "entry": 160.709,
+  "units": 4552,
+  "stop": 160.356,
+  "tp": 161.416,
+  "ts": "2026-12-03T15:00:00+00:00"
  },
- "last_ts": "2026-12-02T07:00:00+00:00",
- "day": "2026-12-02",
- "day_pnl": 19.93,
+ "last_ts": "2026-12-04T06:00:00+00:00",
+ "day": "2026-12-04",
+ "day_pnl": 0.0,
  "halted": false,
  "trades": [
   {
@@ -489,13 +489,37 @@
    "close": "2026-12-01T15:00:00+00:00",
    "pnl": 19.93,
    "why": "target"
+  },
+  {
+   "side": "buy",
+   "entry": 160.843,
+   "exit": 161.329,
+   "open": "2026-12-02T07:00:00+00:00",
+   "close": "2026-12-02T10:00:00+00:00",
+   "pnl": 19.86,
+   "why": "target"
+  },
+  {
+   "side": "buy",
+   "entry": 160.964,
+   "exit": 160.609,
+   "open": "2026-12-02T14:00:00+00:00",
+   "close": "2026-12-02T23:00:00+00:00",
+   "pnl": -10.09,
+   "why": "stop"
   }
  ],
  "daily": {
   "B": {
-   "balance": 1000.0,
-   "position": null,
-   "last": "2026-12-01",
+   "balance": 1000.06,
+   "position": {
+    "s": 1,
+    "e": 160.71150671386718,
+    "stop": 158.34836061314172,
+    "date": "2026-12-02",
+    "units": 680.0743579270509
+   },
+   "last": "2026-12-03",
    "trades": [],
    "since": "2026-10-07",
    "stats": {
@@ -509,7 +533,7 @@
    }
   },
   "C": {
-   "balance": 997.31,
+   "balance": 997.42,
    "position": {
     "s": 1,
     "e": 159.78149877929687,
@@ -517,7 +541,7 @@
     "date": "2026-11-16",
     "units": 592.4431027172336
    },
-   "last": "2026-12-01",
+   "last": "2026-12-03",
    "trades": [
     {
      "pair": "USD/JPY",
@@ -545,30 +569,36 @@
  "report_day": "2026-11-05",
  "since": "2026-09-28",
  "stats": {
-  "n": 53,
-  "wins": 16,
-  "win_sum": 232.88,
-  "loss_sum": 361.69,
-  "eq": -128.81,
+  "n": 55,
+  "wins": 17,
+  "win_sum": 252.74,
+  "loss_sum": 371.78,
+  "eq": -119.04,
   "peak": 20.04,
   "dd": 171.5
  },
  "daily_tries": {
-  "2026-12-02": 1
+  "2026-12-04": 1
  },
  "daily_errors": [],
- "daily_as_of": "2026-12-02 17:47",
- "daily_run": "2026-12-02",
+ "daily_as_of": "2026-12-04 16:46",
+ "daily_run": "2026-12-04",
  "daily_out": {
   "B": {
    "label": "Bot B \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Breakout (20)",
-   "balance": 1000.0,
-   "open_position": null,
+   "balance": 1000.06,
+   "open_position": {
+    "pair": "USD/JPY",
+    "side": "buy",
+    "entry": 160.712,
+    "stop": 158.348,
+    "since": "2026-12-02"
+   },
    "total_trades": 0,
    "last_trades": [],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 1.8,
+    "months": 1.9,
     "trades": 0,
     "win_rate": null,
     "profit_factor": null,
@@ -584,7 +614,7 @@
   },
   "C": {
    "label": "Bot C \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Trend (EMA20/100)",
-   "balance": 997.31,
+   "balance": 997.42,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -607,7 +637,7 @@
    ],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 1.8,
+    "months": 1.9,
     "trades": 1,
     "win_rate": 0.0,
     "profit_factor": 0.0,
