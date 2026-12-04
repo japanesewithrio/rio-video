@@ -12,25 +12,34 @@ on:
         type: boolean
         default: false
 concurrency:
-  group: fx
+  # per branch: an AITEST push on a test branch must not cancel a queued hourly run on main
+  group: fx-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   fx:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Install
         run: pip install --quiet yfinance pandas numpy
+      - name: Bot D offline tests
+        # a failing Bot D test must not stop Bot A/B/C (fx.py also catches every Bot D error)
+        continue-on-error: true
+        run: python fxtests/test_aiteam.py
       - name: Run paper bot
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_OWNER: ${{ secrets.TG_OWNER }}
           FX_REPORT: ${{ inputs.report && '1' || '' }}
         run: gunzip -c fx.py.gz > fx.py && python fx.py
       - name: Commit
+        # test runs from other branches (AITEST) must not change the real bot state
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "rio-bot"
           git config user.email "rio-bot@users.noreply.github.com"
