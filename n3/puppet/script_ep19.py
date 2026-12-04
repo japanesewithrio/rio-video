@@ -2,7 +2,7 @@
 import os, wave
 import numpy as np
 OUT = "puppet_ep19.mp4"
-MUSIC = "n3/snd/out/bgm_wholesome.mp3"
+MUSIC = None
 BG = {"two": ("pp_bg_cafe.png", 3), "cu": ("pp_bg_cafe.png", 8), "scenes": {"st": "pp_bg_street_autumn.png", "rm": "pp_bg_room.png", "nt": "pp_bg_room_night.png"}}
 FULL = {"rio": "myanmar", "mio": "myanmar"}
 FULL_FIT = (128, .44)

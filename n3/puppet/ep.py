@@ -644,8 +644,8 @@ def main():
         y += wn * (.5 + .5 * np.sin(tt * .7) * np.sin(tt * .23 + 1)) * .5
     if AMB == "train":
         y += train_amb(len(y)) * .5
-    # music bed (CC BY Kevin MacLeod), ducked under voices
-    mus = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, MUSIC), "-t", "%.2f" % total,
+    # no music for puppet episodes from EP18 on (MUSIC = None): Content ID blocked Shorts > 1 min
+    mus = np.zeros(int(total * SR), np.float32).tobytes() if not MUSIC else subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(ROOT, MUSIC), "-t", "%.2f" % total,
                           "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True).stdout
     mus = np.frombuffer(mus, np.float32).copy()[:len(y)]
     gate = np.ones(len(mus), np.float32)
