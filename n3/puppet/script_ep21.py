@@ -42,7 +42,7 @@ EP = [
     dict(V("14", R, shot="rio", jp="ミオ……。五分《ごふん》だけ出《で》たら、来《き》ちゃった……。", mm="Mio… ၅ မိနစ်လေး ထွက်လိုက်တာ လာသွားတယ်…", bg="rm", ex={R: dict(SAD, mouth=.2)}, pose={R: "phone_ear"})),
     dict(V("15", M, shot="mio", jp="時間《じかん》を決《き》めたら、家《いえ》で[待《ま》たなきゃダメ]！", mm="အချိန်ချိန်းထားရင် အိမ်မှာ စောင့်ရမယ်လေ!", bg="nt", ex={M: dict(eye=1.2, brow=.8, smile=.3, tilt=4)}, pose={M: "phone_ear"})),
     dict(V("16", R, shot="rio", jp="はい……。今度《こんど》は、トイレも、行《い》きません！", mm="ဟုတ်ကဲ့… ဒီတစ်ခါ အိမ်သာတောင် မသွားတော့ဘူး!", bg="rm", ex={R: dict(smile=.4, brow=.9, eye=1.1)}, pose={R: "phone_ear"})),
-    dict(V("17", M, shot="mio", jp="トイレは、行《い》って。", mm="အိမ်သာတော့ သွားပါ။", bg="nt", ex={M: dict(smile=.2, brow=.5, tilt=-6, look=-.3)}, pose={M: "phone_ear"})),
+    dict(V("17", M, shot="mio", jp="トイレは、行《い》ってください。", mm="အိမ်သာတော့ သွားပါဦး။", bg="nt", ex={M: dict(smile=.2, brow=.5, tilt=-6, look=-.3)}, pose={M: "phone_ear"})),
     dict(dur=2.2, shot="rio", jp="", mm="တတိယအကြိမ်… Rio တံခါးဝမှာ ထိုင်စောင့်နေတယ်။", bg="rm", ex={R: dict(eye=1.25, brow=.8, smile=.1)}, sfx="chime"),
     dict(V("18", R, shot="rio", jp="来《き》たーーっ！！", mm="လာပြီဟေ့!!", bg="rm", ex={R: dict(HAP, bounce=1, mouth=.6)})),
     dict(V("19", M, shot="two", jp="お届《とど》け物《もの》です。ここに、[サイン]をお願《ねが》いします。", mm="ပစ္စည်းလာပို့ပါတယ်။ ဒီမှာ လက်မှတ်ထိုးပေးပါ။", bg="st", staff=True, ex={R: dict(smile=.9, spark=.5), M: dict(smile=.8, tilt=2)})),
