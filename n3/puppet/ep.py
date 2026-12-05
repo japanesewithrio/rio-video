@@ -221,11 +221,11 @@ def arms(c, pose, t):
                     "<path d='M 70 166 h 70 M 70 182 h 70 M 70 198 h 44' stroke='#999' stroke-width='4'/></g>" % LN) + \
             "<circle cx='120' cy='208' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
     if pose == "box":          # holding a parcel with both hands
-        a = arm(c, (-150, 230), (-200, 340), (-95, 290)) + arm(c, (150, 230), (200, 340), (95, 290))
-        return a + ("<rect x='-100' y='200' width='200' height='140' rx='8' fill='#c99a62' %s stroke-width='4'/>"
-                    "<rect x='-18' y='200' width='36' height='140' fill='#e6c79a'/>"
-                    "<rect x='30' y='290' width='54' height='34' fill='#fffdf4' %s stroke-width='2'/>" % (LN, LN)) + \
-            "".join("<circle cx='%d' cy='290' r='27' fill='%s' %s stroke-width='3.5'/>" % (x, c["skin"], LN) for x in (-100, 100))
+        a = arm(c, (-150, 230), (-210, 290), (-95, 220)) + arm(c, (150, 230), (210, 290), (95, 220))
+        return a + ("<rect x='-100' y='130' width='200' height='140' rx='8' fill='#c99a62' %s stroke-width='4'/>"
+                    "<rect x='-18' y='130' width='36' height='140' fill='#e6c79a'/>"
+                    "<rect x='30' y='220' width='54' height='34' fill='#fffdf4' %s stroke-width='2'/>" % (LN, LN)) + \
+            "".join("<circle cx='%d' cy='220' r='27' fill='%s' %s stroke-width='3.5'/>" % (x, c["skin"], LN) for x in (-100, 100))
     if pose == "shh":          # index finger on the lips
         a = arm(c, (150, 230), (150, 230), (24, 150))
         return a + "<rect x='14' y='62' width='16' height='70' rx='8' fill='%s' %s stroke-width='3'/>" % (c["skin"], LN)
@@ -531,6 +531,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
         n = len(re.sub(r"《.+?》|[\[\]]", "", ev["jp"]))
         px = 66 if n <= 15 else max(int(66 * 15 / n), 42)
         body += "<div class='ej'><div class='m2'>%s</div><div class='j2' style='font-size:%dpx'>%s</div></div>" % (ev["mm"], px, ruby(ev["jp"]))
+    elif ev.get("mm") and ev["shot"] != "moon":     # silent beat: show the Burmese narration
+        body += "<div class='ej'><div class='m2'>%s</div></div>" % ev["mm"]
     return "<html><head><meta charset='utf-8'><style>%s</style></head><body>%s</body></html>" % (css, body)
 
 
