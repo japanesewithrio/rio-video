@@ -58,8 +58,8 @@ AMB = None
 TABLE = False
 FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
-LEFT_ARM = {"wave", "clap", "haul", "belly"}
-RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
+LEFT_ARM = {"box", "wave", "clap", "haul", "belly"}
+RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "slip", "box", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
@@ -213,6 +213,19 @@ def arms(c, pose, t):
         a = arm(c, (150, 230), (215, 170), (112, 20))
         return a + "<rect x='92' y='-62' width='34' height='70' rx='8' fill='#2f3440' %s stroke-width='3'/>" % LN + \
             "<circle cx='%d' cy='%d' r='27' fill='%s' %s stroke-width='3.5'/>" % (112, 20, c["skin"], LN)
+    if pose == "slip":         # holding up a delivery notice slip
+        a = arm(c, (150, 230), (215, 330), (120, 205))
+        return a + ("<g transform='rotate(-8 105 150)'><rect x='55' y='90' width='100' height='124' rx='6' fill='#fffdf4' %s stroke-width='3'/>"
+                    "<rect x='55' y='90' width='100' height='28' rx='6' fill='#f2b233'/>"
+                    "<text x='105' y='148' font-size='26' text-anchor='middle' fill='#333' font-family='Noto Sans CJK JP' font-weight='bold'>不在票</text>"
+                    "<path d='M 70 166 h 70 M 70 182 h 70 M 70 198 h 44' stroke='#999' stroke-width='4'/></g>" % LN) + \
+            "<circle cx='120' cy='208' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
+    if pose == "box":          # holding a parcel with both hands
+        a = arm(c, (-150, 230), (-200, 340), (-95, 290)) + arm(c, (150, 230), (200, 340), (95, 290))
+        return a + ("<rect x='-100' y='200' width='200' height='140' rx='8' fill='#c99a62' %s stroke-width='4'/>"
+                    "<rect x='-18' y='200' width='36' height='140' fill='#e6c79a'/>"
+                    "<rect x='30' y='290' width='54' height='34' fill='#fffdf4' %s stroke-width='2'/>" % (LN, LN)) + \
+            "".join("<circle cx='%d' cy='290' r='27' fill='%s' %s stroke-width='3.5'/>" % (x, c["skin"], LN) for x in (-100, 100))
     if pose == "shh":          # index finger on the lips
         a = arm(c, (150, 230), (150, 230), (24, 150))
         return a + "<rect x='14' y='62' width='16' height='70' rx='8' fill='%s' %s stroke-width='3'/>" % (c["skin"], LN)
