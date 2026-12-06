@@ -684,7 +684,7 @@
   "last_trades": [],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.0,
+   "months": 0.1,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
