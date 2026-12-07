@@ -1,7 +1,14 @@
 {
  "balance": 879.9,
- "position": null,
- "last_ts": "2026-12-07T02:00:00+00:00",
+ "position": {
+  "side": "sell",
+  "entry": 160.454,
+  "units": 6988,
+  "stop": 160.683,
+  "tp": 159.994,
+  "ts": "2026-12-07T09:00:00+00:00"
+ },
+ "last_ts": "2026-12-07T14:00:00+00:00",
  "day": "2026-12-07",
  "day_pnl": 0.0,
  "halted": false,
@@ -659,48 +666,7 @@
   "since": "2026-12-05",
   "position": null,
   "trades": [],
-  "pending": {
-   "id": "2612071219",
-   "day": "2026-12-07",
-   "created": "2026-12-07T12:19:29.408507+09:00",
-   "price": 160.969,
-   "atr_d": 0.827,
-   "action": "buy",
-   "size": 1.0,
-   "confidence": 3,
-   "reason_my": "\u101e\u1010\u1004\u103a\u1038\u101b\u1031\u102c \u1001\u103b\u102c\u1010\u103a\u1015\u102b \u1021\u1011\u1000\u103a\u1000\u102d\u102f \u1026\u1038\u1010\u100a\u103a\u1014\u1031\u1015\u103c\u102e\u1038 Risk \u1000\u101c\u100a\u103a\u1038 \u1019\u1000\u1014\u1037\u103a\u1000\u103d\u1000\u103a\u1010\u102c\u1019\u102d\u102f\u1037 \u1012\u102e\u1014\u1031\u1037 Buy \u1021\u1031\u102c\u103a\u1012\u102b \u1005\u1016\u103d\u1004\u1037\u103a\u101c\u102d\u102f\u1000\u103a\u1019\u101a\u103a\u104b",
-   "team": {
-    "news": {
-     "view": "buy",
-     "confidence": 2,
-     "reason_my": "\u1021\u101c\u102f\u1015\u103a\u1021\u1000\u102d\u102f\u1004\u103a \u1012\u1031\u1010\u102c \u100a\u1036\u1037\u1015\u1031\u1019\u1032\u1037 \u1021\u1019\u1031\u101b\u102d\u1000\u1014\u103a \u1021\u1010\u102d\u102f\u1038\u1014\u103e\u102f\u1014\u103a\u1038 \u1010\u1000\u103a\u101c\u102c\u101c\u102d\u102f\u1037 \u1012\u1031\u102b\u103a\u101c\u102c \u1015\u103c\u1014\u103a\u1019\u102c\u1015\u103c\u102e\u1038 \u1041\u1046\u1041 \u1014\u102c\u1038\u1019\u103e\u102c \u1001\u102d\u102f\u1004\u103a\u1019\u102c\u1014\u1031\u1010\u101a\u103a\u104b",
-     "ok": true,
-     "search": false,
-     "events": [
-      "12/08-09 FOMC Decision",
-      "12/10 US CPI Data",
-      "12/18-19 BOJ Meeting"
-     ]
-    },
-    "chart": {
-     "view": "buy",
-     "confidence": 3,
-     "reason_my": "Daily EMA \u1010\u103d\u1031 \u1021\u1011\u1000\u103a\u1000\u102d\u102f \u1026\u1038\u1010\u100a\u103a\u1014\u1031\u1015\u103c\u102e\u1038 \u1010\u1000\u103a\u101b\u102d\u1015\u103a\u1021\u102c\u1038\u1000\u1031\u102c\u1004\u103a\u1038\u1014\u1031\u101c\u102d\u102f\u1037 Buy \u1015\u102b\u1019\u101a\u103a\u104b",
-     "ok": true,
-     "search": false
-    },
-    "risk": {
-     "view": "flat",
-     "confidence": 4,
-     "reason_my": "\u1015\u103d\u1004\u1037\u103a\u1014\u1031\u1010\u1032\u1037 \u1015\u102d\u102f\u1007\u102e\u101b\u103e\u1004\u103a \u1019\u101b\u103e\u102d\u101e\u1031\u1038\u1010\u102c\u1019\u102d\u102f\u1037 \u101e\u102c\u1019\u1014\u103a\u1021\u1010\u102d\u102f\u1004\u103a\u1038 \u1015\u102f\u1036\u1019\u103e\u1014\u103a\u1006\u102d\u102f\u1012\u103a\u1014\u1032\u1037 \u101e\u103d\u102c\u1038\u101c\u102d\u102f\u1037\u101b\u1015\u102b\u1010\u101a\u103a\u104b",
-     "ok": true,
-     "search": false,
-     "size": 1.0,
-     "veto": false
-    }
-   },
-   "msg_id": 339
-  },
+  "pending": null,
   "meeting_day": "2026-12-07",
   "log": [
    {
@@ -715,12 +681,12 @@
     },
     "size": 1.0,
     "news_search": false,
-    "answer": null
+    "answer": "expired"
    }
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-07T02:00:00+00:00",
+  "last_ts": "2026-12-07T14:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -735,11 +701,7 @@
   "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)",
   "balance": 1000.0,
   "open_position": null,
-  "pending_decision": {
-   "id": "2612071219",
-   "action": "buy",
-   "created": "2026-12-07T12:19:29.408507+09:00"
-  },
+  "pending_decision": null,
   "total_trades": 0,
   "last_trades": [],
   "scorecard": {
@@ -769,7 +731,7 @@
    },
    "size": 1.0,
    "news_search": false,
-   "answer": null
+   "answer": "expired"
   },
   "agent_scoreboard": {
    "news": {

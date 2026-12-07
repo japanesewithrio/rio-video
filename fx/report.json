@@ -1,19 +1,26 @@
 {
- "time_jst": "2026-12-07 12:19",
- "price": 160.952,
- "change_24h": 0.204,
+ "time_jst": "2026-12-08 00:02",
+ "price": 160.34,
+ "change_24h": -0.408,
  "high_24h": 160.985,
- "low_24h": 160.619,
- "week_change": 1.466,
- "trend": "up",
- "rsi": 58.1,
- "atr": 0.2,
+ "low_24h": 160.209,
+ "week_change": 0.728,
+ "trend": "down",
+ "rsi": 37.6,
+ "atr": 0.156,
  "paper": {
   "balance": 879.9,
   "start": 1000.0,
   "day_pnl": 0.0,
   "halted_today": false,
-  "open_position": null,
+  "open_position": {
+   "side": "sell",
+   "entry": 160.454,
+   "units": 6988,
+   "stop": 160.683,
+   "tp": 159.994,
+   "ts": "2026-12-07T09:00:00+00:00"
+  },
   "trades_24h": [],
   "total_trades": 56,
   "win_rate": 30.4,
@@ -117,11 +124,7 @@
   "label": "Bot D – AI Research Team (Gemini ၄ ကောင် + Ye ခွင့်ပြုချက်)",
   "balance": 1000.0,
   "open_position": null,
-  "pending_decision": {
-   "id": "2612071219",
-   "action": "buy",
-   "created": "2026-12-07T12:19:29.408507+09:00"
-  },
+  "pending_decision": null,
   "total_trades": 0,
   "last_trades": [],
   "scorecard": {
@@ -151,7 +154,7 @@
    },
    "size": 1.0,
    "news_search": false,
-   "answer": null
+   "answer": "expired"
   },
   "agent_scoreboard": {
    "news": {
