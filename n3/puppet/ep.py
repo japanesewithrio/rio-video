@@ -59,7 +59,7 @@ TABLE = False
 FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
 LEFT_ARM = {"box", "wave", "clap", "haul", "belly"}
-RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "slip", "box", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
+RIGHT_ARM = {"bag", "bags", "fan", "glass", "spoon", "scratch", "facepalm", "thumb", "point_self", "phone_ear", "slip", "wallet", "juice", "box", "shh", "phone_out", "clap", "point", "haul", "chicken", "hide", "belly"}
 BG = {"two": ("pp_bg_night.png", 4), "cu": ("pp_bg_night.png", 9), "moon": "pp_moon.png"}
 LN = "stroke='#3b2a24' stroke-linejoin='round' stroke-linecap='round'"
 
@@ -220,6 +220,20 @@ def arms(c, pose, t):
                     "<text x='105' y='148' font-size='26' text-anchor='middle' fill='#333' font-family='Noto Sans CJK JP' font-weight='bold'>不在票</text>"
                     "<path d='M 70 166 h 70 M 70 182 h 70 M 70 198 h 44' stroke='#999' stroke-width='4'/></g>" % LN) + \
             "<circle cx='120' cy='208' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
+    if pose == "wallet":       # holding up a small black wallet (frost when it came out of the freezer)
+        a = arm(c, (150, 230), (215, 330), (125, 205))
+        return a + ("<g transform='rotate(-8 112 160)'><rect x='57' y='118' width='112' height='80' rx='12' fill='#22242c' %s stroke-width='4'/>"
+                    "<path d='M 57 142 h 112' stroke='#4a4e5c' stroke-width='5'/><circle cx='148' cy='160' r='9' fill='#f2c200'/>"
+                    "<path d='M 64 118 q 14 16 28 2 q 14 18 30 2 q 16 14 40 0' stroke='#dff4ff' stroke-width='9' fill='none' stroke-linecap='round'/></g>" % LN) + \
+            "<circle cx='125' cy='208' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
+    if pose == "juice":        # a melted, dripping ice cream cup
+        a = arm(c, (150, 230), (215, 330), (125, 215))
+        d = (t * 90) % 90
+        return a + ("<path d='M 82 130 h 88 l -12 84 h -64 z' fill='#fdfaf4' %s stroke-width='4'/>"
+                    "<ellipse cx='126' cy='130' rx='46' ry='12' fill='#ffc2d4' %s stroke-width='3'/>"
+                    "<path d='M 90 132 q 4 46 12 4 M 150 134 q 6 62 14 0' fill='#ffc2d4' stroke='#e58aa6' stroke-width='3'/>"
+                    "<ellipse cx='162' cy='%.0f' rx='7' ry='11' fill='#ffc2d4'/>" % (LN, LN, 190 + d)) + \
+            "<circle cx='125' cy='215' r='27' fill='%s' %s stroke-width='3.5'/>" % (c["skin"], LN)
     if pose == "box":          # holding a parcel with both hands
         a = arm(c, (-150, 230), (-210, 290), (-95, 220)) + arm(c, (150, 230), (210, 290), (95, 220))
         return a + ("<rect x='-100' y='130' width='200' height='140' rx='8' fill='#c99a62' %s stroke-width='4'/>"
