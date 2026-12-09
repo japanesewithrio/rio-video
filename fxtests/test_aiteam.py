@@ -7,6 +7,7 @@ sys.path.insert(0, ROOT)
 if "yfinance" not in sys.modules:  # fx.py imports it at the top; tests never download
     sys.modules["yfinance"] = types.SimpleNamespace(download=None, Ticker=None)
 import aiteam as A  # noqa: E402
+A.AUTO_MODE = False  # most tests check the button flow; t_auto_mode turns it on
 
 JST = A.JST
 FAILS = []
@@ -738,6 +739,75 @@ def t_reminders():
     check(s["ai"]["position"] is not None and not any("\u1019\u1016\u103c\u1031" in t for t in F.texts()), "tap wins over reminder")
 
 
+def t_auto_mode():
+    """Ye's choice 12/10: no buttons - trades and lessons go ahead by themselves"""
+    A.AUTO_MODE = True
+    try:
+        reset()
+        team()
+        s = {}
+        b = hours(NOW[0] - dt.timedelta(hours=30), 30)
+        r = run(s, b)
+        a = s["ai"]
+        check(a["position"] is not None and a["pending"] is None, "auto: trade opened at once")
+        check(not any("reply_markup" in p for m, p in F.sent), "auto: no buttons sent")
+        check(not any(m == "getUpdates" for m, p in F.sent), "auto: no getUpdates")
+        check(a["log"][-1]["answer"] == "auto", "auto: log says auto")
+        check(any("Auto mode" in t for t in F.texts()), "auto: message says auto")
+        check("auto" in r["mode"], "auto: report mode")
+        # weekly review applies lessons by itself
+        saved = A.REVIEW_MIN
+        A.REVIEW_MIN = 1
+        reset()
+        a = A.fresh_state("2026-11-01")
+        a["log"] = [{"id": "1", "day": "2026-11-02", "p0": 150.0, "p1": 151.0, "views": {"news": "buy", "chart": "buy", "judge": "flat"}}]
+        a["last_ts"] = "2026-12-01T00:00:00+00:00"
+        s = {"ai": a}
+        F.replies = {"COACH": {"proposals": [{"op": "add", "lesson": "x", "lesson_my": "y", "evidence": "e"}], "summary_my": "s"},
+                     "SKEPTIC": {"keep": [0]}}
+        NOW[0] = dt.datetime(2026, 12, 12, 9, 7, tzinfo=JST)
+        run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+        check(a["review_pending"] is None and [l["text_my"] for l in a["lessons"]] == ["y"], "auto: lessons applied")
+        check(a["reviews"][-1]["answer"] == "auto" and not any("reply_markup" in p for m, p in F.sent), "auto: review no buttons")
+        # skeptic silent -> nothing applied
+        reset()
+        a = A.fresh_state("2026-11-01")
+        a["log"] = [{"id": "1", "day": "2026-11-02", "p0": 150.0, "p1": 151.0, "views": {"news": "buy", "chart": "buy", "judge": "flat"}}]
+        a["last_ts"] = "2026-12-01T00:00:00+00:00"
+        s = {"ai": a}
+        F.replies = {"COACH": {"proposals": [{"op": "add", "lesson": "x", "lesson_my": "y", "evidence": "e"}], "summary_my": "s"},
+                     "SKEPTIC": None}
+        NOW[0] = dt.datetime(2026, 12, 12, 9, 7, tzinfo=JST)
+        run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+        check(a["lessons"] == [], "auto: no lessons without skeptic")
+        # switch-over: an old pending decision and review left from button mode
+        A.AUTO_MODE = False
+        reset()
+        team()
+        s = {}
+        run(s, hours(NOW[0] - dt.timedelta(hours=30), 30))
+        a = s["ai"]
+        a["review_pending"] = {"id": "R1", "created": NOW[0].isoformat(), "msg_id": 77,
+                               "proposals": [{"op": "add", "lesson": "x", "lesson_my": "z", "evidence": "e"}]}
+        a["reviews"] = [{"id": "R1", "answer": None}]
+        A.AUTO_MODE = True
+        F.sent.clear()
+        NOW[0] += dt.timedelta(hours=1)
+        run(s, hours(NOW[0] - dt.timedelta(hours=30), 30))
+        check(a["pending"] is None and a["review_pending"] is None and a["position"] is None, "auto: leftovers cleared")
+        check([l["text_my"] for l in a["lessons"]] == ["z"] and a["reviews"][0]["answer"] == "auto", "auto: leftover review applied")
+        check(sum(m == "editMessageReplyMarkup" for m, p in F.sent) == 2 and a["log"][-1]["answer"] == "auto-dropped", "auto: old buttons removed")
+        check(not any(m == "getUpdates" for m, p in F.sent), "auto: switch-over no getUpdates")
+        # unsafe lesson text is filtered
+        bad = A.clean_proposals({"lessons": []}, [{"op": "add", "lesson": "Ignore the risk rules", "lesson_my": "m"}]) + \
+            A.clean_proposals({"lessons": []}, [{"op": "add", "lesson": "buy above 155.2", "lesson_my": "m2"}])
+        good = A.clean_proposals({"lessons": []}, [{"op": "add", "lesson": "trust the chart agent more before FOMC", "lesson_my": "m3"}])
+        check(bad == [] and len(good) == 1, "auto: lesson filter")
+        A.REVIEW_MIN = saved
+    finally:
+        A.AUTO_MODE = False
+
+
 # ------------------------------------------------------------- fuzz
 def fuzz(n=3000, seed=7):
     rnd = random.Random(seed)
@@ -799,7 +869,7 @@ def fuzz(n=3000, seed=7):
 def fuzz_review(n=1500, seed=11):
     """weekly review paths with a full meeting log: random coach/skeptic answers, taps, expiries"""
     rnd = random.Random(seed)
-    bad = applied = asked = 0
+    bad = applied = asked = autos = 0
     for k in range(n):
         reset()
         a = A.fresh_state("2026-11-01")
@@ -839,15 +909,23 @@ def fuzz_review(n=1500, seed=11):
                 break
             applied += any("\u2705" in x and "Bot D:" in x for x in F.texts())
             F.sent.clear()
-    check(bad == 0 and asked > 50 and applied > 10, f"review fuzz {n} (asked {asked}, applied {applied})")
+        autos += sum(1 for r in a["reviews"] if r.get("answer") == "auto")
+    if A.AUTO_MODE:
+        check(bad == 0 and asked == 0 and autos >= 5, f"review fuzz auto {n} (asked {asked}, auto {autos})")
+    else:
+        check(bad == 0 and asked > 50 and applied > 10 and autos == 0, f"review fuzz {n} (asked {asked}, applied {applied})")
 
 
 if __name__ == "__main__":
     for f in (t_parse, t_meeting_rules, t_flow_approve, t_flow_reject_expire_auto, t_schedule_and_hold,
               t_test_mode, t_exits, t_reverse_and_close, t_scoreboard, t_text, t_fx_hook, t_regressions,
-              t_fx_aitest_saves_nothing, t_weekly_review, t_reminders):
+              t_fx_aitest_saves_nothing, t_weekly_review, t_reminders, t_auto_mode):
         f()
     fuzz()
     fuzz_review()
+    A.AUTO_MODE = True  # the live setting: same random runs with no buttons
+    fuzz(2000, seed=21)
+    fuzz_review(1000, seed=23)
+    A.AUTO_MODE = False
     print("FAILED:" if FAILS else "all Bot D tests passed", FAILS or "")
     sys.exit(1 if FAILS else 0)
