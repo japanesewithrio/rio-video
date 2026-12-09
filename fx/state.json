@@ -1,7 +1,14 @@
 {
  "balance": 869.88,
- "position": null,
- "last_ts": "2026-12-08T15:00:00+00:00",
+ "position": {
+  "side": "buy",
+  "entry": 160.727,
+  "units": 8069,
+  "stop": 160.527,
+  "tp": 161.125,
+  "ts": "2026-12-08T17:00:00+00:00"
+ },
+ "last_ts": "2026-12-09T01:00:00+00:00",
  "day": "2026-12-09",
  "day_pnl": 0.0,
  "halted": false,
@@ -522,7 +529,7 @@
  ],
  "daily": {
   "B": {
-   "balance": 1000.18,
+   "balance": 1000.24,
    "position": {
     "s": 1,
     "e": 160.71150671386718,
@@ -530,7 +537,7 @@
     "date": "2026-12-02",
     "units": 680.0743579270509
    },
-   "last": "2026-12-07",
+   "last": "2026-12-08",
    "trades": [],
    "since": "2026-10-07",
    "stats": {
@@ -544,7 +551,7 @@
    }
   },
   "C": {
-   "balance": 997.52,
+   "balance": 997.57,
    "position": {
     "s": 1,
     "e": 159.78149877929687,
@@ -552,7 +559,7 @@
     "date": "2026-11-16",
     "units": 592.4431027172336
    },
-   "last": "2026-12-07",
+   "last": "2026-12-08",
    "trades": [
     {
      "pair": "USD/JPY",
@@ -589,15 +596,15 @@
   "dd": 171.5
  },
  "daily_tries": {
-  "2026-12-08": 1
+  "2026-12-09": 1
  },
  "daily_errors": [],
- "daily_as_of": "2026-12-08 13:15",
- "daily_run": "2026-12-08",
+ "daily_as_of": "2026-12-09 11:29",
+ "daily_run": "2026-12-09",
  "daily_out": {
   "B": {
    "label": "Bot B \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Breakout (20)",
-   "balance": 1000.18,
+   "balance": 1000.24,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -609,7 +616,7 @@
    "last_trades": [],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.0,
+    "months": 2.1,
     "trades": 0,
     "win_rate": null,
     "profit_factor": null,
@@ -625,7 +632,7 @@
   },
   "C": {
    "label": "Bot C \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Trend (EMA20/100)",
-   "balance": 997.52,
+   "balance": 997.57,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -648,7 +655,7 @@
    ],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.0,
+    "months": 2.1,
     "trades": 1,
     "win_rate": 0.0,
     "profit_factor": 0.0,
@@ -669,7 +676,7 @@
   "position": null,
   "trades": [],
   "pending": null,
-  "meeting_day": "2026-12-08",
+  "meeting_day": "2026-12-09",
   "log": [
    {
     "id": "2612071219",
@@ -698,12 +705,27 @@
     },
     "size": 1.0,
     "news_search": false,
+    "answer": null,
+    "p1": 160.898
+   },
+   {
+    "id": "2612091129",
+    "day": "2026-12-09",
+    "p0": 160.898,
+    "action": "hold",
+    "views": {
+     "news": "flat",
+     "chart": "buy",
+     "judge": "flat"
+    },
+    "size": 1.0,
+    "news_search": false,
     "answer": null
    }
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-08T15:00:00+00:00",
+  "last_ts": "2026-12-09T01:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -737,9 +759,9 @@
    "ready": false
   },
   "last_meeting": {
-   "id": "2612081315",
-   "day": "2026-12-08",
-   "p0": 160.464,
+   "id": "2612091129",
+   "day": "2026-12-09",
+   "p0": 160.898,
    "action": "hold",
    "views": {
     "news": "flat",
@@ -765,9 +787,9 @@
    },
    "chart": {
     "next_day": {
-     "calls": 1,
-     "right": 0,
-     "pct": 0
+     "calls": 2,
+     "right": 1,
+     "pct": 50
     },
     "week": {
      "calls": 0,
