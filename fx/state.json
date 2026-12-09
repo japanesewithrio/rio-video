@@ -1,15 +1,15 @@
 {
- "balance": 869.88,
+ "balance": 889.74,
  "position": {
   "side": "buy",
-  "entry": 160.727,
-  "units": 8069,
-  "stop": 160.527,
-  "tp": 161.125,
-  "ts": "2026-12-08T17:00:00+00:00"
+  "entry": 161.175,
+  "units": 7571,
+  "stop": 160.962,
+  "tp": 161.6,
+  "ts": "2026-12-09T12:00:00+00:00"
  },
- "last_ts": "2026-12-09T01:00:00+00:00",
- "day": "2026-12-09",
+ "last_ts": "2026-12-09T15:00:00+00:00",
+ "day": "2026-12-10",
  "day_pnl": 0.0,
  "halted": false,
  "trades": [
@@ -525,6 +525,15 @@
    "close": "2026-12-08T12:00:00+00:00",
    "pnl": -10.02,
    "why": "stop"
+  },
+  {
+   "side": "buy",
+   "entry": 160.727,
+   "exit": 161.124,
+   "open": "2026-12-08T17:00:00+00:00",
+   "close": "2026-12-09T05:00:00+00:00",
+   "pnl": 19.86,
+   "why": "target"
   }
  ],
  "daily": {
@@ -587,11 +596,11 @@
  "report_day": "2026-11-05",
  "since": "2026-09-28",
  "stats": {
-  "n": 57,
-  "wins": 17,
-  "win_sum": 252.74,
+  "n": 58,
+  "wins": 18,
+  "win_sum": 272.6,
   "loss_sum": 382.86,
-  "eq": -130.12,
+  "eq": -110.26,
   "peak": 20.04,
   "dd": 171.5
  },
@@ -725,7 +734,7 @@
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-09T01:00:00+00:00",
+  "last_ts": "2026-12-09T15:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -734,6 +743,15 @@
    "eq": 0.0,
    "peak": 0.0,
    "dd": 0.0
+  },
+  "lessons": [],
+  "ideas": [],
+  "review_week": null,
+  "review_pending": null,
+  "reviews": [],
+  "lesson_seq": 0,
+  "review_tries": {
+   "2026-W50": 0
   }
  },
  "ai_out": {
@@ -745,7 +763,7 @@
   "last_trades": [],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.1,
+   "months": 0.2,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
@@ -810,7 +828,9 @@
     }
    }
   },
+  "lessons_my": [],
+  "backtest_ideas_my": [],
   "mode": "approval buttons",
-  "rules": "Once per weekday 07:00 JST: news (Google Search), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
+  "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Saturday 09:00 weekly review: coach + skeptic agents propose lessons, Ye approves. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
  }
 }

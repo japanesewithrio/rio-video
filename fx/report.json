@@ -1,45 +1,45 @@
 {
- "time_jst": "2026-12-09 11:29",
- "price": 160.944,
- "change_24h": 0.567,
- "high_24h": 160.98,
- "low_24h": 160.242,
- "week_change": 0.15,
+ "time_jst": "2026-12-10 01:24",
+ "price": 161.172,
+ "change_24h": 0.498,
+ "high_24h": 161.33,
+ "low_24h": 160.577,
+ "week_change": 0.355,
  "trend": "up",
- "rsi": 69.2,
- "atr": 0.115,
+ "rsi": 61.9,
+ "atr": 0.129,
  "paper": {
-  "balance": 869.88,
+  "balance": 889.74,
   "start": 1000.0,
   "day_pnl": 0.0,
   "halted_today": false,
   "open_position": {
    "side": "buy",
-   "entry": 160.727,
-   "units": 8069,
-   "stop": 160.527,
-   "tp": 161.125,
-   "ts": "2026-12-08T17:00:00+00:00"
+   "entry": 161.175,
+   "units": 7571,
+   "stop": 160.962,
+   "tp": 161.6,
+   "ts": "2026-12-09T12:00:00+00:00"
   },
   "trades_24h": [
    {
-    "side": "sell",
-    "entry": 160.454,
-    "exit": 160.684,
-    "open": "2026-12-07T09:00:00+00:00",
-    "close": "2026-12-08T12:00:00+00:00",
-    "pnl": -10.02,
-    "why": "stop"
+    "side": "buy",
+    "entry": 160.727,
+    "exit": 161.124,
+    "open": "2026-12-08T17:00:00+00:00",
+    "close": "2026-12-09T05:00:00+00:00",
+    "pnl": 19.86,
+    "why": "target"
    }
   ],
-  "total_trades": 57,
-  "win_rate": 29.8,
+  "total_trades": 58,
+  "win_rate": 31.0,
   "scorecard": {
    "since": "2026-09-28",
    "months": 2.4,
-   "trades": 57,
-   "win_rate": 29.8,
-   "profit_factor": 0.66,
+   "trades": 58,
+   "win_rate": 31.0,
+   "profit_factor": 0.71,
    "max_drawdown": 171.5,
    "checks": {
     "months_6": false,
@@ -51,9 +51,9 @@
   },
   "role": "control bot: 2-year test showed no edge, kept running only to compare against B/C",
   "backtest_30d": {
-   "trades": 28,
-   "pnl": -23.02,
-   "win_rate": 35.7
+   "trades": 29,
+   "pnl": -3.16,
+   "win_rate": 37.9
   },
   "rules": "EMA20/EMA50 trend + RSI, stop 1.5xATR, target 3xATR, $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
   "backtest_2y": "about break-even over ~2.7 years (profit factor ~1.0, max drawdown ~$330-530): no proven edge"
@@ -139,7 +139,7 @@
   "last_trades": [],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.1,
+   "months": 0.2,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
@@ -204,7 +204,9 @@
     }
    }
   },
+  "lessons_my": [],
+  "backtest_ideas_my": [],
   "mode": "approval buttons",
-  "rules": "Once per weekday 07:00 JST: news (Google Search), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
+  "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Saturday 09:00 weekly review: coach + skeptic agents propose lessons, Ye approves. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
  }
 }
