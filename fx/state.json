@@ -1,16 +1,16 @@
 {
- "balance": 889.74,
+ "balance": 909.58,
  "position": {
   "side": "buy",
-  "entry": 161.175,
-  "units": 7571,
-  "stop": 160.962,
-  "tp": 161.6,
-  "ts": "2026-12-09T12:00:00+00:00"
+  "entry": 161.156,
+  "units": 6349,
+  "stop": 160.903,
+  "tp": 161.664,
+  "ts": "2026-12-09T19:00:00+00:00"
  },
- "last_ts": "2026-12-09T15:00:00+00:00",
+ "last_ts": "2026-12-09T21:00:00+00:00",
  "day": "2026-12-10",
- "day_pnl": 0.0,
+ "day_pnl": 19.84,
  "halted": false,
  "trades": [
   {
@@ -534,6 +534,15 @@
    "close": "2026-12-09T05:00:00+00:00",
    "pnl": 19.86,
    "why": "target"
+  },
+  {
+   "side": "buy",
+   "entry": 161.175,
+   "exit": 161.599,
+   "open": "2026-12-09T12:00:00+00:00",
+   "close": "2026-12-09T19:00:00+00:00",
+   "pnl": 19.84,
+   "why": "target"
   }
  ],
  "daily": {
@@ -596,11 +605,11 @@
  "report_day": "2026-11-05",
  "since": "2026-09-28",
  "stats": {
-  "n": 58,
-  "wins": 18,
-  "win_sum": 272.6,
+  "n": 59,
+  "wins": 19,
+  "win_sum": 292.44,
   "loss_sum": 382.86,
-  "eq": -110.26,
+  "eq": -90.42,
   "peak": 20.04,
   "dd": 171.5
  },
@@ -685,7 +694,7 @@
   "position": null,
   "trades": [],
   "pending": null,
-  "meeting_day": "2026-12-09",
+  "meeting_day": "2026-12-10",
   "log": [
    {
     "id": "2612071219",
@@ -729,12 +738,35 @@
     },
     "size": 1.0,
     "news_search": false,
-    "answer": null
+    "answer": null,
+    "p1": 161.049
+   },
+   {
+    "id": "2612100739",
+    "day": "2026-12-10",
+    "p0": 161.049,
+    "action": "hold",
+    "views": {
+     "news": "flat",
+     "chart": "flat",
+     "judge": "flat"
+    },
+    "size": 1.0,
+    "news_search": false,
+    "answer": null,
+    "atr_d": 0.827,
+    "why": {
+     "news": "FOMC \u1000 \u1021\u1010\u102d\u102f\u1038\u1010\u102d\u102f\u1038\u1015\u103c\u102e\u1038 \u1012\u1031\u102b\u103a\u101c\u102c\u1010\u1000\u103a\u1014\u1031\u1015\u1031\u1019\u1032\u1037 \u1041\u1046\u1041 \u1000\u103b\u1031\u102c\u103a\u1019\u103e\u102c \u1002\u103b\u1015\u1014\u103a\u1018\u1000\u103a\u1000 \u1000\u103c\u102c\u1038\u101d\u1004\u103a\u1005\u103d\u1000\u103a\u1016\u1000\u103a\u1014\u102d\u102f\u1004\u2026",
+     "chart": "Daily trend \u1000 \u1021\u1010\u1000\u103a\u1018\u1000\u103a\u1015\u103c\u1014\u1031\u1015\u1031\u1019\u1032\u1037 \u1042\u1040 \u101b\u1000\u103a\u1010\u102c \u1021\u1019\u103c\u1004\u1037\u103a\u1015\u102d\u102f\u1004\u103a\u1038 resistance \u1014\u102c\u1038\u101b\u1031\u102c\u1000\u103a\u1014\u1031\u1015\u103c\u102e\u1038 \u2026",
+     "risk": "\u101c\u1000\u103a\u101b\u103e\u102d \u1015\u103d\u1004\u1037\u103a\u1014\u1031\u1010\u1032\u1037 Position \u1019\u101b\u103e\u102d\u1010\u102c\u1019\u102d\u102f\u1037 \u1021\u1014\u1039\u1010\u101b\u102c\u101a\u103a \u1011\u102d\u1014\u103a\u1038\u1001\u103b\u102f\u1015\u103a\u1014\u102d\u102f\u1004\u103a\u1015\u103c\u102e\u1038 \u1015\u102f\u1036\u1019\u103e\u1014\u103a \u1005\u102d\u102f\u1000\u2026",
+     "rio": "\u101e\u1010\u1004\u103a\u1038\u1014\u1032\u1037 Chart \u1014\u103e\u1005\u103a\u1001\u102f\u101c\u102f\u1036\u1038\u1000 \u1041\u1046\u1041 \u1000\u103b\u1031\u102c\u103a\u1019\u103e\u102c \u101e\u1010\u102d\u1011\u102c\u1038\u1016\u102d\u102f\u1037 \u1015\u103c\u1014\u1031\u101c\u102d\u102f\u1037 \u1021\u1001\u102f\u1001\u103b\u102d\u1014\u103a \u1004\u103c\u102d\u1019\u103a\u1004\u103c\u102d\u1019\u103a\u101c\u1031\u1038 \u1005\u1031\u102c\u1004\u1037\u103a\u1000\u103c\u100a\u1037\u103a\u1010\u102c \u1015\u102d\u2026"
+    },
+    "lessons": []
    }
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-09T15:00:00+00:00",
+  "last_ts": "2026-12-09T21:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -755,7 +787,7 @@
   }
  },
  "ai_out": {
-  "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)",
+  "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a, auto)",
   "balance": 1000.0,
   "open_position": null,
   "pending_decision": null,
@@ -777,18 +809,26 @@
    "ready": false
   },
   "last_meeting": {
-   "id": "2612091129",
-   "day": "2026-12-09",
-   "p0": 160.898,
+   "id": "2612100739",
+   "day": "2026-12-10",
+   "p0": 161.049,
    "action": "hold",
    "views": {
     "news": "flat",
-    "chart": "buy",
+    "chart": "flat",
     "judge": "flat"
    },
    "size": 1.0,
    "news_search": false,
-   "answer": null
+   "answer": null,
+   "atr_d": 0.827,
+   "why": {
+    "news": "FOMC \u1000 \u1021\u1010\u102d\u102f\u1038\u1010\u102d\u102f\u1038\u1015\u103c\u102e\u1038 \u1012\u1031\u102b\u103a\u101c\u102c\u1010\u1000\u103a\u1014\u1031\u1015\u1031\u1019\u1032\u1037 \u1041\u1046\u1041 \u1000\u103b\u1031\u102c\u103a\u1019\u103e\u102c \u1002\u103b\u1015\u1014\u103a\u1018\u1000\u103a\u1000 \u1000\u103c\u102c\u1038\u101d\u1004\u103a\u1005\u103d\u1000\u103a\u1016\u1000\u103a\u1014\u102d\u102f\u1004\u2026",
+    "chart": "Daily trend \u1000 \u1021\u1010\u1000\u103a\u1018\u1000\u103a\u1015\u103c\u1014\u1031\u1015\u1031\u1019\u1032\u1037 \u1042\u1040 \u101b\u1000\u103a\u1010\u102c \u1021\u1019\u103c\u1004\u1037\u103a\u1015\u102d\u102f\u1004\u103a\u1038 resistance \u1014\u102c\u1038\u101b\u1031\u102c\u1000\u103a\u1014\u1031\u1015\u103c\u102e\u1038 \u2026",
+    "risk": "\u101c\u1000\u103a\u101b\u103e\u102d \u1015\u103d\u1004\u1037\u103a\u1014\u1031\u1010\u1032\u1037 Position \u1019\u101b\u103e\u102d\u1010\u102c\u1019\u102d\u102f\u1037 \u1021\u1014\u1039\u1010\u101b\u102c\u101a\u103a \u1011\u102d\u1014\u103a\u1038\u1001\u103b\u102f\u1015\u103a\u1014\u102d\u102f\u1004\u103a\u1015\u103c\u102e\u1038 \u1015\u102f\u1036\u1019\u103e\u1014\u103a \u1005\u102d\u102f\u1000\u2026",
+    "rio": "\u101e\u1010\u1004\u103a\u1038\u1014\u1032\u1037 Chart \u1014\u103e\u1005\u103a\u1001\u102f\u101c\u102f\u1036\u1038\u1000 \u1041\u1046\u1041 \u1000\u103b\u1031\u102c\u103a\u1019\u103e\u102c \u101e\u1010\u102d\u1011\u102c\u1038\u1016\u102d\u102f\u1037 \u1015\u103c\u1014\u1031\u101c\u102d\u102f\u1037 \u1021\u1001\u102f\u1001\u103b\u102d\u1014\u103a \u1004\u103c\u102d\u1019\u103a\u1004\u103c\u102d\u1019\u103a\u101c\u1031\u1038 \u1005\u1031\u102c\u1004\u1037\u103a\u1000\u103c\u100a\u1037\u103a\u1010\u102c \u1015\u102d\u2026"
+   },
+   "lessons": []
   },
   "agent_scoreboard": {
    "news": {
@@ -805,9 +845,9 @@
    },
    "chart": {
     "next_day": {
-     "calls": 2,
-     "right": 1,
-     "pct": 50
+     "calls": 3,
+     "right": 2,
+     "pct": 67
     },
     "week": {
      "calls": 0,
@@ -830,7 +870,7 @@
   },
   "lessons_my": [],
   "backtest_ideas_my": [],
-  "mode": "approval buttons",
-  "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trade only after Ye approves on Telegram (6h). Saturday 09:00 weekly review: coach + skeptic agents propose lessons, Ye approves. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
+  "mode": "auto (Ye's choice)",
+  "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trades and weekly lessons run automatically (Ye chose auto mode 2026-12-10). Saturday 09:00 weekly review: coach + skeptic agents propose lessons. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
  }
 }
