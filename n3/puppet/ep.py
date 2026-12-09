@@ -358,6 +358,9 @@ def char(c, x, y, sc, p, t, pose=""):
         s += FB.outfit(c, st, t + walk, arms=(pose not in LEFT_ARM, pose not in RIGHT_ARM))
     else:
         s += P.body(c)
+    if c.get("cape"):      # salon cutting cape
+        s += "<path d='M -52 148 Q 0 178 52 148 C 150 190 240 320 262 520 L -262 520 C -240 320 -150 190 -52 148 Z' fill='#dfe9f5' %s stroke-width='4'/><path d='M -90 230 L -130 500 M 90 230 L 130 500' stroke='#b9c9dd' stroke-width='6' fill='none'/>" % LN
+        pose = ""
     s += "<g transform='rotate(%.2f 0 120) translate(0 %.1f)'>%s</g>" % (rot + bow * 4, p["nod"] + bow * 45, head(c, p))
     s += arms(c, pose, t)
     if p.get("spin"):
@@ -373,6 +376,11 @@ def char(c, x, y, sc, p, t, pose=""):
             s += ("<path d='M %d %d l 6 -16 l 6 16 l 16 6 l -16 6 l -6 16 l -6 -16 l -16 -6 Z' fill='#ffe066' opacity='%.2f'/>"
                   % (sx2, sy2, .35 + .65 * a2))
     return s + "</g></g>"
+
+
+def rio_c(ev):
+    c = RIO_DATE if ev.get("date") else P.RIO
+    return dict(c, buzz=ev.get("buzz"), cape=ev.get("cape")) if ev.get("buzz") or ev.get("cape") else c
 
 
 def lerp(a, b, k):
@@ -489,10 +497,10 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
                     d0, d1 = ev["depart"]; k5 = max(0, min(1, (lt - d0) / d1)); dep = k5 * k5 * (3 - 2 * k5)
                 second = ""
                 if ev.get("staff"):
-                    second = char(STAFF, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", "")) + cap_svg(xs["mio"], ys + 6, sc * .97)
+                    second = char(STAFF, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", "")) + ("" if ev.get("nocap") else cap_svg(xs["mio"], ys + 6, sc * .97))
                 elif not ev.get("nomio"):
                     second = char(GIRL if ev.get("girl") else P.MIO, xs["mio"], ys + 6, sc * .97, pm, t, po.get("mio", ""))
-                chars = (char(RIO_DATE if ev.get("date") else P.RIO, xs["rio"], ys, sc, pr, t, po.get("rio", "")) if not ev.get("norio") else "") + second
+                chars = (char(rio_c(ev), xs["rio"], ys, sc, pr, t, po.get("rio", "")) if not ev.get("norio") else "") + second
                 if ev.get("win"):      # Mio inside the train window (moves off with the train)
                     wx, wy, ww, wh, wsc = ev["win"]; wx += dep * 1300
                     chars += ("<clipPath id='win'><rect x='%.1f' y='%d' width='%d' height='%d'/></clipPath><rect x='%.1f' y='%d' width='%d' height='%d' fill='#9fd3ee' stroke='#3b2a24' stroke-width='4'/>"
@@ -509,7 +517,7 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
         elif ev["shot"] == "dad":
             chars = char(DAD, 540, 300, 1.3, params(ev, "dad", t, env, i), t, ev.get("pose", {}).get("dad", ""))
         elif ev["shot"] == "rio":
-            chars = char(RIO_DATE if ev.get("date") else P.RIO, 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
+            chars = char(rio_c(ev), 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
         else:
             chars = char(GIRL if ev.get("girl") else P.MIO, 540, 305, 1.27, params(ev, "mio", t, env, i), t, ev.get("pose", {}).get("mio", ""))
         if TABLE:
@@ -620,6 +628,9 @@ def sfx(kind):
         for k0 in np.arange(4.1, 4.8, .85):
             L = int(.4 * SR); env = np.sin(np.linspace(0, math.pi, L)) ** 2; nz = np.convolve(rng.standard_normal(L), np.ones(8) / 8, "same")
             s0 = int(k0 * SR); x[s0:s0 + L] += (nz * env * .18).astype(np.float32)
+    elif kind == "clipper":    # electric hair clipper buzz
+        n2 = int(SR * 1.8); t = np.arange(n2) / SR
+        x = (np.sign(np.sin(2 * np.pi * 110 * t)) * (.5 + .5 * np.sin(2 * np.pi * 7 * t)) * np.minimum(1, t * 8) * np.minimum(1, (1.8 - t) * 5) * .07).astype(np.float32)
     elif kind == "step":
         m = t < .1; x[m] += (np.sin(2 * np.pi * 110 * t[m]) * np.exp(-t[m] * 40) * .5).astype(np.float32)
     return x

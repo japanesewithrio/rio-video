@@ -54,7 +54,7 @@ def head(c, p):
     if k == "mio":
         s += ("<path d='M -128 -60 C -150 -170 150 -170 128 -60 C 140 10 132 90 112 118 C 80 124 60 100 60 60 L -60 60 "
               "C -60 100 -80 124 -112 118 C -132 90 -140 10 -128 -60 Z' fill='%s' stroke='#3b2a24' stroke-width='3.5' stroke-linejoin='round'/>" % c["hair"])
-    else:
+    elif not c.get("buzz"):
         s += "<path d='M -118 -20 C -130 -160 130 -160 118 -20 L 104 10 L -104 10 Z' fill='%s' stroke='#3b2a24' stroke-width='3.5' stroke-linejoin='round'/>" % c["hair"]
     # ears + face
     s += "<ellipse cx='-104' cy='12' rx='16' ry='24' fill='%s' stroke='#3b2a24' stroke-width='3.5' stroke-linejoin='round'/><ellipse cx='104' cy='12' rx='16' ry='24' fill='%s' stroke='#3b2a24' stroke-width='3.5' stroke-linejoin='round'/>" % (c["skin"], c["skin"])
@@ -87,6 +87,10 @@ def head(c, p):
             s += "<ellipse cx='%.1f' cy='%.1f' rx='10' ry='7' fill='#fff' transform='rotate(%d %.1f %.1f)'/>" % (
                 fx + 11 * math.cos(ang), fy + 11 * math.sin(ang), a * 72, fx + 11 * math.cos(ang), fy + 11 * math.sin(ang))
         s += "<circle cx='%d' cy='%d' r='6' fill='#f5c542'/>" % (fx, fy)
+    elif c.get("buzz"):     # one-centimetre cut: thin stubble cap + dots
+        s += "<path d='M -105 -34 C -112 -150 112 -150 105 -34 C 80 -80 40 -88 0 -88 C -40 -88 -80 -80 -105 -34 Z' fill='%s' opacity='.55' stroke='#3b2a24' stroke-width='2.5'/>" % c["hair"]
+        s += "".join("<circle cx='%d' cy='%d' r='2.4' fill='%s'/>" % (x, y, c["hair"]) for y, w in ((-118, 44), (-106, 66), (-94, 78)) for x in range(-w, w + 1, 13))
+        s += "<path d='M -44 -112 q 16 -12 36 -12' stroke='#fff' stroke-width='7' fill='none' stroke-linecap='round' opacity='.7'/>"
     else:
         fr = ("M -122 -10 C -130 -100 -90 -150 0 -152 C 90 -150 130 -100 122 -10 L 112 -30 C 108 -60 96 -66 88 -60 "
               "C 84 -80 70 -96 52 -92 C 50 -74 40 -62 30 -58 C 30 -80 18 -96 0 -100 C -6 -78 -18 -64 -30 -58 "
