@@ -26,6 +26,8 @@ STOP_ATR = 1.5         # x daily ATR
 TP_ATR = 3.0           # x daily ATR (2R)
 MAX_HOLD_DAYS = 7      # calendar days; then the trade is closed at the hourly close
 APPROVE_HOURS = 6      # a decision not approved within this many hours expires
+REMIND_HOURS = 3       # one reminder if a trade decision is still waiting this long (Ye missed 12/7)
+REVIEW_REMIND_HOURS = 24
 GRACE_HOURS = 2        # a tap made inside the window is still accepted if the (often late) hourly run reads it a bit later
 BUDGET_SEC = 480       # whole meeting must finish in ~8 min so Bot A/B/C are never held up
 MEETING_HOUR = 7       # JST, Mon-Fri
@@ -576,6 +578,8 @@ def flush():
     mids = {}
     for job in OUT:
         p = {"chat_id": chat, "text": job["text"][:4000]}
+        if job.get("reply_to"):
+            p["reply_parameters"] = {"message_id": job["reply_to"], "allow_sending_without_reply": True}
         if job.get("buttons"):
             i = job["buttons"]
             yes, no = job.get("labels") or ("\u2705 \u101c\u102f\u1015\u103a\u101c\u102d\u102f\u1000\u103a", "\u274c \u1019\u101c\u102f\u1015\u103a\u1014\u1032\u1037")
@@ -789,7 +793,12 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 if r["id"] == rpend["id"]:
                     r["answer"] = rgot or "expired"
             a["review_pending"] = None
-        answers = [x for x in (answers or []) if x[0] != rpend["id"]]
+        if a.get("review_pending") and rage >= REVIEW_REMIND_HOURS * 3600 and not rpend.get("reminded") \
+                and answers is not None and buttons_possible(a):
+            rpend["reminded"] = True
+            OUT.append({"reply_to": rpend.get("msg_id"), "text": "\U0001f9e0 Bot D: \U0001f514 \u1012\u102e\u1021\u1015\u1010\u103a \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c\u1021\u101e\u1005\u103a\u1010\u103d\u1031\u1000\u102d\u102f \u1019\u1016\u103c\u1031\u101b\u101e\u1031\u1038\u1018\u1030\u1038\u1014\u1031\u102c\u103a\u104b \u1021\u1015\u1031\u102b\u103a\u1000 message \u1019\u103e\u102c \u2705 \u101e\u102f\u1036\u1038\u1019\u101a\u103a / \u274c \u1019\u101e\u102f\u1036\u1038\u1018\u1030\u1038 \u1014\u103e\u102d\u1015\u103a\u1015\u1031\u1038\u1015\u102b\u1026\u1038\u104b"})
+        if answers is not None:  # keep None = "could not read", so no reminder goes out blind
+            answers = [x for x in answers if x[0] != rpend["id"]]
     if pend and not test:
         age = (now - dt.datetime.fromisoformat(pend["created"])).total_seconds()
         expired = age > APPROVE_HOURS * 3600
@@ -826,6 +835,11 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             OUT.append({"text": "\U0001f9e0 Bot D: \u23f0 " + str(APPROVE_HOURS) +
                         " \u1014\u102c\u101b\u102e\u1021\u1010\u103d\u1004\u103a\u1038 \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a \u1019\u101b\u101c\u102d\u102f\u1037 \u1012\u102e\u1014\u1031\u1037 \u1018\u102c\u1019\u103e \u1019\u101c\u102f\u1015\u103a\u1010\u1031\u102c\u1037\u1018\u1030\u1038\u104b" + WARN})
             a["pending"] = None
+        elif age >= REMIND_HOURS * 3600 and not pend.get("reminded") and answers is not None and buttons_possible(a):
+            left = max(1, round(APPROVE_HOURS - age / 3600))
+            pend["reminded"] = True
+            OUT.append({"reply_to": pend.get("msg_id"), "text": "\U0001f9e0 Bot D: \U0001f514 AI team \u1006\u102f\u1036\u1038\u1016\u103c\u1010\u103a\u1001\u103b\u1000\u103a\u1000\u102d\u102f \u1019\u1016\u103c\u1031\u101b\u101e\u1031\u1038\u1018\u1030\u1038\u1014\u1031\u102c\u103a\u104b " + str(left) +
+                        " \u1014\u102c\u101b\u102e\u101c\u1031\u102c\u1000\u103a\u1015\u1032 \u1000\u103b\u1014\u103a\u1010\u1031\u102c\u1037\u1010\u101a\u103a\u104b \u1021\u1015\u1031\u102b\u103a\u1000 message \u1019\u103e\u102c \u2705 / \u274c \u1014\u103e\u102d\u1015\u103a\u1015\u1031\u1038\u1015\u102b\u1026\u1038\u104b"})
 
     # 3) daily meeting (Mon-Fri, from 07:00 JST, once a day)
     due = now.weekday() < 5 and now.hour >= MEETING_HOUR and a.get("meeting_day") != today
