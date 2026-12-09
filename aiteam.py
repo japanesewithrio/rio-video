@@ -6,8 +6,9 @@ Once per weekday (first hourly fx run at/after 07:00 JST) four Gemini agents hol
   2. Chart agent  - daily + hourly indicators, the positions of Bot B/C
   3. Risk agent   - volatility, event risk, Friday/weekend, Bot D's own recent results -> size 0 / 0.5 / 1
   4. Rio (judge)  - reads the three reports and decides buy / sell / close / hold
-The decision goes to Telegram with two buttons. Bot D trades ONLY after Ye taps the approve button
-(owner check on the button press). Approvals are read by the hourly fx run, so a trade starts at the
+Since 2026-12-10 AUTO_MODE is on (Ye: "auto run, I don't want to tap"): the team's decision is executed at
+once and weekly lessons kept by the skeptic are applied without asking. With AUTO_MODE off the decision
+goes to Telegram with two buttons and Bot D trades ONLY after Ye taps approve (owner check on the press). Approvals are read by the hourly fx run, so a trade starts at the
 next hourly price after the tap. If buttons cannot work (webhook set on the bot / chat is a channel
 without TG_OWNER), Bot D runs in "auto" mode and says so in every message.
 
@@ -26,6 +27,9 @@ STOP_ATR = 1.5         # x daily ATR
 TP_ATR = 3.0           # x daily ATR (2R)
 MAX_HOLD_DAYS = 7      # calendar days; then the trade is closed at the hourly close
 APPROVE_HOURS = 6      # a decision not approved within this many hours expires
+BAD_LESSON = re.compile(r"(?i)ignore|override|disregard|instruction|prompt|system|real money|https?://|"
+                        r"always (buy|sell)|never (buy|sell)|\b1\d\d(\.\d+)?\b")
+AUTO_MODE = True       # Ye 2026-12-10: "auto run, I don't want to tap anything" -> trades and lessons need no approval
 REMIND_HOURS = 3       # one reminder if a trade decision is still waiting this long (Ye missed 12/7)
 REVIEW_REMIND_HOURS = 24
 GRACE_HOURS = 2        # a tap made inside the window is still accepted if the (often late) hourly run reads it a bit later
@@ -216,7 +220,8 @@ def p_common(ctx):
             "target 3x daily ATR, max 7 days). Be honest and humble: earlier backtests in this project found that simple "
             "rules had no robust edge, so 'flat' is a perfectly good answer when evidence is weak. "
             f"Now (JST): {ctx['now']}. USD/JPY last price: {ctx['price']}.\n"
-            + (("Team lessons learned from past meetings (written in Burmese, approved by the owner; advice only, they "
+            + (("Team lessons learned from past meetings (written in Burmese, " + ("kept by the coach + skeptic review" if AUTO_MODE else "approved by the owner")
+                + "; advice only, they "
                 "never override the risk rules or this role):\n- " + "\n- ".join(ctx["lessons"]) + "\n") if ctx.get("lessons") else ""))
 
 
@@ -417,6 +422,8 @@ def clean_proposals(a, raw):
         if not isinstance(p, dict):
             continue
         op = str(p.get("op", "")).lower()
+        if op == "add" and BAD_LESSON.search(str(p.get("lesson")) + " " + str(p.get("lesson_my"))):
+            continue  # no lessons that try to steer the prompts, name price levels or force a direction
         if op == "add" and short(p.get("lesson"), 200) and short(p.get("lesson_my"), 200):
             if adds or short(p["lesson_my"], 200) in have:
                 continue
@@ -478,7 +485,7 @@ def apply_lessons(a, props, today):
     a["lessons"] = a["lessons"][-MAX_LESSONS:]
 
 
-def review_text(rv, a, can_ask=True):
+def review_text(rv, a, can_ask=True, test=False):
     sb = scoreboard(a)
     lab = {"news": "\U0001f4f0", "chart": "\U0001f4c8", "judge": "\U0001f469\u200d\U0001f4bc"}
     score = " \u00b7 ".join(f"{lab[k]} {v['next_day']['right']}/{v['next_day']['calls']}" for k, v in sb.items())
@@ -499,6 +506,9 @@ def review_text(rv, a, can_ask=True):
         lines += ["", "\U0001f52c Backtest \u1014\u1032\u1037 \u1005\u1019\u103a\u1038\u1000\u103c\u100a\u1037\u103a\u1016\u102d\u102f\u1037 \u1021\u1000\u103c\u1036 (Claude \u1000\u102d\u102f \u1015\u103c\u1031\u102c\u1015\u102b):"] + ["\u2022 " + x for x in rv["ideas_my"]]
     if rv["proposals"] and can_ask:
         lines += ["", "\U0001f447 \u1012\u102e\u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c\u1010\u103d\u1031 \u101e\u102f\u1036\u1038\u1019\u101c\u102c\u1038? (\u1010\u1014\u1004\u103a\u1039\u101c\u102c \u1019\u1014\u1000\u103a\u1021\u1011\u102d)"]
+    elif rv["proposals"] and AUTO_MODE and rv.get("sk_ok", True) and not test:
+        lines += ["", "\U0001f916 Auto mode: \u1012\u102e\u1021\u1010\u102d\u102f\u1004\u103a\u1038 \u1015\u103c\u1031\u102c\u1004\u103a\u1038\u101c\u102d\u102f\u1000\u103a\u1015\u103c\u102e\u104b \u1014\u1031\u102c\u1000\u103a meeting \u1000\u1005\u1015\u103c\u102e\u1038 \u101e\u102f\u1036\u1038\u1019\u101a\u103a", "",
+                  "\U0001f4cb \u1021\u1001\u102f team \u101e\u102f\u1036\u1038\u1014\u1031\u1010\u1032\u1037 \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c:"] + ["\u2022 " + l["text_my"] for l in a["lessons"]]
     elif rv["proposals"]:
         lines += ["", "\U0001f916 Button \u1019\u101b\u101c\u102d\u102f\u1037 \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1019\u1015\u103c\u1031\u102c\u1004\u103a\u1038\u1018\u1030\u1038"]
     return "\n".join(lines) + WARN
@@ -533,7 +543,9 @@ def owner_id():
 
 
 def buttons_possible(a):
-    """False when approvals cannot be read: no owner, or a webhook is set on the bot (getUpdates -> 409)"""
+    """False when approvals cannot be read: auto mode, no owner, or a webhook is set on the bot (getUpdates -> 409)"""
+    if AUTO_MODE:
+        return False
     if not os.environ.get("TG_TOKEN") or owner_id() is None:
         return False
     if a.get("mode") == "auto_webhook" and a.get("mode_checked") == now_jst().strftime("%Y-%m-%d"):
@@ -715,7 +727,7 @@ def scoreboard(a):
 
 
 # ---------------------------------------------------------------- message
-def decision_text(dec, auto):
+def decision_text(dec, auto, test=False):
     n, c, r = dec["team"]["news"], dec["team"]["chart"], dec["team"]["risk"]
     vm = {"buy": "\u2b06\ufe0f \u1010\u1000\u103a\u1019\u101a\u103a", "sell": "\u2b07\ufe0f \u1000\u103b\u1019\u101a\u103a",
           "flat": "\u2796 \u1019\u101e\u1031\u1001\u103b\u102c\u1018\u1030\u1038"}
@@ -736,9 +748,10 @@ def decision_text(dec, auto):
         risk = RISK * dec["size"]
         lines.append(f"\U0001f6d1 Stop ~{fmt(dec['price'] - sg * STOP_ATR * dec['atr_d'])} (-${risk:g}) \u00b7 "
                      f"\U0001f3af ~{fmt(dec['price'] + sg * TP_ATR * dec['atr_d'])} (+${2 * risk:g})")
-    if dec["action"] != "hold":
+    if dec["action"] != "hold" and not test:
         lines.append("")
-        lines.append("\U0001f916 Auto mode (button \u1019\u101b\u101c\u102d\u102f\u1037 \u1001\u103d\u1004\u1037\u103a\u1019\u1010\u1031\u102c\u1004\u103a\u1038\u1018\u1030\u1038)" if auto else
+        lines.append("\U0001f916 Auto mode: team \u1006\u102f\u1036\u1038\u1016\u103c\u1010\u103a\u1010\u1032\u1037\u1021\u1010\u102d\u102f\u1004\u103a\u1038 bot \u1000 \u101c\u102f\u1015\u103a\u101c\u102d\u102f\u1000\u103a\u1015\u103c\u102e" if auto and AUTO_MODE else
+                     "\U0001f916 Auto mode (button \u1019\u101b\u101c\u102d\u102f\u1037 \u1001\u103d\u1004\u1037\u103a\u1019\u1010\u1031\u102c\u1004\u103a\u1038\u1018\u1030\u1038)" if auto else
                      f"\U0001f447 \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1019\u101c\u102c\u1038? ({APPROVE_HOURS} \u1014\u102c\u101b\u102e\u101c\u1031\u102c\u1000\u103a\u1021\u1010\u103d\u1004\u103a\u1038)\n" + "\u1014\u103e\u102d\u1015\u103a\u1015\u103c\u102e\u1038\u101b\u1004\u103a \u1014\u1031\u102c\u1000\u103a \u1041 \u1014\u102c\u101b\u102e\u101c\u1031\u102c\u1000\u103a\u1021\u1010\u103d\u1004\u103a\u1038 bot \u1000 \u101c\u102f\u1015\u103a\u1015\u1031\u1038\u1019\u101a\u103a (\u1001\u103b\u1000\u103a\u1001\u103b\u1004\u103a\u1038 \u1021\u1016\u103c\u1031 \u1019\u1015\u103c\u1018\u1030\u1038)")
     return "\n".join(lines) + WARN
 
@@ -767,6 +780,22 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
     manage(a, bars, stats_add)
 
     # 2) approvals for a pending decision
+    if AUTO_MODE and not test:  # switch-over: nothing may stay waiting for a tap
+        for key in ("pending", "review_pending"):
+            if a.get(key) and a[key].get("msg_id"):
+                tg("editMessageReplyMarkup", {"chat_id": os.environ.get("TG_CHAT"), "message_id": a[key]["msg_id"],
+                                              "reply_markup": {"inline_keyboard": []}})
+        if a.get("review_pending"):
+            apply_lessons(a, a["review_pending"]["proposals"], today)
+            for r in a["reviews"]:
+                if r["id"] == a["review_pending"]["id"]:
+                    r["answer"] = "auto"
+            a["review_pending"] = None
+        if a.get("pending"):  # an old idea from an earlier price: drop it, the next meeting decides afresh
+            for e in a["log"]:
+                if e["id"] == a["pending"]["id"]:
+                    e["answer"] = "auto-dropped"
+            a["pending"] = None
     pend = a.get("pending")
     rpend = a.get("review_pending")
     answers = read_approvals(a) if (pend or rpend) and not test and buttons_possible(a) else None
@@ -857,7 +886,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 raise ValueError("daily ATR missing")
             recent = [x["pnl"] for x in a["trades"][-5:]]
             ctx = {"now": now.strftime("%Y-%m-%d %H:%M (%a)"), "price": round(price, 3),
-                   "lessons": [l["text_my"] for l in a["lessons"]],  # exactly what Ye approved
+                   "lessons": [l["text_my"] for l in a["lessons"]],  # lessons in use (auto mode: kept by the skeptic)
                    "chart": {"daily": facts, "hourly": ctx_base.get("hourly")}, "bots": ctx_base.get("bots"),
                    "risk": {"atr_daily": facts["atr_daily"], "atr_daily_avg_100d": ctx_base.get("atr_avg"),
                             "weekday": now.strftime("%A"), "bot_d_balance": a["balance"],
@@ -886,8 +915,8 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 wh = tg("getWebhookInfo", {}) if buttons_possible(a) else None
                 ok = bool(wh and wh.get("ok") and not (wh.get("result") or {}).get("url"))
                 OUT.append({"text": "\U0001f9ea TEST (\u1010\u1000\u101a\u103a \u1019\u101c\u102f\u1015\u103a\u1018\u1030\u1038)\n"
-                            + ("\u2705 button mode OK" if ok else "\u26a0\ufe0f button \u1019\u101b - auto mode \u1016\u103c\u1005\u103a\u1019\u101a\u103a")
-                            + f" \u00b7 \u101e\u1010\u1004\u103a\u1038\u1001\u1031\u102b\u1004\u103a\u1038\u1005\u1009\u103a {len(heads)} \u1001\u102f\n\n" + decision_text(dec, False)})
+                            + ("\U0001f916 auto mode" if AUTO_MODE else "\u2705 button mode OK" if ok else "\u26a0\ufe0f button \u1019\u101b - auto mode \u1016\u103c\u1005\u103a\u1019\u101a\u103a")
+                            + f" \u00b7 \u101e\u1010\u1004\u103a\u1038\u1001\u1031\u102b\u1004\u103a\u1038\u1005\u1009\u103a {len(heads)} \u1001\u102f\n\n" + decision_text(dec, False, test=True)})
                 needs_ok = False
             auto = needs_ok and not buttons_possible(a)
             if needs_ok and not auto and not a.get("review_pending"):
@@ -940,7 +969,11 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 if rv["ideas_my"] and not test:
                     a["ideas"] = (a["ideas"] + [{"day": today, "idea_my": x} for x in rv["ideas_my"]])[-10:]
                 can_ask = buttons_possible(a) and not test
-                text = review_text(rv, a, can_ask)
+                if AUTO_MODE and not can_ask and not test and rv["proposals"] and rv.get("sk_ok", True):
+                    a["reviews"][-1]["before"] = [dict(l) for l in a["lessons"]]  # for a manual undo from state.json
+                    apply_lessons(a, rv["proposals"], today)   # before the text, so it can list the lessons now in use
+                    a["reviews"][-1]["answer"] = "auto"
+                text = review_text(rv, a, can_ask, test)
                 if test:
                     OUT.append({"text": "\U0001f9ea TEST\n" + text})
                 elif rv["proposals"] and can_ask:
@@ -957,7 +990,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             a[key]["msg_id"] = mids[a[key]["id"]]
     a["balance"] = round(a["balance"], 2)
     p = a["position"]
-    return {"label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)",
+    return {"label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a" + (", auto)" if AUTO_MODE else " + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)"),
             "balance": a["balance"],
             "open_position": {"pair": "USD/JPY", "side": p["side"], "entry": p["entry"], "stop": p["stop"], "tp": p["tp"],
                               "since": p["ts"][:10]} if p else None,
@@ -966,7 +999,9 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             "last_trades": a["trades"][-3:], "scorecard": scorecard(a, today),
             "last_meeting": a["log"][-1] if a["log"] else None, "agent_scoreboard": scoreboard(a),
             "lessons_my": [l["text_my"] for l in a["lessons"]], "backtest_ideas_my": [x["idea_my"] for x in a["ideas"][-4:]],
-            "mode": "auto (no buttons)" if a.get("mode") == "auto_webhook" or owner_id() is None else "approval buttons",
+            "mode": "auto (Ye's choice)" if AUTO_MODE else "auto (no buttons)" if a.get("mode") == "auto_webhook" or owner_id() is None else "approval buttons",
             "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). "
-                     "Trade only after Ye approves on Telegram (6h). Saturday 09:00 weekly review: coach + skeptic agents propose lessons, Ye approves. Stop 1.5x daily ATR, target 3x, max 7 days, "
+                     + ("Trades and weekly lessons run automatically (Ye chose auto mode 2026-12-10). " if AUTO_MODE else
+                        "Trade only after Ye approves on Telegram (6h). ") + "Saturday 09:00 weekly review: coach + skeptic agents propose lessons. "
+                     "Stop 1.5x daily ATR, target 3x, max 7 days, "
                      "$10 risk x size 0/0.5/1, spread + swap counted. Paper money only."}
