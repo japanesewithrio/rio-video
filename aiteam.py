@@ -31,6 +31,12 @@ BUDGET_SEC = 480       # whole meeting must finish in ~8 min so Bot A/B/C are ne
 MEETING_HOUR = 7       # JST, Mon-Fri
 SWAP_DIFF = 3.3        # % per year, long USD earns, short pays (same rough number as Bot B/C)
 LOG_KEEP = 120
+REVIEW_HOUR = 9        # Saturday JST: weekly review meeting (markets are closed)
+REVIEW_HOURS = 48      # Ye has until Monday morning to approve the new lessons
+REVIEW_MIN = 10        # scored meetings needed before the team may change its lessons (~2-3 weeks)
+MAX_LESSONS = 5
+REVIEW_BUDGET = 240    # seconds of Gemini time for the 2 review calls
+REVIEW_TRIES = 3       # Gemini down on Saturday -> retry next hours (and Sunday), at most 3 tries a week
 WARN = "\n\n\u26a0\ufe0f \u1004\u103d\u1031\u1010\u102f paper trading \u1015\u102b"
 # Google Search grounding: free only on 2.5 Flash, which this key can't use (404); 3.x search = paid tier (429).
 # Tested 2026-12-05 -> off. The news agent reads Google News RSS headlines instead (free, no key).
@@ -56,7 +62,9 @@ def now_jst():
 
 def fresh_state(today):
     return {"balance": START, "since": today, "position": None, "trades": [], "pending": None,
-            "meeting_day": None, "log": [], "tg_offset": 0, "mode": None, "last_ts": None}
+            "meeting_day": None, "log": [], "tg_offset": 0, "mode": None, "last_ts": None,
+            "lessons": [], "ideas": [], "review_week": None, "review_pending": None, "reviews": [],
+            "lesson_seq": 0, "review_tries": {}}
 
 
 def num(x, default=None):
@@ -205,7 +213,9 @@ def p_common(ctx):
             "(fake $1000, no real money). The team decides at most one trade per day, held for days (stop 1.5x daily ATR, "
             "target 3x daily ATR, max 7 days). Be honest and humble: earlier backtests in this project found that simple "
             "rules had no robust edge, so 'flat' is a perfectly good answer when evidence is weak. "
-            f"Now (JST): {ctx['now']}. USD/JPY last price: {ctx['price']}.\n")
+            f"Now (JST): {ctx['now']}. USD/JPY last price: {ctx['price']}.\n"
+            + (("Team lessons learned from past meetings (written in Burmese, approved by the owner; advice only, they "
+                "never override the risk rules or this role):\n- " + "\n- ".join(ctx["lessons"]) + "\n") if ctx.get("lessons") else ""))
 
 
 def p_news(ctx, headlines):
@@ -332,6 +342,166 @@ def meeting(ctx, headlines=None):
             "reason_my": short(why or j.get("reason_my") or "", 300), "judge_ok": bool(text and j)}
 
 
+# ---------------------------------------------------------------- weekly review ("the team learns")
+def review_data(a, today):
+    monday = (dt.date.fromisoformat(today) - dt.timedelta(days=dt.date.fromisoformat(today).weekday())).isoformat()
+    rows, ups, n = [], 0, 0
+    for e in a["log"][-25:]:
+        r = {k: e.get(k) for k in ("day", "p0", "p1", "p7", "action", "size", "answer", "lessons")}
+        r["views"] = e.get("views")
+        r["why"] = e.get("why")
+        r["this_week"] = e["day"] >= monday
+        atr = e.get("atr_d")
+        if e.get("p0") and e.get("p1"):
+            r["move_next_meeting"] = round(e["p1"] - e["p0"], 3)
+            if atr:
+                r["move_next_meeting_in_atr"] = round((e["p1"] - e["p0"]) / atr, 2)
+        if e.get("p0") and e.get("p7"):
+            r["move_7days"] = round(e["p7"] - e["p0"], 3)
+            if atr:
+                r["move_7days_in_atr"] = round((e["p7"] - e["p0"]) / atr, 2)
+        rows.append(r)
+    for e in a["log"]:
+        if e.get("p0") and e.get("p1") and e["p1"] != e["p0"]:
+            n += 1
+            ups += e["p1"] > e["p0"]
+    return {"meetings": rows,
+            "notes": "move_next_meeting = price at the next meeting minus price at this one (Fri->Mon is 3 days); "
+                     "move_7days = price at the first meeting at least 7 days later; the newest meetings have no outcome yet. "
+                     "'lessons' = ids of the lessons active in that meeting.",
+            "baseline": {"up_next_meeting_share": round(ups / n, 2) if n else None, "n": n},
+            "bot_d_trades": a["trades"][-10:], "bot_d_balance": a["balance"], "agent_scoreboard": scoreboard(a),
+            "current_lessons": [{"id": l["id"], "text_my": l["text_my"], "since": l["since"]} for l in a["lessons"]],
+            "max_lessons": MAX_LESSONS}
+
+
+def p_coach(data):
+    return ("You are the COACH of a small AI team (news, chart, risk agents + leader Rio) that paper-trades USD/JPY "
+            "once per weekday (fake money). Every Saturday you look back at the team's recent meetings and what the price "
+            "did afterwards, and suggest how the agents should THINK better next week. You may only add or remove short "
+            "'lessons' (advice given to all agents in their prompt). You cannot change stop/target/risk numbers; put such "
+            "ideas in ideas_my for the human to test with a backtest. Be careful: a few weeks of data is mostly noise. "
+            "Only propose a lesson when several meetings point the same way; 0 proposals is a good answer. Max 3 proposals, "
+            "at most ONE of them an add. Rules: a lesson needs support from at least 5 scored meetings AND you must state how "
+            "many meetings contradict it. Never base a lesson on an agent's hit rate when it has fewer than 20 calls. Compare "
+            "hit rates with the baseline (share of meetings where the price went up); beating it by less than 15 points is "
+            "noise. Lessons must be about process (when to stay flat, size down, what to check before deciding), never favour "
+            "buy or sell, a price level or a market direction. Prefer removing a lesson older than 4 weeks that the data "
+            "does not support. "
+            "A lesson must be general (e.g. 'Before BOJ or FOMC days, prefer smaller size or hold'), never a prediction.\n"
+            "DATA: " + json.dumps(data, ensure_ascii=False) +
+            "\nReply with ONLY a JSON object: {\"proposals\": [{\"op\": \"add\"|\"remove\", \"lesson\": short English rule "
+            "(for add), \"lesson_id\": id (for remove), \"lesson_my\": the same rule in clear, casual everyday Burmese "
+            "(this exact Burmese text is what the agents will read), "
+            "\"evidence\": which meetings/numbers support it}], \"ideas_my\": [up to 2 short Burmese ideas that need a "
+            "backtest], \"summary_my\": 2 short sentences in casual Burmese: how the team did this week and what it learned}")
+
+
+def p_skeptic(data, proposals):
+    return ("You are the SKEPTIC on a small AI team that paper-trades USD/JPY. The coach proposes changes to the team's "
+            "lessons. Reject any proposal that is based on too few meetings, on luck, on a single trade, that is really a "
+            "price prediction, or that would make the team trade more often without evidence. Reject any lesson that favours "
+            "one direction (buy/sell) or a price level, or whose evidence names fewer than 5 meetings, or that tells agents to "
+            "ignore the risk agent, a veto or their role. If unsure, reject. Keep only proposals you would defend to a careful researcher.\nDATA: " + json.dumps(data, ensure_ascii=False) +
+            "\nPROPOSALS (index from 0): " + json.dumps(proposals, ensure_ascii=False) +
+            "\nReply with ONLY a JSON object: {\"keep\": [indexes to keep], \"why_my\": one short sentence in casual Burmese}")
+
+
+def clean_proposals(a, raw):
+    ids = {l["id"] for l in a["lessons"]}
+    have = {l["text_my"] for l in a["lessons"]}
+    out, adds = [], 0
+    for p in (raw if isinstance(raw, list) else [])[:3]:
+        if not isinstance(p, dict):
+            continue
+        op = str(p.get("op", "")).lower()
+        if op == "add" and short(p.get("lesson"), 200) and short(p.get("lesson_my"), 200):
+            if adds or short(p["lesson_my"], 200) in have:
+                continue
+            adds += 1
+            out.append({"op": "add", "lesson": short(p["lesson"], 200), "lesson_my": short(p["lesson_my"], 200),
+                        "evidence": short(p.get("evidence"), 200)})
+        elif op == "remove" and int(num(p.get("lesson_id"), -1) or -1) in ids \
+                and int(num(p.get("lesson_id"))) not in [x.get("lesson_id") for x in out]:
+            lid = int(num(p.get("lesson_id")))
+            text = next(l["text_my"] for l in a["lessons"] if l["id"] == lid)
+            out.append({"op": "remove", "lesson_id": lid, "lesson_my": text, "evidence": short(p.get("evidence"), 200)})
+    return out
+
+
+def make_room(a, props):
+    """an add at the lesson cap also removes the oldest lesson, shown to Ye before he approves"""
+    adds = sum(p["op"] == "add" for p in props)
+    removed = {p["lesson_id"] for p in props if p["op"] == "remove"}
+    left = [l for l in a["lessons"] if l["id"] not in removed]
+    while adds and len(left) + adds > MAX_LESSONS:
+        old = left.pop(0)
+        props.append({"op": "remove", "lesson_id": old["id"], "lesson_my": old["text_my"], "evidence": "max lessons"})
+    return props
+
+
+def weekly_review(a, today):
+    """returns dict(summary_my, kept proposals, ideas_my, skeptic_my, ok, sk_ok) or None when there is not enough data"""
+    scored = [e for e in a["log"] if e.get("p1") is not None]
+    if len(scored) < REVIEW_MIN:
+        return None
+    _DEADLINE[0] = dt.datetime.now().timestamp() + REVIEW_BUDGET
+    data = review_data(a, today)
+    coach = parse_json(gemini(p_coach(data))[0]) or {}
+    props = clean_proposals(a, coach.get("proposals"))
+    kept, why, sk_ok = [], "", True
+    if props:
+        sk = parse_json(gemini(p_skeptic(data, props))[0]) or {}
+        sk_ok = isinstance(sk.get("keep"), list)
+        keep = sk.get("keep") if sk_ok else []
+        idx = {int(num(x)) for x in keep if num(x) is not None and 0 <= num(x) < len(props) and num(x) == int(num(x))}
+        kept = make_room(a, [props[i] for i in sorted(idx)])
+        why = short(sk.get("why_my"), 200)
+    ideas = [short(x, 160) for x in (coach.get("ideas_my") if isinstance(coach.get("ideas_my"), list) else [])[:2]
+             if isinstance(x, str) and x.strip()]
+    return {"summary_my": short(coach.get("summary_my"), 400), "proposals": kept, "dropped": max(0, len(props) - len(
+        [p for p in kept if p.get("evidence") != "max lessons"])), "skeptic_my": why, "ideas_my": ideas,
+            "ok": bool(coach), "sk_ok": sk_ok}
+
+
+def apply_lessons(a, props, today):
+    for p in props:
+        if p["op"] == "remove":
+            a["lessons"] = [l for l in a["lessons"] if l["id"] != p["lesson_id"]]
+        else:
+            if p["lesson_my"] in {l["text_my"] for l in a["lessons"]}:
+                continue
+            nid = a["lesson_seq"] = max([a.get("lesson_seq") or 0] + [l["id"] for l in a["lessons"]]) + 1  # ids never reused
+            a["lessons"].append({"id": nid, "text": p["lesson"], "text_my": p["lesson_my"], "since": today})
+    a["lessons"] = a["lessons"][-MAX_LESSONS:]
+
+
+def review_text(rv, a, can_ask=True):
+    sb = scoreboard(a)
+    lab = {"news": "\U0001f4f0", "chart": "\U0001f4c8", "judge": "\U0001f469\u200d\U0001f4bc"}
+    score = " \u00b7 ".join(f"{lab[k]} {v['next_day']['right']}/{v['next_day']['calls']}" for k, v in sb.items())
+    lines = ["\U0001f9e0 Bot D \u2013 \u1012\u102e\u1010\u1005\u103a\u1015\u1010\u103a \u1015\u103c\u1014\u103a\u1000\u103c\u100a\u1037\u103a\u101b\u1021\u1031\u102c\u1004\u103a", "", rv["summary_my"] or "-", "",
+             "\U0001f3af \u1014\u1031\u102c\u1000\u103a\u1014\u1031\u1037 \u1008\u1031\u1038\u1000\u102d\u102f \u1019\u103e\u1014\u103a\u1001\u1032\u1037\u1010\u102c (\u1021\u1005\u1000\u1014\u1031 \u1005\u102f\u1005\u102f\u1015\u1031\u102b\u1004\u103a\u1038): " + score]
+    if rv["proposals"]:
+        lines += ["", "\U0001f4a1 \u1014\u1031\u102c\u1000\u103a\u1021\u1015\u1010\u103a\u1021\u1010\u103d\u1000\u103a \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c:"]
+        for p in rv["proposals"]:
+            lines.append(("\u2795 \u1011\u100a\u1037\u103a\u1019\u101a\u103a: " if p["op"] == "add" else "\u2796 \u1016\u103c\u102f\u1010\u103a\u1019\u101a\u103a: ") + p["lesson_my"])
+    else:
+        lines += ["", "\U0001f4a1 \u1012\u102e\u1021\u1015\u1010\u103a \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1021\u101e\u1005\u103a \u1019\u101b\u103e\u102d\u1018\u1030\u1038"]
+    if not rv.get("sk_ok", True):
+        lines.append("\U0001f9d0 Skeptic \u1000 \u1019\u1016\u103c\u1031\u1014\u102d\u102f\u1004\u103a\u101c\u102d\u102f\u1037 \u1012\u102e\u1021\u1015\u1010\u103a \u1018\u102c\u1019\u103e \u1019\u1015\u103c\u1031\u102c\u1004\u103a\u1038\u1018\u1030\u1038")
+    elif rv["dropped"]:
+        lines.append("\U0001f9d0 Skeptic \u1000 " + str(rv["dropped"]) + " \u1001\u102f \u1015\u101a\u103a\u101c\u102d\u102f\u1000\u103a\u1010\u101a\u103a" +
+                     (f" \u2013 {rv['skeptic_my']}" if rv["skeptic_my"] else ""))
+    if rv["ideas_my"]:
+        lines += ["", "\U0001f52c Backtest \u1014\u1032\u1037 \u1005\u1019\u103a\u1038\u1000\u103c\u100a\u1037\u103a\u1016\u102d\u102f\u1037 \u1021\u1000\u103c\u1036 (Claude \u1000\u102d\u102f \u1015\u103c\u1031\u102c\u1015\u102b):"] + ["\u2022 " + x for x in rv["ideas_my"]]
+    if rv["proposals"] and can_ask:
+        lines += ["", "\U0001f447 \u1012\u102e\u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c\u1010\u103d\u1031 \u101e\u102f\u1036\u1038\u1019\u101c\u102c\u1038? (\u1010\u1014\u1004\u103a\u1039\u101c\u102c \u1019\u1014\u1000\u103a\u1021\u1011\u102d)"]
+    elif rv["proposals"]:
+        lines += ["", "\U0001f916 Button \u1019\u101b\u101c\u102d\u102f\u1037 \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1019\u1015\u103c\u1031\u102c\u1004\u103a\u1038\u1018\u1030\u1038"]
+    return "\n".join(lines) + WARN
+
+
 # ---------------------------------------------------------------- Telegram
 def tg(method, params):
     tok = os.environ.get("TG_TOKEN")
@@ -401,22 +571,23 @@ def read_approvals(a):
 
 
 def flush():
-    """send queued messages. Returns message_id of the message carrying buttons (if any)"""
+    """send queued messages. Returns {buttons id: message_id} for messages carrying buttons"""
     chat = os.environ.get("TG_CHAT")
-    mid = None
+    mids = {}
     for job in OUT:
         p = {"chat_id": chat, "text": job["text"][:4000]}
         if job.get("buttons"):
             i = job["buttons"]
-            p["reply_markup"] = {"inline_keyboard": [[{"text": "\u2705 \u101c\u102f\u1015\u103a\u101c\u102d\u102f\u1000\u103a", "callback_data": f"ai:{i}:y"},
-                                                      {"text": "\u274c \u1019\u101c\u102f\u1015\u103a\u1014\u1032\u1037", "callback_data": f"ai:{i}:n"}]]}
+            yes, no = job.get("labels") or ("\u2705 \u101c\u102f\u1015\u103a\u101c\u102d\u102f\u1000\u103a", "\u274c \u1019\u101c\u102f\u1015\u103a\u1014\u1032\u1037")
+            p["reply_markup"] = {"inline_keyboard": [[{"text": yes, "callback_data": f"ai:{i}:y"},
+                                                      {"text": no, "callback_data": f"ai:{i}:n"}]]}
         r = tg("sendMessage", p) if chat else None
         if job.get("buttons") and r and r.get("ok"):
-            mid = r["result"]["message_id"]
+            mids[job["buttons"]] = r["result"]["message_id"]
         elif chat and not (r and r.get("ok")):
             log("send failed", (r or {}).get("error_code"))
     OUT.clear()
-    return mid
+    return mids
 
 
 # ---------------------------------------------------------------- trading
@@ -593,10 +764,35 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
 
     # 2) approvals for a pending decision
     pend = a.get("pending")
+    rpend = a.get("review_pending")
+    answers = read_approvals(a) if (pend or rpend) and not test and buttons_possible(a) else None
+    if rpend and not test:
+        rgot = None
+        for did, yn, cqid, mid in (answers or []):
+            if did == rpend["id"]:
+                rgot = yn
+                tg("answerCallbackQuery", {"callback_query_id": cqid, "text": "\u2705" if yn == "y" else "\u274c"})
+        rage = (now - dt.datetime.fromisoformat(rpend["created"])).total_seconds()
+        if rgot or rage > REVIEW_HOURS * 3600:
+            if rpend.get("msg_id"):
+                tg("editMessageReplyMarkup", {"chat_id": os.environ.get("TG_CHAT"), "message_id": rpend["msg_id"],
+                                              "reply_markup": {"inline_keyboard": []}})
+            if rgot == "y":
+                apply_lessons(a, rpend["proposals"], today)
+                OUT.append({"text": "\U0001f9e0 Bot D: \u2705 \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1021\u101e\u1005\u103a\u1010\u103d\u1031 \u1019\u103e\u1010\u103a\u1011\u102c\u1038\u101c\u102d\u102f\u1000\u103a\u1015\u103c\u102e\u104b \u1014\u1031\u102c\u1000\u103a\u1021\u1005\u100a\u103a\u1038\u1021\u101d\u1031\u1038\u1000\u1005\u1015\u103c\u102e\u1038 \u101e\u102f\u1036\u1038\u1019\u101a\u103a\u104b\n"
+                            + "\n".join("\u2022 " + l["text_my"] for l in a["lessons"]) + WARN})
+            elif rgot == "n":
+                OUT.append({"text": "\U0001f9e0 Bot D: \u274c \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1021\u101f\u1031\u102c\u1004\u103a\u1038\u1010\u103d\u1031\u1014\u1032\u1037\u1015\u1032 \u1006\u1000\u103a\u101e\u103d\u102c\u1038\u1019\u101a\u103a\u104b" + WARN})
+            else:
+                OUT.append({"text": "\U0001f9e0 Bot D: \u23f0 \u1018\u102c\u1019\u103e \u1019\u1014\u103e\u102d\u1015\u103a\u1001\u1032\u1037\u101c\u102d\u102f\u1037 \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1021\u101f\u1031\u102c\u1004\u103a\u1038\u1010\u103d\u1031\u1014\u1032\u1037\u1015\u1032 \u1006\u1000\u103a\u101e\u103d\u102c\u1038\u1019\u101a\u103a\u104b" + WARN})
+            for r in a["reviews"]:
+                if r["id"] == rpend["id"]:
+                    r["answer"] = rgot or "expired"
+            a["review_pending"] = None
+        answers = [x for x in (answers or []) if x[0] != rpend["id"]]
     if pend and not test:
         age = (now - dt.datetime.fromisoformat(pend["created"])).total_seconds()
         expired = age > APPROVE_HOURS * 3600
-        answers = read_approvals(a) if buttons_possible(a) else None
         got = None
         for did, yn, cqid, mid in (answers or []):
             if did == pend["id"]:
@@ -647,6 +843,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                 raise ValueError("daily ATR missing")
             recent = [x["pnl"] for x in a["trades"][-5:]]
             ctx = {"now": now.strftime("%Y-%m-%d %H:%M (%a)"), "price": round(price, 3),
+                   "lessons": [l["text_my"] for l in a["lessons"]],  # exactly what Ye approved
                    "chart": {"daily": facts, "hourly": ctx_base.get("hourly")}, "bots": ctx_base.get("bots"),
                    "risk": {"atr_daily": facts["atr_daily"], "atr_daily_avg_100d": ctx_base.get("atr_avg"),
                             "weekday": now.strftime("%A"), "bot_d_balance": a["balance"],
@@ -663,7 +860,11 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             a["log"].append({"id": did, "day": today, "p0": round(price, 3), "action": dec["action"],
                              "views": {"news": res["news"]["view"], "chart": res["chart"]["view"],
                                        "judge": dec["action"] if dec["action"] in ("buy", "sell") else "flat"},
-                             "size": res["size"], "news_search": res["news"]["search"], "answer": None})
+                             "size": res["size"], "news_search": res["news"]["search"], "answer": None,
+                             "atr_d": facts["atr_daily"],
+                             "why": {"news": short(res["news"]["reason_my"], 80), "chart": short(res["chart"]["reason_my"], 80),
+                                     "risk": short(res["risk"]["reason_my"], 80), "rio": short(dec["reason_my"], 100)},
+                             "lessons": [l["id"] for l in a["lessons"]]})
             a["log"] = a["log"][-LOG_KEEP:]
             a["meeting_day"] = today
             needs_ok = dec["action"] != "hold"
@@ -675,7 +876,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                             + f" \u00b7 \u101e\u1010\u1004\u103a\u1038\u1001\u1031\u102b\u1004\u103a\u1038\u1005\u1009\u103a {len(heads)} \u1001\u102f\n\n" + decision_text(dec, False)})
                 needs_ok = False
             auto = needs_ok and not buttons_possible(a)
-            if needs_ok and not auto:
+            if needs_ok and not auto and not a.get("review_pending"):
                 probe = read_approvals(a)   # also clears old button presses and detects a webhook (409)
                 for _, _, cqid, _ in (probe or []):
                     tg("answerCallbackQuery", {"callback_query_id": cqid, "text": "\u23f0 \u1021\u1001\u103b\u102d\u1014\u103a\u1000\u103b\u1031\u102c\u103a\u101e\u103d\u102c\u1038\u1015\u103c\u102e"})
@@ -694,9 +895,52 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             log("meeting error", type(e).__name__, e)
             if force_meeting:
                 OUT.append({"text": "\U0001f9e0 Bot D test: meeting error " + type(e).__name__})
-    mid = flush()
-    if mid and a.get("pending") and a["pending"].get("msg_id") is None:
-        a["pending"]["msg_id"] = mid
+    # 4) weekly review (Saturday from 09:00 JST): coach + skeptic -> new lessons, Ye approves
+    week = "%d-W%02d" % now.isocalendar()[:2]
+    tries = a["review_tries"] if isinstance(a.get("review_tries"), dict) else {}
+    tries = a["review_tries"] = {week: tries.get(week, 0)}
+    rdue = (now.weekday() == 6 or (now.weekday() == 5 and now.hour >= REVIEW_HOUR)) and a.get("review_week") != week \
+        and tries[week] < REVIEW_TRIES
+    if test and a.get("review_pending"):
+        OUT.append({"text": "\U0001f9ea TEST: review pending - review test skipped"})
+    if (rdue or test) and not a.get("review_pending"):
+        if not test:
+            tries[week] += 1
+            a["review_week"] = week  # set first: an error costs one review, not a Gemini call every hour
+        try:
+            rv = weekly_review(a, today)
+            if rv is not None and not rv["ok"]:
+                if not test:
+                    a["review_week"] = None  # Gemini did not answer: try again next hour (max REVIEW_TRIES)
+                log("review: coach did not answer")
+                if test:
+                    OUT.append({"text": "\U0001f9ea TEST: review - coach did not answer"})
+            elif rv is None:
+                n = len([e for e in a["log"] if e.get("p1") is not None])
+                OUT.append({"text": ("\U0001f9ea TEST\n" if test else "") + "\U0001f9e0 Bot D \u2013 \u1012\u102e\u1010\u1005\u103a\u1015\u1010\u103a \u1015\u103c\u1014\u103a\u1000\u103c\u100a\u1037\u103a\u101b\u1021\u1031\u102c\u1004\u103a\n\u1021\u1005\u100a\u103a\u1038\u1021\u101d\u1031\u1038 \u101b\u101c\u1012\u103a " + str(n) +
+                            " \u1001\u102f\u1015\u1032 \u101b\u103e\u102d\u101e\u1031\u1038\u101c\u102d\u102f\u1037 \u1012\u102e\u1021\u1015\u1010\u103a \u101e\u1004\u103a\u1001\u1014\u103a\u1038\u1005\u102c \u1019\u1015\u103c\u1031\u102c\u1004\u103a\u1038\u101e\u1031\u1038\u1018\u1030\u1038\u104b \u1014\u1031\u102c\u1000\u103a\u1021\u1015\u1010\u103a\u1000\u103b \u1015\u103c\u1014\u103a\u1000\u103c\u100a\u1037\u103a\u1019\u101a\u103a\u104b" + WARN})
+            if rv is not None and rv["ok"]:
+                rid = "R" + now.strftime("%y%m%d%H%M")
+                a["reviews"] = (a["reviews"] + [{"id": rid, "day": today, "proposals": rv["proposals"], "ideas_my": rv["ideas_my"],
+                                                 "dropped": rv["dropped"], "answer": None}])[-20:]
+                if rv["ideas_my"] and not test:
+                    a["ideas"] = (a["ideas"] + [{"day": today, "idea_my": x} for x in rv["ideas_my"]])[-10:]
+                can_ask = buttons_possible(a) and not test
+                text = review_text(rv, a, can_ask)
+                if test:
+                    OUT.append({"text": "\U0001f9ea TEST\n" + text})
+                elif rv["proposals"] and can_ask:
+                    OUT.append({"text": text, "buttons": rid,
+                                "labels": ("\u2705 \u101e\u102f\u1036\u1038\u1019\u101a\u103a", "\u274c \u1019\u101e\u102f\u1036\u1038\u1018\u1030\u1038")})
+                    a["review_pending"] = {"id": rid, "created": now.isoformat(), "proposals": rv["proposals"]}
+                else:
+                    OUT.append({"text": text})
+        except Exception as e:
+            log("review error", type(e).__name__, e)
+    mids = flush()
+    for key in ("pending", "review_pending"):
+        if a.get(key) and a[key]["id"] in mids:
+            a[key]["msg_id"] = mids[a[key]["id"]]
     a["balance"] = round(a["balance"], 2)
     p = a["position"]
     return {"label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)",
@@ -707,7 +951,8 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
             "total_trades": (a.get("stats") or {}).get("n", len(a["trades"])),
             "last_trades": a["trades"][-3:], "scorecard": scorecard(a, today),
             "last_meeting": a["log"][-1] if a["log"] else None, "agent_scoreboard": scoreboard(a),
+            "lessons_my": [l["text_my"] for l in a["lessons"]], "backtest_ideas_my": [x["idea_my"] for x in a["ideas"][-4:]],
             "mode": "auto (no buttons)" if a.get("mode") == "auto_webhook" or owner_id() is None else "approval buttons",
-            "rules": "Once per weekday 07:00 JST: news (Google Search), chart and risk agents + Rio judge (Gemini free). "
-                     "Trade only after Ye approves on Telegram (6h). Stop 1.5x daily ATR, target 3x, max 7 days, "
+            "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). "
+                     "Trade only after Ye approves on Telegram (6h). Saturday 09:00 weekly review: coach + skeptic agents propose lessons, Ye approves. Stop 1.5x daily ATR, target 3x, max 7 days, "
                      "$10 risk x size 0/0.5/1, spread + swap counted. Paper money only."}
