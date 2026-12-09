@@ -670,6 +670,74 @@ def t_fx_aitest_saves_nothing():
         os.chdir(old)
 
 
+def t_reminders():
+    """one reminder after REMIND_HOURS for a waiting trade decision, threaded under the original message"""
+    reset()
+    team()
+    s = {}
+    b = hours(NOW[0] - dt.timedelta(hours=30), 30)
+    run(s, b)
+    mid = s["ai"]["pending"]["msg_id"]
+    F.sent.clear()
+    NOW[0] += dt.timedelta(hours=A.REMIND_HOURS - 1)
+    run(s, b)
+    check(not F.texts(), "no reminder before REMIND_HOURS")
+    NOW[0] += dt.timedelta(hours=1, minutes=5)
+    run(s, b)
+    rem = [p for m, p in F.sent if m == "sendMessage"]
+    check(len(rem) == 1 and rem[0]["reply_parameters"]["message_id"] == mid and "\U0001f514" in rem[0]["text"], "one threaded reminder")
+    F.sent.clear()
+    NOW[0] += dt.timedelta(hours=1)
+    run(s, b)
+    check(not F.texts(), "reminder only once")
+    press(s["ai"]["pending"]["id"], "y", upd=7)
+    NOW[0] += dt.timedelta(minutes=30)
+    run(s, b)
+    check(s["ai"]["position"] is not None, "approve after reminder still works")
+    # review reminder after 24 h, once
+    saved = A.REVIEW_MIN
+    A.REVIEW_MIN = 1
+    reset()
+    a = A.fresh_state("2026-11-01")
+    a["log"] = [{"id": "1", "day": "2026-11-02", "p0": 150.0, "p1": 151.0, "views": {"news": "buy", "chart": "buy", "judge": "flat"}}]
+    a["last_ts"] = "2026-12-01T00:00:00+00:00"
+    s = {"ai": a}
+    F.replies = {"COACH": {"proposals": [{"op": "add", "lesson": "x", "lesson_my": "y", "evidence": "e"}], "summary_my": "s"},
+                 "SKEPTIC": {"keep": [0]}}
+    NOW[0] = dt.datetime(2026, 12, 12, 9, 7, tzinfo=JST)
+    run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+    check(a["review_pending"] is not None, "review pending")
+    F.sent.clear()
+    NOW[0] += dt.timedelta(hours=A.REVIEW_REMIND_HOURS, minutes=1)
+    run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+    tx = [p for m, p in F.sent if m == "sendMessage"]
+    check(len(tx) == 1 and "reply_parameters" in tx[0], "one review reminder")
+    F.sent.clear()
+    NOW[0] += dt.timedelta(hours=1)
+    run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+    check(not F.texts(), "review reminder only once")
+    A.REVIEW_MIN = saved
+    # first run after REMIND_HOURS is already past expiry -> expire only, no reminder
+    reset()
+    team()
+    s = {}
+    run(s, b)
+    F.sent.clear()
+    NOW[0] += dt.timedelta(hours=A.APPROVE_HOURS + 0.5)
+    run(s, b)
+    check(s["ai"]["pending"] is None and not any("\u1019\u1016\u103c\u1031" in t for t in F.texts()), "late run expires without reminder")
+    # a tap arriving in the run that would remind -> trade, no reminder
+    reset()
+    team()
+    s = {}
+    run(s, b)
+    F.sent.clear()
+    press(s["ai"]["pending"]["id"], "y", upd=9)
+    NOW[0] += dt.timedelta(hours=A.REMIND_HOURS + 0.2)
+    run(s, b)
+    check(s["ai"]["position"] is not None and not any("\u1019\u1016\u103c\u1031" in t for t in F.texts()), "tap wins over reminder")
+
+
 # ------------------------------------------------------------- fuzz
 def fuzz(n=3000, seed=7):
     rnd = random.Random(seed)
@@ -777,7 +845,7 @@ def fuzz_review(n=1500, seed=11):
 if __name__ == "__main__":
     for f in (t_parse, t_meeting_rules, t_flow_approve, t_flow_reject_expire_auto, t_schedule_and_hold,
               t_test_mode, t_exits, t_reverse_and_close, t_scoreboard, t_text, t_fx_hook, t_regressions,
-              t_fx_aitest_saves_nothing, t_weekly_review):
+              t_fx_aitest_saves_nothing, t_weekly_review, t_reminders):
         f()
     fuzz()
     fuzz_review()
