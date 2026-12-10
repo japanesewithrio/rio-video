@@ -48,7 +48,14 @@ def title_frame(s, prog):
     d.text((W / 2, y + 70), "ဒီ pattern ကို တခြားနေရာမှာ ဘယ်လိုသုံးလဲ", font=S.mfont(40), fill=S.SUB, anchor="mt")
     y = S.avatars(img, y + 200, None, 220)
     for name, cx in (("Rio", W // 2 - 250), ("Yui", W // 2 + 250)):
-        d.text((cx, y + 24), "%s · %s" % (name, s["roles"][name]), font=S.mfont(38, 600), fill=S.SPK_COL[name], anchor="mt")
+        role = s["roles"][name]
+        rf = S.jfont(38) if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", role) else S.mfont(38, 600)
+        nf = S.jfont(38)
+        txt = name + " · "
+        tw = d.textlength(txt, font=nf) + d.textlength(role, font=rf)
+        x = cx - tw / 2
+        d.text((x, y + 24), txt, font=nf, fill=S.SPK_COL[name])
+        d.text((x + d.textlength(txt, font=nf), y + 24), role, font=rf, fill=S.SPK_COL[name])
     S.card(img, y + 130, 120, outline=(226, 230, 238), x0=150, x1=W - 150)
     d.text((W / 2, y + 190), s["scene_mm"], font=S.mfont(42, 600), fill=S.INK, anchor="mm")
     return img
