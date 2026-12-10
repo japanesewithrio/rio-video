@@ -1,0 +1,15 @@
+tts group talk_g00.wav 6 lines 15.4 s speed 8.4 tempo 0.86
+mini video mini/out/M01.mp4 25.9 s, line bounds [0.0, 4.03, 6.52, 9.75, 13.13, 16.09, 18.15]
+grid mini/out/M01_grid.jpg ['1.3', '4.6', '7.9', '10.7', '14.0', '17.2', '19.7', '24.9']
+[silencedetect @ 0x7019680021c0] silence_start: 0.583417
+[silencedetect @ 0x7019680021c0] silence_end: 2.600167 | silence_duration: 2.01675
+[silencedetect @ 0x7019680021c0] silence_start: 3.335667
+[silencedetect @ 0x7019680021c0] silence_end: 4.068792 | silence_duration: 0.733125
+[silencedetect @ 0x7019680021c0] silence_start: 7.586375
+[silencedetect @ 0x7019680021c0] silence_end: 8.058625 | silence_duration: 0.47225
+[silencedetect @ 0x7019680021c0] silence_start: 19.312542
+[silencedetect @ 0x7019680021c0] silence_end: 19.753833 | silence_duration: 0.441292
+[silencedetect @ 0x7019680021c0] silence_start: 20.240708
+[silencedetect @ 0x7019680021c0] silence_end: 21.367125 | silence_duration: 1.126417
+[silencedetect @ 0x7019680021c0] silence_start: 21.996792
+[silencedetect @ 0x7019680021c0] silence_end: 25.898667 | silence_duration: 3.901875
