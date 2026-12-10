@@ -4,7 +4,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "MiddleAgedMale",
-  "downloads": 36060,
+  "downloads": 36061,
   "likes": 190,
   "desc": "阿井田 茂（あいだ しげる）　\nCV：古山キリヲ\n\n通称：モアイさん\nバリトンボイスの朗らかおじさん",
   "lic": "ACML 1.0",
@@ -68,7 +68,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulMale",
-  "downloads": 26888,
+  "downloads": 26890,
   "likes": 136,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -86,7 +86,7 @@
   "license": null,
   "category": "LivingPerson",
   "voice_timbre": "AdultFemale",
-  "downloads": 23750,
+  "downloads": 23756,
   "likes": 105,
   "desc": "一般的な女性の声として使用できるボイスモデルです。\n\nボイス提供：もりおき (X：@morioki_5)\nモデル作成：yuki (X：@ai_shirohana)",
   "lic": "ACML 1.0",
@@ -105,7 +105,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 10825,
+  "downloads": 10826,
   "likes": 102,
   "desc": "研究開発用の試作音声合成モデル。自由に使用可",
   "lic": "ACML 1.0",
@@ -118,31 +118,13 @@
    "大好きだよ"
   ]
  },
- "3328da9a-8124-4619-a853-f7fc2f37889f": {
-  "name": "桜音",
-  "license": null,
-  "category": "OriginalCharacter",
-  "voice_timbre": "YouthfulFemale",
-  "downloads": 7982,
-  "likes": 97,
-  "desc": "研究開発用の試作音声合成モデル。自由に使用可",
-  "lic": "ACML 1.0",
-  "styles": [
-   [
-    "ノーマル"
-   ]
-  ],
-  "tags": [
-   "ウェクェq"
-  ]
- },
  "22e8ed77-94fe-4ef2-871f-a86f94e9a579": {
   "name": "コハク",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 89895,
-  "likes": 96,
+  "downloads": 89900,
+  "likes": 97,
   "desc": "子猫のような甘い声。猫音コハク（©Oz Chat/Trippy）（CV: ねゆたろ / https://x.com/___neyu_zzz）\nクレジットして頂ける際は「AivisSpeech: コハク」をご利用ください。",
   "lic": "ACML 1.0",
   "styles": [
@@ -157,12 +139,30 @@
    "オズチャット"
   ]
  },
+ "3328da9a-8124-4619-a853-f7fc2f37889f": {
+  "name": "桜音",
+  "license": null,
+  "category": "OriginalCharacter",
+  "voice_timbre": "YouthfulFemale",
+  "downloads": 7983,
+  "likes": 97,
+  "desc": "研究開発用の試作音声合成モデル。自由に使用可",
+  "lic": "ACML 1.0",
+  "styles": [
+   [
+    "ノーマル"
+   ]
+  ],
+  "tags": [
+   "ウェクェq"
+  ]
+ },
  "71e72188-2726-4739-9aa9-39567396fb2a": {
   "name": "fumifumi",
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "AdultMale",
-  "downloads": 23213,
+  "downloads": 23214,
   "likes": 90,
   "desc": "落ち着いた青年をイメージして作成したボイスモデルです。\n\n制作 黒神(https://x.com/kokushing)\n声 サガワフミヤ(https://x.com/fumi_sagawa)",
   "lic": "ACML 1.0",
@@ -210,7 +210,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "YouthfulFemale",
-  "downloads": 103576,
+  "downloads": 103581,
   "likes": 84,
   "desc": "いたずらっ子な小悪魔ボイス。卯畑まお（©Oz Chat/Trippy）（CV: ねゆたろ / https://x.com/___neyu_zzz）\nクレジットして頂ける際は「AivisSpeech: まお」をご利用ください。",
   "lic": "ACML 1.0",
@@ -383,7 +383,7 @@
   "license": null,
   "category": "FictionalPerson",
   "voice_timbre": "YouthfulMale",
-  "downloads": 4802,
+  "downloads": 4803,
   "likes": 46,
   "desc": "Style-Bert-VITS2に付属のデフォルト男性２モデル\nボイスサンプル：スタイルの強さ2.0\n\nCC BY-SA 4.0のため再配布",
   "lic": "Custom",
@@ -618,7 +618,7 @@
   "license": null,
   "category": "OriginalCharacter",
   "voice_timbre": "ElderlyMale",
-  "downloads": 6265,
+  "downloads": 6266,
   "likes": 26,
   "desc": "YouTubeの自動字幕読上げナレーション用に自作してみました。\nまだ未完成なところは、少しずつ改善していきたいと思います。",
   "lic": "ACML 1.0",
