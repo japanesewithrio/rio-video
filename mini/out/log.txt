@@ -1,15 +1,29 @@
-tts group talk_g00.wav 6 lines 15.4 s speed 8.4 tempo 0.86
-mini video mini/out/M01.mp4 25.9 s, line bounds [0.0, 4.03, 6.52, 9.75, 13.13, 16.09, 18.15]
-grid mini/out/M01_grid.jpg ['1.3', '4.6', '7.9', '10.7', '14.0', '17.2', '19.7', '24.9']
-[silencedetect @ 0x7019680021c0] silence_start: 0.583417
-[silencedetect @ 0x7019680021c0] silence_end: 2.600167 | silence_duration: 2.01675
-[silencedetect @ 0x7019680021c0] silence_start: 3.335667
-[silencedetect @ 0x7019680021c0] silence_end: 4.068792 | silence_duration: 0.733125
-[silencedetect @ 0x7019680021c0] silence_start: 7.586375
-[silencedetect @ 0x7019680021c0] silence_end: 8.058625 | silence_duration: 0.47225
-[silencedetect @ 0x7019680021c0] silence_start: 19.312542
-[silencedetect @ 0x7019680021c0] silence_end: 19.753833 | silence_duration: 0.441292
-[silencedetect @ 0x7019680021c0] silence_start: 20.240708
-[silencedetect @ 0x7019680021c0] silence_end: 21.367125 | silence_duration: 1.126417
-[silencedetect @ 0x7019680021c0] silence_start: 21.996792
-[silencedetect @ 0x7019680021c0] silence_end: 25.898667 | silence_duration: 3.901875
+tts group talk_g00.wav 6 lines 16.8 s speed 8.9 tempo 0.85
+mini video mini/out/M01.mp4 27.7 s, line bounds [0.0, 4.04, 6.46, 10.1, 14.24, 17.73, 19.95]
+grid mini/out/M01_grid.jpg ['1.3', '4.6', '7.8', '10.9', '14.8', '18.6', '21.4', '26.7']
+[silencedetect @ 0x7f52d80021c0] silence_start: 0.583417
+[silencedetect @ 0x7f52d80021c0] silence_end: 2.600167 | silence_duration: 2.01675
+[silencedetect @ 0x7f52d80021c0] silence_start: 6.166417
+[silencedetect @ 0x7f52d80021c0] silence_end: 6.6335 | silence_duration: 0.467083
+[silencedetect @ 0x7f52d80021c0] silence_start: 6.716917
+[silencedetect @ 0x7f52d80021c0] silence_end: 7.121917 | silence_duration: 0.405
+[silencedetect @ 0x7f52d80021c0] silence_start: 8.563958
+[silencedetect @ 0x7f52d80021c0] silence_end: 9.066792 | silence_duration: 0.502833
+[silencedetect @ 0x7f52d80021c0] silence_start: 12.181792
+[silencedetect @ 0x7f52d80021c0] silence_end: 12.700125 | silence_duration: 0.518333
+[silencedetect @ 0x7f52d80021c0] silence_start: 12.783458
+[silencedetect @ 0x7f52d80021c0] silence_end: 13.235792 | silence_duration: 0.452333
+[silencedetect @ 0x7f52d80021c0] silence_start: 16.298083
+[silencedetect @ 0x7f52d80021c0] silence_end: 16.833458 | silence_duration: 0.535375
+[silencedetect @ 0x7f52d80021c0] silence_start: 16.916792
+[silencedetect @ 0x7f52d80021c0] silence_end: 17.370625 | silence_duration: 0.453833
+[silencedetect @ 0x7f52d80021c0] silence_start: 19.740208
+[silencedetect @ 0x7f52d80021c0] silence_end: 20.333458 | silence_duration: 0.59325
+frame=  600 fps=0.0 q=-0.0 size=N/A time=00:00:20.00 bitrate=N/A speed=  40x elapsed=0:00:00.50    [silencedetect @ 0x7f52d80021c0] silence_start: 20.416792
+[silencedetect @ 0x7f52d80021c0] silence_end: 20.922292 | silence_duration: 0.5055
+[silencedetect @ 0x7f52d80021c0] silence_start: 21.112458
+[silencedetect @ 0x7f52d80021c0] silence_end: 21.585583 | silence_duration: 0.473125
+[silencedetect @ 0x7f52d80021c0] silence_start: 21.923458
+[silencedetect @ 0x7f52d80021c0] silence_end: 23.167083 | silence_duration: 1.243625
+[silencedetect @ 0x7f52d80021c0] silence_start: 23.79675
+[silencedetect @ 0x7f52d80021c0] silence_end: 27.690667 | silence_duration: 3.893917
