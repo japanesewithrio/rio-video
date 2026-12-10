@@ -520,6 +520,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             chars = char(rio_c(ev), 540, 300, 1.3, params(ev, "rio", t, env, i), t, ev.get("pose", {}).get("rio", ""))
         else:
             chars = char(GIRL if ev.get("girl") else P.MIO, 540, 305, 1.27, params(ev, "mio", t, env, i), t, ev.get("pose", {}).get("mio", ""))
+        if ev.get("svg"):      # per-episode props drawn by the script: svg(lt, t) -> SVG string
+            chars += ev["svg"](lt, t)
         if TABLE:
             tb = ("<rect x='-60' y='520' width='1200' height='120' fill='#b9875a' stroke='#3b2a24' stroke-width='4'/>"
                   "<rect x='-60' y='512' width='1200' height='16' fill='#d6a674' stroke='#3b2a24' stroke-width='3'/>")
