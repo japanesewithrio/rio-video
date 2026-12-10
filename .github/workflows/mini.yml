@@ -1,0 +1,47 @@
+name: mini
+# Pattern mini video test (branch only). Push mini/trigger.txt: "RENDER" makes the video + a frame grid and commits them;
+# "SEND" sends the committed video to the owner's Telegram DM only (never the channel).
+on:
+  push:
+    paths: ["mini/trigger.txt"]
+permissions:
+  contents: write
+jobs:
+  mini:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 fonts-noto-cjk > /dev/null
+          pip install --quiet pillow requests numpy pykakasi
+          gunzip -kf render.py.gz
+      - name: Fonts
+        run: |
+          G=https://raw.githubusercontent.com/google/fonts/b5efa9c32e8f9b63005f5cdb1ad5527a77d2cd04/ofl
+          mkdir -p fonts
+          curl -fsSL -o fonts/MPLUSRounded1c-Bold.ttf   "$G/mplusrounded1c/MPLUSRounded1c-Bold.ttf"
+          curl -fsSL -o fonts/MPLUSRounded1c-Medium.ttf "$G/mplusrounded1c/MPLUSRounded1c-Medium.ttf"
+          curl -fsSL -o fonts/NotoSansMyanmar.ttf       "$G/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf"
+      - name: Render or send
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          mkdir -p mini/out
+          if grep -q '^SEND' mini/trigger.txt; then
+            python mini/send.py mini/out/M01.mp4 2>&1 | tee mini/out/log.txt
+          else
+            python mini/mini.py mini/lesson.json mini/out/M01.mp4 2>&1 | tee mini/out/log.txt
+            python mini/grid.py mini/out/M01.mp4 mini/out/M01_grid.jpg 2>&1 | tee -a mini/out/log.txt
+            ffmpeg -hide_banner -i mini/out/M01.mp4 -af silencedetect=n=-40dB:d=0.4 -f null - 2>&1 | grep -E "silence_(start|end)" | tee -a mini/out/log.txt
+          fi
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name rio-bot
+          git config user.email rio-bot@users.noreply.github.com
+          git add -f mini/out
+          git diff --cached --quiet || (git commit -qm "mini out" && git push -q)
