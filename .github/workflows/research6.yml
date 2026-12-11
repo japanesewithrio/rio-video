@@ -1,0 +1,20 @@
+name: research6
+# Paper research only. Push fx/research6_trigger.txt (on any branch) -> runs fxlab/research6.py -> commits fx/research6.json
+on:
+  push:
+    paths: ["fx/research6_trigger.txt"]
+permissions:
+  contents: write
+jobs:
+  research6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet numpy pandas yfinance
+      - run: python fxlab/research6.py 2>&1 | tee fx/research6_log.txt
+      - run: |
+          git config user.name rio-bot
+          git config user.email rio-bot@users.noreply.github.com
+          git add fx/research6.json fx/research6_log.txt
+          git diff --cached --quiet || (git commit -q -m "research6 result" && git push -q)
