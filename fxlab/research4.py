@@ -47,7 +47,8 @@ def to4h(d):
     return o
 
 
-def run(d, cost, stop=1.5, tp=2.0, trend=False, vol=False, long_only=False, sessions=True):
+def run(d, cost, stop=1.5, tp=2.0,  # stop in ATR, tp in R (multiples of the stop distance)
+        trend=False, vol=False, long_only=False, sessions=True):
     O, H, L, C = (d[k].values for k in ("Open", "High", "Low", "Close"))
     e20, e50, rsi, atr, ap, dtr = (d[k].values for k in ("ema20", "ema50", "rsi", "atr", "atr_pct", "dtrend"))
     idx = d.index
@@ -58,7 +59,7 @@ def run(d, cost, stop=1.5, tp=2.0, trend=False, vol=False, long_only=False, sess
         if pend is not None:  # enter at this bar's open
             s, dist = pend
             e = O[i] + s * cost / 2
-            pos = {"s": s, "e": e, "stop": e - s * dist, "tp": e + s * tp / stop * dist, "dist": dist, "t": u}
+            pos = {"s": s, "e": e, "stop": e - s * dist, "tp": e + s * tp * dist, "dist": dist, "t": u}
             pend = None
         if pos:
             s = pos["s"]
@@ -120,14 +121,14 @@ def luck(r, n=4000):
 VARIANTS = {
     "A0 Bot A as it is (1h)": dict(),
     "A1 + only with the daily trend (L1)": dict(trend=True),
-    "A2 + wider stop 3 ATR, target 2R (L2)": dict(stop=3.0, tp=6.0),
-    "A3 trend + wider stop (L1+L2)": dict(trend=True, stop=3.0, tp=6.0),
+    "A2 + wider stop 3 ATR, target 2R (L2)": dict(stop=3.0, tp=2.0),
+    "A3 trend + wider stop (L1+L2)": dict(trend=True, stop=3.0, tp=2.0),
     "A4 + normal volatility only (L4)": dict(vol=True),
-    "A5 trend + wider stop + volatility": dict(trend=True, stop=3.0, tp=6.0, vol=True),
+    "A5 trend + wider stop + volatility": dict(trend=True, stop=3.0, tp=2.0, vol=True),
     "A6 buy only (carry side)": dict(long_only=True),
     "B0 same rules on 4h bars (L3)": dict(_4h=True),
     "B1 4h + daily trend (L1+L3)": dict(_4h=True, trend=True),
-    "B2 4h + trend + wider stop (L1+L2+L3)": dict(_4h=True, trend=True, stop=3.0, tp=6.0),
+    "B2 4h + trend + wider stop (L1+L2+L3)": dict(_4h=True, trend=True, stop=3.0, tp=2.0),
 }
 
 
