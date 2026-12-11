@@ -1,0 +1,13 @@
+news A3 {'trades': 1822, 'R': 13.9, 'pf': 1.01, 'win%': 40.1, 'max_dd_R': 86.3, 'R_first_year': np.float64(10.4), 'R_second_year': np.float64(3.4), 'luck_chance': 0.3987, 'pairs_positive': '4/6'}
+news F1 {'trades': 1778, 'R': 7.3, 'pf': 1.01, 'win%': 39.9, 'max_dd_R': 90.4, 'R_first_year': np.float64(6.2), 'R_second_year': np.float64(1.1), 'luck_chance': 0.4452, 'pairs_positive': '3/6'}
+news F2 {'trades': 1789, 'R': 10.9, 'pf': 1.01, 'win%': 40.4, 'max_dd_R': 77.0, 'R_first_year': np.float64(7.8), 'R_second_year': np.float64(3.1), 'luck_chance': 0.4088, 'pairs_positive': '4/6'}
+loaded 1306.T 2009-01-05 4404
+loaded 2510.T 2017-12-06 2213
+loaded 1540.T 2010-07-02 4039
+yen 0 100% US stocks in yen (hold) | sharpe 0.57 0.34 0.9 | ret 13.8 | dd 62.2 | yrs+ 15/20 | pass False | from 2007-06-01
+yen 1 60/40 US stocks/US bonds in yen + vol control (= Bot E in yen) | sharpe 0.83 0.75 0.9 | ret 8.5 | dd 16.9 | yrs+ 13/20 | pass True | from 2007-08-24
+yen 2 60% US stocks + 40% Japan bonds, vol control | sharpe 0.75 0.64 0.86 | ret 7.2 | dd 18.4 | yrs+ 13/20 | pass False | from 2007-08-24
+yen 3 40% US + 20% Japan stocks + 40% Japan bonds, vol control | sharpe 0.47 0.39 0.53 | ret 7.2 | dd 25.3 | yrs+ 13/20 | pass False | from 2007-08-24
+yen 4 same as 3 without vol control (simple) | sharpe 0.34 0.29 0.43 | ret 15.1 | dd 31.1 | yrs+ 14/20 | pass False | from 2007-06-01
+yen 5 40% US + 20% Japan stocks + 30% Japan bonds + 10% gold, vol control | sharpe 0.52 0.41 0.61 | ret 8.1 | dd 25.6 | yrs+ 14/20 | pass False | from 2007-08-24
+yen 6 world stocks 60 (US 40, Europe/Asia 15, emerging 5) + US bonds 40, vol control | sharpe 0.74 0.64 0.83 | ret 7.5 | dd 18.5 | yrs+ 13/20 | pass False | from 2007-08-24
