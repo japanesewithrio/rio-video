@@ -194,7 +194,42 @@ def t_fuzz():
     check(bad == 0, "E fuzz 500 runs: balance = cash + holdings, no borrowing beyond drift, sane drawdown (%d bad)" % bad)
 
 
-for t in (t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
+def t_stop_rule():
+    F.EVENTS.clear()
+    a = {"balance": 851.0}
+    check(F.check_stop(a, 1000.0, "Bot X") is None and not F.EVENTS, "no stop above the line")
+    a["balance"] = 850.0
+    check(F.check_stop(a, 1000.0, "Bot X") and len(F.EVENTS) == 1 and "paper trading" in F.EVENTS[0][1], "stop at -$150 with one message")
+    a["balance"] = 990.0
+    check(F.check_stop(a, 1000.0, "Bot X") and len(F.EVENTS) == 1, "stop is sticky and messages once")
+    s = new_state(); s["stopped"] = "2026-12-20"
+    F.step(s, TS, TS.isoformat(), row())
+    check(s["position"] is None, "stopped Bot A opens nothing")
+    s = new_state(); s["stopped"] = "2026-12-20"
+    s["position"] = {"side": "buy", "entry": 150.0, "units": 1000, "stop": 149.0, "tp": 152.0, "ts": "x"}
+    F.step(s, TS, TS.isoformat(), row(High=152.5, Low=150.0))
+    check(s["position"] is None and s["trades"][-1]["why"] == "target", "stopped Bot A still closes its open trade")
+    # daily bot: no entries when stopped
+    idx = pd.bdate_range("2025-01-01", periods=200)
+    c = np.linspace(140, 160, 200)
+    d = pd.DataFrame({"Open": c, "High": c + .3, "Low": c - .3, "Close": c, "atr": 0.5}, index=idx)
+    acct = {"balance": 840.0, "position": None, "last": idx[100].strftime("%Y-%m-%d"), "trades": [], "stopped": "2026-12-20"}
+    F.trade_daily(acct, acct, F.DAILY_BOTS["C"], d, "USD/JPY", 10.0, 0.003, True)
+    check(acct["position"] is None, "stopped Bot C opens nothing")
+    check(F.hold_benchmark(d, idx[50].strftime("%Y-%m-%d"), c[-1]) == round(1000 * c[-1] / c[50], 2), "hold benchmark")
+    check(F.hold_benchmark(d, "2000-01-01", c[-1]) is None, "hold benchmark: start older than the data -> None")
+    # crossing the line inside one run: the stop exit happens, and NO new trade opens on that candle or later
+    F.EVENTS.clear()
+    dn = d.copy(); dn["Close"] = np.linspace(160, 140, 200); dn["Open"] = dn["Close"]; dn["High"] = dn["Close"] + .3; dn["Low"] = dn["Close"] - .3
+    acct = {"balance": 855.0, "position": {"s": 1, "e": 160.0, "stop": 159.0, "date": idx[100].strftime("%Y-%m-%d"), "units": 16000.0},
+            "last": idx[100].strftime("%Y-%m-%d"), "trades": []}
+    F.trade_daily(acct, acct, F.DAILY_BOTS["C"], dn, "USD/JPY", 10.0, 0.003, True, "Bot C")
+    check(acct.get("stopped") and acct["position"] is None and len(acct["trades"]) == 1, "crossing the line mid-run opens no new trade")
+    check(sum(1 for x in F.EVENTS if "\U0001f6d1" in x[1]) == 1, "one stop message")
+    check(F.hold_benchmark(d, "2099-01-01", c[-1]) is None, "hold benchmark with no data -> None")
+
+
+for t in (t_stop_rule, t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
     t()
 print("ALL OK" if not FAILS else "%d FAILED" % len(FAILS))
 sys.exit(1 if FAILS else 0)
