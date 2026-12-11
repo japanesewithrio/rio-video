@@ -114,10 +114,10 @@ def strategies(P, yen=False):
     S["C Faber 5 (stocks US/intl, bonds, commodities, real estate) 10-month rule"] = flat(P, sma_monthly(P, 210, [c for c in ["SPY", "EFA", "IEF", "DBC", "VNQ"] if c in cols]))
     S["D risk parity, monthly (no trend)"] = flat(P, risk_parity_monthly(P, [c for c in cols]))
     S["E risk parity + 200-day rule, monthly"] = flat(P, risk_parity_monthly(P, cols) * sma_monthly(P, 200).reindex(columns=P.columns, fill_value=0))
+    S["F 60/40 US stocks/bonds"] = flat(P, fixed(P, {"SPY": 0.6, "IEF": 0.4}))
+    S["G permanent portfolio (25% stocks/long bonds/gold/cash)"] = flat(P, fixed(P, {"SPY": 0.25, "TLT": 0.25, "GLD": 0.25}))
+    S["H 60/40 + 10% vol target"] = vol_target(S["F 60/40 US stocks/bonds"])
     if not yen:
-        S["F 60/40 US stocks/bonds"] = flat(P, fixed(P, {"SPY": 0.6, "IEF": 0.4}))
-        S["G permanent portfolio (25% stocks/long bonds/gold/cash)"] = flat(P, fixed(P, {"SPY": 0.25, "TLT": 0.25, "GLD": 0.25}))
-        S["H 60/40 + 10% vol target"] = vol_target(S["F 60/40 US stocks/bonds"])
         S["I RSI-2 dip buying on US stocks"] = flat(P, rsi2_spy(P))
         S["J turn-of-month on US stocks"] = flat(P, turn_of_month_spy(P))
         S["K dual momentum top 3"] = flat(P, R6.dual_momentum(P, 3))
