@@ -1,0 +1,26 @@
+usd | 0 hold, risk-balanced (baseline) | sharpe 0.62 0.41 0.83 | ret 3.2 | vol 5.1 | dd 11.6 | dd@10 21.7 | yrs+ 16/20 | luck None | pass None
+usd | A hold above 200-day avg (daily check) | sharpe 0.66 0.52 0.8 | ret 2.4 | vol 3.6 | dd 5.8 | dd@10 15.6 | yrs+ 16/20 | luck 0.0 | pass False
+usd | B hold above 200-day avg (month-end check) | sharpe 0.64 0.49 0.8 | ret 6.9 | vol 10.8 | dd 29.3 | dd@10 27.4 | yrs+ 14/20 | luck 0.0013 | pass False
+usd | C Faber 5 (stocks US/intl, bonds, commodities, real estate) 10-month rule | sharpe 0.55 0.44 0.67 | ret 6.8 | vol 12.4 | dd 35.0 | dd@10 29.1 | yrs+ 15/20 | luck 0.0047 | pass False
+usd | D risk parity, monthly (no trend) | sharpe 0.62 0.45 0.86 | ret 4.9 | vol 7.9 | dd 25.9 | dd@10 31.8 | yrs+ 16/20 | luck 0.0013 | pass False
+usd | E risk parity + 200-day rule, monthly | sharpe 0.79 0.65 0.96 | ret 4.0 | vol 5.1 | dd 8.8 | dd@10 17.0 | yrs+ 16/20 | luck 0.0 | pass True
+usd | F 60/40 US stocks/bonds | sharpe 0.72 0.61 0.84 | ret 8.0 | vol 11.1 | dd 31.4 | dd@10 28.5 | yrs+ 17/20 | luck 0.0007 | pass False
+usd | G permanent portfolio (25% stocks/long bonds/gold/cash) | sharpe 0.83 0.78 0.88 | ret 6.2 | vol 7.4 | dd 17.5 | dd@10 22.9 | yrs+ 15/20 | luck 0.0 | pass True
+usd | H 60/40 + 10% vol target | sharpe 0.83 0.8 0.85 | ret 7.0 | vol 8.5 | dd 21.1 | dd@10 24.5 | yrs+ 17/20 | luck 0.0 | pass True
+usd | I RSI-2 dip buying on US stocks | sharpe 0.52 0.58 0.47 | ret 3.7 | vol 7.2 | dd 17.3 | dd@10 23.7 | yrs+ 15/20 | luck 0.0007 | pass False
+usd | J turn-of-month on US stocks | sharpe 0.17 -0.01 0.35 | ret 1.4 | vol 8.4 | dd 28.2 | dd@10 32.9 | yrs+ 12/20 | luck 0.2267 | pass False
+usd | K dual momentum top 3 | sharpe 0.5 0.35 0.64 | ret 8.7 | vol 17.3 | dd 36.1 | dd@10 22.4 | yrs+ 12/20 | luck 0.0087 | pass False
+usd | L dual momentum top 6 | sharpe 0.57 0.49 0.65 | ret 7.9 | vol 13.8 | dd 25.2 | dd@10 18.9 | yrs+ 14/20 | luck 0.004 | pass False
+usd | M hold + 200-day rule, whole portfolio at 10% vol | sharpe 0.7 0.59 0.8 | ret 2.5 | vol 3.6 | dd 5.8 | dd@10 15.8 | yrs+ 16/20 | luck 0.0007 | pass False
+yen | 0 hold, risk-balanced (baseline) | sharpe 0.76 0.64 0.87 | ret 5.7 | vol 7.5 | dd 12.8 | dd@10 16.8 | yrs+ 14/20 | luck None | pass None
+yen | A hold above 200-day avg (daily check) | sharpe 0.45 0.33 0.56 | ret 2.5 | vol 5.5 | dd 11.0 | dd@10 19.1 | yrs+ 13/20 | luck 0.0173 | pass False
+yen | B hold above 200-day avg (month-end check) | sharpe 0.64 0.44 0.88 | ret 10.0 | vol 15.6 | dd 31.2 | dd@10 21.1 | yrs+ 15/20 | luck 0.0 | pass False
+yen | C Faber 5 (stocks US/intl, bonds, commodities, real estate) 10-month rule | sharpe 0.77 0.69 0.88 | ret 11.6 | vol 15.1 | dd 26.4 | dd@10 18.1 | yrs+ 14/20 | luck 0.0 | pass False
+yen | D risk parity, monthly (no trend) | sharpe 0.56 0.34 0.9 | ret 9.5 | vol 17.0 | dd 40.7 | dd@10 25.2 | yrs+ 14/20 | luck 0.0007 | pass False
+yen | E risk parity + 200-day rule, monthly | sharpe 0.72 0.56 0.87 | ret 7.0 | vol 9.8 | dd 13.7 | dd@10 13.9 | yrs+ 14/20 | luck 0.0 | pass False
+yen | M hold + 200-day rule, whole portfolio at 10% vol | sharpe 0.5 0.42 0.56 | ret 2.7 | vol 5.5 | dd 10.6 | dd@10 18.8 | yrs+ 13/20 | luck 0.0093 | pass False
+robust SMA 100 {'sharpe': np.float64(0.59), 'max_dd_at_10%vol_%': 18.1, 'years_positive': '15/20'}
+robust SMA 150 {'sharpe': np.float64(0.67), 'max_dd_at_10%vol_%': 17.6, 'years_positive': '17/20'}
+robust SMA 200 {'sharpe': np.float64(0.66), 'max_dd_at_10%vol_%': 15.6, 'years_positive': '16/20'}
+robust SMA 250 {'sharpe': np.float64(0.61), 'max_dd_at_10%vol_%': 17.3, 'years_positive': '15/20'}
+robust SMA 300 {'sharpe': np.float64(0.58), 'max_dd_at_10%vol_%': 18.4, 'years_positive': '15/20'}
