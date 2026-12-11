@@ -96,7 +96,7 @@ def evaluate(r, base, ntest):
     a, b = r[r.index < R5.SPLIT], r[r.index >= R5.SPLIT]
     res = {"all": R5.stats(r), "2007-2016": R5.stats(a), "2017-now": R5.stats(b)}
     res["luck_chance"] = R5.luck(r, n=1500)
-    sa, sb = res["2007-2016"]["sharpe"] or 0, res["2017-now"]["sharpe"] or 0
+    sa, sb = res["2007-2016"].get("sharpe") or 0, res["2017-now"].get("sharpe") or 0
     yp = res["all"]["years_positive"].split("/")
     res["pass"] = bool(sa >= 0.5 and sb >= 0.5 and int(yp[0]) >= 0.6 * int(yp[1]) and res["all"]["max_dd_at_10%vol_%"] <= 25
                        and res["luck_chance"] < 0.01 / ntest and (res["all"]["sharpe"] or 0) >= base + 0.1)
