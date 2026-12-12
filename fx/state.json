@@ -823,6 +823,7 @@
  "ai_out": {
   "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a, auto)",
   "balance": 1000.0,
+  "stopped": null,
   "open_position": null,
   "pending_decision": null,
   "total_trades": 0,
@@ -908,5 +909,15 @@
   "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trades and weekly lessons run automatically (Ye chose auto mode 2026-12-10). Saturday 09:00 weekly review: coach + skeptic agents propose lessons. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
  },
  "a3_since_ts": "2026-12-12T03:16:09+00:00",
- "a3_start_balance": 909.0
+ "a3_start_balance": 909.0,
+ "stats_a3": {
+  "n": 0,
+  "wins": 0,
+  "win_sum": 0.0,
+  "loss_sum": 0.0,
+  "eq": 0.0,
+  "peak": 0.0,
+  "dd": 0.0
+ },
+ "data_fails": 0
 }

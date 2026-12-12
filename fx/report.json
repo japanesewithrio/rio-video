@@ -1,5 +1,5 @@
 {
- "time_jst": "2026-12-12 16:38",
+ "time_jst": "2026-12-12 17:16",
  "price": 161.37,
  "change_24h": -0.21,
  "high_24h": 161.733,
@@ -28,6 +28,21 @@
   "total_trades": 61,
   "win_rate": 32.8,
   "scorecard": {
+   "since": "2026-12-12",
+   "months": 0.0,
+   "trades": 0,
+   "win_rate": null,
+   "profit_factor": null,
+   "max_drawdown": 0.0,
+   "checks": {
+    "months_6": false,
+    "trades_30": false,
+    "pf_1.3": false,
+    "dd_under_100": true
+   },
+   "ready": false
+  },
+  "scorecard_all_time": {
    "since": "2026-09-28",
    "months": 2.5,
    "trades": 61,
@@ -42,6 +57,7 @@
    },
    "ready": false
   },
+  "scorecard_note": "scorecard counts only trades opened under the A3 rules; scorecard_all_time includes the old rules",
   "role": "Bot A v2 (A3 rules since 2026-12-12): old rules lost on all 6 pairs in a 2-year test (fx/research4.json); the fixed rules cut that loss to about break-even there. Kept as a paper experiment: does the fix hold live?",
   "since_rules_v2": {
    "since": "2026-12-12T03:16",
@@ -135,6 +151,7 @@
  "ai_team": {
   "label": "Bot D – AI Research Team (Gemini ၄ ကောင်, auto)",
   "balance": 1000.0,
+  "stopped": null,
   "open_position": null,
   "pending_decision": null,
   "total_trades": 0,
