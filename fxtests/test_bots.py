@@ -229,7 +229,43 @@ def t_stop_rule():
     check(F.hold_benchmark(d, "2099-01-01", c[-1]) is None, "hold benchmark with no data -> None")
 
 
-for t in (t_stop_rule, t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
+def t_fair_scorecard():
+    def closed(s, opened, pnl_sign):
+        pos = {"side": "buy", "entry": 150.0, "units": 1000, "stop": 149.0, "tp": 152.0, "ts": opened}
+        s["position"] = pos
+        F.close_pos(s, pos, 150.0 + pnl_sign, opened, "stop")
+    s = new_state()
+    for _ in range(30):
+        closed(s, "2026-11-01T10:00:00+00:00", -1)
+    s["since"], s["a3_since_ts"] = "2026-09-28", "2026-12-12T03:16:09+00:00"
+    old_dd = s["stats"]["dd"]
+    check(old_dd > 100, "old rules drawdown is over the limit in this test")
+    sc = F.scorecard(F.a3_account(s), "2026-12-13")
+    check(sc["trades"] == 0 and sc["max_drawdown"] == 0 and sc["since"] == "2026-12-12", "A3 scorecard starts clean")
+    closed(s, "2026-12-11T10:00:00+00:00", -1)
+    check(s["stats_a3"]["n"] == 0 and s["stats"]["n"] == 31, "a trade opened under the old rules is not an A3 trade")
+    closed(s, "2026-12-14T10:00:00+00:00", 1)
+    closed(s, "2026-12-15T10:00:00+00:00", -1)
+    check(s["stats_a3"]["n"] == 2 and s["stats_a3"]["wins"] == 1 and s["stats"]["n"] == 33, "A3 trades are counted once in both totals")
+    late = dict(s); late.pop("stats_a3")  # deployed after A3 trades already closed: rebuilt from the list
+    closed(late, "2026-12-16T10:00:00+00:00", 1)
+    check(late["stats_a3"]["n"] == 3, "late start rebuilds A3 stats without double counting (%d)" % late["stats_a3"]["n"])
+    check(F.scorecard(s, "2026-12-13")["max_drawdown"] >= old_dd, "all-time scorecard still shows the old losses")
+    check(F.years_to_gate(0, 3.0) == 10.0 and F.years_to_gate(40, 3.0) == 0.0, "years until 30 trades")
+    rng = np.random.default_rng(5)
+    for _ in range(2000):
+        s = new_state(); s["a3_since_ts"] = "2026-12-12T03:16:09+00:00"; new = []
+        for _ in range(int(rng.integers(1, 12))):
+            o = (pd.Timestamp("2026-12-01", tz="UTC") + pd.Timedelta(hours=int(rng.integers(0, 600)))).isoformat()
+            closed(s, o, float(rng.normal(0, 1)))
+            if o >= s["a3_since_ts"]:
+                new.append(s["trades"][-1]["pnl"])
+        st = s["stats_a3"]
+        if st["n"] != len(new) or abs(st["eq"] - sum(new)) > 0.02 or s["stats"]["n"] != len(s["trades"]):
+            check(False, "A3 stats fuzz"); break
+
+
+for t in (t_fair_scorecard, t_stop_rule, t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
     t()
 print("ALL OK" if not FAILS else "%d FAILED" % len(FAILS))
 sys.exit(1 if FAILS else 0)
