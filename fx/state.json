@@ -558,7 +558,7 @@
  ],
  "daily": {
   "B": {
-   "balance": 1000.36,
+   "balance": 1000.42,
    "position": {
     "s": 1,
     "e": 160.71150671386718,
@@ -566,7 +566,7 @@
     "date": "2026-12-02",
     "units": 680.0743579270509
    },
-   "last": "2026-12-10",
+   "last": "2026-12-11",
    "trades": [],
    "since": "2026-10-07",
    "stats": {
@@ -580,7 +580,7 @@
    }
   },
   "C": {
-   "balance": 997.67,
+   "balance": 997.72,
    "position": {
     "s": 1,
     "e": 159.78149877929687,
@@ -588,7 +588,7 @@
     "date": "2026-11-16",
     "units": 592.4431027172336
    },
-   "last": "2026-12-10",
+   "last": "2026-12-11",
    "trades": [
     {
      "pair": "USD/JPY",
@@ -625,15 +625,15 @@
   "dd": 171.5
  },
  "daily_tries": {
-  "2026-12-11": 1
+  "2026-12-12": 1
  },
  "daily_errors": [],
- "daily_as_of": "2026-12-11 09:15",
- "daily_run": "2026-12-11",
+ "daily_as_of": "2026-12-12 09:19",
+ "daily_run": "2026-12-12",
  "daily_out": {
   "B": {
    "label": "Bot B \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Breakout (20)",
-   "balance": 1000.36,
+   "balance": 1000.42,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -645,7 +645,7 @@
    "last_trades": [],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.1,
+    "months": 2.2,
     "trades": 0,
     "win_rate": null,
     "profit_factor": null,
@@ -661,7 +661,7 @@
   },
   "C": {
    "label": "Bot C \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Trend (EMA20/100)",
-   "balance": 997.67,
+   "balance": 997.72,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -684,7 +684,7 @@
    ],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.1,
+    "months": 2.2,
     "trades": 1,
     "win_rate": 0.0,
     "profit_factor": 0.0,
@@ -812,12 +812,12 @@
   },
   "lessons": [],
   "ideas": [],
-  "review_week": null,
+  "review_week": "2026-W50",
   "review_pending": null,
   "reviews": [],
   "lesson_seq": 0,
   "review_tries": {
-   "2026-W50": 0
+   "2026-W50": 1
   }
  },
  "ai_out": {
