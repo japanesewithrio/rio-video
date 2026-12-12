@@ -1,5 +1,5 @@
 {
- "time_jst": "2026-12-12 11:15",
+ "time_jst": "2026-12-12 12:16",
  "price": 161.37,
  "change_24h": -0.21,
  "high_24h": 161.733,
@@ -42,14 +42,23 @@
    },
    "ready": false
   },
-  "role": "control bot: 2-year test showed no edge, kept running only to compare against B/C",
-  "backtest_30d": {
-   "trades": 31,
-   "pnl": -17.69,
-   "win_rate": 35.5
+  "role": "Bot A v2 (A3 rules since 2026-12-12): old rules lost on all 6 pairs in a 2-year test (fx/research4.json); the fixed rules cut that loss to about break-even there. Kept as a paper experiment: does the fix hold live?",
+  "since_rules_v2": {
+   "since": "2026-12-12T03:16",
+   "trades": 0,
+   "pnl": 0,
+   "win_rate": null,
+   "profit_factor": null
   },
-  "rules": "EMA20/EMA50 trend + RSI, stop 1.5xATR, target 3xATR, $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
-  "backtest_2y": "about break-even over ~2.7 years (profit factor ~1.0, max drawdown ~$330-530): no proven edge"
+  "stopped": null,
+  "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
+  "backtest_30d": {
+   "trades": 13,
+   "pnl": 20.93,
+   "win_rate": 53.8
+  },
+  "rules": "EMA20/EMA50 trend + RSI, ONLY in the direction of the daily trend (daily close vs 50-day EMA), stop 3xATR, target 2R (6xATR), $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
+  "backtest_2y": "old rules: about break-even over ~2.7 years on USD/JPY and lost on 6/6 pairs over 2 years; A3 rules: +12.7R on 6 pairs over 2 years, profit factor 1.01 - still no proven edge (fx/research4.json)"
  },
  "daily_bots": {
   "B": {

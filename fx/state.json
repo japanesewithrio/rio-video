@@ -906,5 +906,7 @@
   "backtest_ideas_my": [],
   "mode": "auto (Ye's choice)",
   "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trades and weekly lessons run automatically (Ye chose auto mode 2026-12-10). Saturday 09:00 weekly review: coach + skeptic agents propose lessons. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
- }
+ },
+ "a3_since_ts": "2026-12-12T03:16:09+00:00",
+ "a3_start_balance": 909.0
 }
