@@ -1,0 +1,72 @@
+{
+ "note": "Research 8 (paper only): does Bot E's stop rule (sell everything for good at -15% from the start) help or hurt?\nSame engine rules as Bot E in fx.py: SPY 60 / IEF 40, scaled to 10% volatility (60 days, cap 100%), rebalanced monthly or when a\nweight drifts > 5 points, 0.05% cost, cash earns 0. Every month since 2007 is used as a start date, each start is held 5 years.\nStop choices were fixed BEFORE looking: none, -15% from start (now), -25% from start. Overlapping windows are not independent.",
+ "from": "2006-04-03",
+ "end": "2026-12-11",
+ "starts": 189,
+ "usd": {
+  "no stop": {
+   "stopped_out_of_starts": "0/189",
+   "median_end_$1000": 1434,
+   "worst_end": 1218,
+   "best_end": 1853,
+   "lost_money_%": 0.0,
+   "worst_drawdown_%": 20.4,
+   "median_drawdown_%": 13.1
+  },
+  "-15% from start (now)": {
+   "stopped_out_of_starts": "16/189",
+   "median_end_$1000": 1434,
+   "worst_end": 830,
+   "best_end": 1853,
+   "lost_money_%": 8.5,
+   "worst_drawdown_%": 20.4,
+   "median_drawdown_%": 13.1
+  },
+  "-25% from start": {
+   "stopped_out_of_starts": "0/189",
+   "median_end_$1000": 1434,
+   "worst_end": 1218,
+   "best_end": 1853,
+   "lost_money_%": 0.0,
+   "worst_drawdown_%": 20.4,
+   "median_drawdown_%": 13.1
+  }
+ },
+ "yen": {
+  "no stop": {
+   "stopped_out_of_starts": "0/189",
+   "median_end_$1000": 1703,
+   "worst_end": 791,
+   "best_end": 2389,
+   "lost_money_%": 11.1,
+   "worst_drawdown_%": 38.0,
+   "median_drawdown_%": 17.2
+  },
+  "-15% from start (now)": {
+   "stopped_out_of_starts": "16/189",
+   "median_end_$1000": 1689,
+   "worst_end": 545,
+   "best_end": 2389,
+   "lost_money_%": 14.8,
+   "worst_drawdown_%": 48.4,
+   "median_drawdown_%": 17.2
+  },
+  "-25% from start": {
+   "stopped_out_of_starts": "0/189",
+   "median_end_$1000": 1703,
+   "worst_end": 791,
+   "best_end": 2389,
+   "lost_money_%": 11.1,
+   "worst_drawdown_%": 38.0,
+   "median_drawdown_%": 17.2
+  }
+ },
+ "full_period": {
+  "end_$1000": 4288,
+  "max_drawdown_%": 20.4
+ },
+ "six_month_gate": {
+  "profit_after_6m_%": 80.4,
+  "dd_over_10%_within_5y_%": 67.2
+ }
+}

@@ -229,7 +229,134 @@ def t_stop_rule():
     check(F.hold_benchmark(d, "2099-01-01", c[-1]) is None, "hold benchmark with no data -> None")
 
 
-for t in (t_stop_rule, t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
+def t_fair_scorecard():
+    def closed(s, opened, pnl_sign):
+        pos = {"side": "buy", "entry": 150.0, "units": 1000, "stop": 149.0, "tp": 152.0, "ts": opened}
+        s["position"] = pos
+        F.close_pos(s, pos, 150.0 + pnl_sign, opened, "stop")
+    s = new_state()
+    for _ in range(30):
+        closed(s, "2026-11-01T10:00:00+00:00", -1)
+    s["since"], s["a3_since_ts"] = "2026-09-28", "2026-12-12T03:16:09+00:00"
+    old_dd = s["stats"]["dd"]
+    check(old_dd > 100, "old rules drawdown is over the limit in this test")
+    sc = F.scorecard(F.a3_account(s), "2026-12-13")
+    check(sc["trades"] == 0 and sc["max_drawdown"] == 0 and sc["since"] == "2026-12-12", "A3 scorecard starts clean")
+    closed(s, "2026-12-11T10:00:00+00:00", -1)
+    check(s["stats_a3"]["n"] == 0 and s["stats"]["n"] == 31, "a trade opened under the old rules is not an A3 trade")
+    closed(s, "2026-12-14T10:00:00+00:00", 1)
+    closed(s, "2026-12-15T10:00:00+00:00", -1)
+    check(s["stats_a3"]["n"] == 2 and s["stats_a3"]["wins"] == 1 and s["stats"]["n"] == 33, "A3 trades are counted once in both totals")
+    late = dict(s); late.pop("stats_a3")  # deployed after A3 trades already closed: rebuilt from the list
+    closed(late, "2026-12-16T10:00:00+00:00", 1)
+    check(late["stats_a3"]["n"] == 3, "late start rebuilds A3 stats without double counting (%d)" % late["stats_a3"]["n"])
+    check(F.scorecard(s, "2026-12-13")["max_drawdown"] >= old_dd, "all-time scorecard still shows the old losses")
+    check(F.years_to_gate(0, 3.0) == 10.0 and F.years_to_gate(40, 3.0) == 0.0, "years until 30 trades")
+    rng = np.random.default_rng(5)
+    for _ in range(2000):
+        s = new_state(); s["a3_since_ts"] = "2026-12-12T03:16:09+00:00"; new = []
+        for _ in range(int(rng.integers(1, 12))):
+            o = (pd.Timestamp("2026-12-01", tz="UTC") + pd.Timedelta(hours=int(rng.integers(0, 600)))).isoformat()
+            closed(s, o, float(rng.normal(0, 1)))
+            if o >= s["a3_since_ts"]:
+                new.append(s["trades"][-1]["pnl"])
+        st = s["stats_a3"]
+        if st["n"] != len(new) or abs(st["eq"] - sum(new)) > 0.02 or s["stats"]["n"] != len(s["trades"]):
+            check(False, "A3 stats fuzz"); break
+
+
+def t_e_stop_25():
+    P = fake_P()
+    old = F.load_etfs
+    F.load_etfs = lambda tickers: P
+    try:
+        for bal, want in ((760.0, False), (751.0, False), (749.0, True)):
+            b = new_e(); b.update(balance=bal, cash=bal, last=P.index[-1].strftime("%Y-%m-%d"), first_day="2026-12-11")
+            F.EVENTS.clear()
+            F.run_bot_e({"E": b}, "2026-12-14")
+            check(bool(b.get("stopped")) == want, "Bot E at $%d: stopped=%s" % (bal, want))
+    finally:
+        F.load_etfs = old
+    a = {"balance": 850.0}
+    check(F.check_stop(a, 1000.0, "Bot B"), "the other bots keep the $150 stop")
+
+
+def t_health():
+    U = lambda x: pd.Timestamp(x, tz="UTC").to_pydatetime()
+    def run(last, now, **kw):
+        F.EVENTS.clear()
+        s = {"last_ts": U(last).isoformat(), "balance": 909.0, **kw}
+        return F.health_check(s, U(now)), s, list(F.EVENTS)
+    ch, s, ev = run("2026-12-15 08:00", "2026-12-15 10:15")
+    check(not ch and not ev, "normal hourly delay: no alert")
+    ch, s, ev = run("2026-12-15 08:00", "2026-12-15 13:14")
+    check(ch and len(ev) == 1 and s["stale_alert"], "over 4 h without data: one alert")
+    F.EVENTS.clear()
+    check(not F.health_check(s, U("2026-12-15 14:14")) and not F.EVENTS, "no second alert for the same problem")
+    s["last_ts"] = U("2026-12-15 14:00").isoformat()
+    check(F.health_check(s, U("2026-12-15 15:14")) and len(F.EVENTS) == 1 and not s["stale_alert"], "one message when data is back")
+    for last, now, name in (("2026-12-11 20:00", "2026-12-12 12:14", "Saturday"), ("2026-12-11 20:00", "2026-12-13 23:14", "Sunday night"),
+                            ("2026-12-11 20:00", "2026-12-14 03:14", "early Monday"), ("2026-12-24 17:00", "2026-12-25 10:14", "Christmas"),
+                            ("2026-12-31 17:00", "2027-01-01 10:14", "New Year")):
+        ch, s, ev = run(last, now)
+        check(not ev, "no alert: " + name)
+    check(len(run("2026-12-11 20:00", "2026-12-14 04:14")[2]) == 1, "alert when Monday data never starts")
+    check(F.health_check({"last_ts": None}) is False, "no state yet: no alert")
+    # every week hour with a healthy feed (market closes Fri 21:00/22:00 UTC, opens Sun 22:00 UTC) stays silent
+    noisy = 0
+    for h in range(24 * 7 * 8):
+        now = pd.Timestamp("2026-12-14 04:14", tz="UTC") + pd.Timedelta(hours=h)
+        last = now.floor("h") - pd.Timedelta(hours=2)
+        while last.weekday() == 5 or (last.weekday() == 4 and last.hour >= 21) or (last.weekday() == 6 and last.hour < 22) or (last.month, last.day) in ((12, 25), (1, 1)):
+            last -= pd.Timedelta(hours=1)
+        noisy += len(run(last.tz_localize(None), now.tz_localize(None))[2])
+    check(noisy == 0, "healthy feed never alerts (%d false alarms)" % noisy)
+
+
+def t_no_data_run():
+    import json, tempfile
+    cwd, tmp = os.getcwd(), tempfile.mkdtemp()
+    old_yf, old_hours = F.yf, F.market_hours
+    env = {k: os.environ.pop(k, None) for k in ("TG_TOKEN", "TG_CHAT", "GITHUB_EVENT_NAME")}
+    try:
+        os.chdir(tmp); os.makedirs("fx")
+        st = {"balance": 909.0, "position": None, "last_ts": "2026-01-06T10:00:00+00:00", "trades": [], "day": None, "day_pnl": 0.0, "halted": False}
+        json.dump(st, open("fx/state.json", "w"))
+        F.market_hours = lambda now: True
+        def boom(*a, **k):
+            raise OSError("down")
+        sent, real = [], F.urllib.request.urlopen
+        for dl in (boom, lambda *a, **k: pd.DataFrame()):
+            json.dump(st, open("fx/state.json", "w"))
+            F.yf = types.SimpleNamespace(download=dl)
+            F.run()
+            got = json.load(open("fx/state.json"))
+            check(not F.EVENTS and got.pop("data_fails") == 1 and got == st, "first failed download: silent, bots untouched")
+            F.run()
+            got = json.load(open("fx/state.json"))
+            check(len(F.EVENTS) == 1 and got.pop("stale_alert") and got.pop("data_fails") == 2 and got == st, "second failure: one alert, bots untouched")
+            F.run()
+            check(len(F.EVENTS) == 0, "third failure: silent")
+        # Telegram down when the alert is due -> tried again the next hour
+        json.dump({**st, "data_fails": 1}, open("fx/state.json", "w"))
+        os.environ.update(TG_TOKEN="t", TG_CHAT="1")
+        F.urllib.request.urlopen = boom
+        F.run()
+        check(not json.load(open("fx/state.json"))["stale_alert"], "unsent alert is not marked as sent")
+        F.urllib.request.urlopen = lambda *a, **k: sent.append(a)
+        F.run(); F.run()
+        check(len(sent) == 1, "unsent alert goes out once later")
+        F.urllib.request.urlopen = real
+        open("fx/state.json", "w").write("{broken")
+        F.run()
+        check(open("fx/state.json").read() == "{broken", "broken state file: no crash, not overwritten")
+    finally:
+        os.chdir(cwd); F.yf, F.market_hours = old_yf, old_hours
+        os.environ.pop("TG_TOKEN", None); os.environ.pop("TG_CHAT", None)
+        os.environ.update({k: v for k, v in env.items() if v is not None})
+
+
+for t in (t_e_stop_25, t_health, t_no_data_run, t_fair_scorecard, t_stop_rule, t_a3_entry, t_old_position_kept, t_daily_trend, t_bot_e, t_e_no_lookahead, t_fuzz):
     t()
 print("ALL OK" if not FAILS else "%d FAILED" % len(FAILS))
 sys.exit(1 if FAILS else 0)

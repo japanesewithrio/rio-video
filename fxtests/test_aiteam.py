@@ -916,10 +916,48 @@ def fuzz_review(n=1500, seed=11):
         check(bad == 0 and asked > 50 and applied > 10 and autos == 0, f"review fuzz {n} (asked {asked}, applied {applied})")
 
 
+def t_stop_rule():
+    """$150 below the start = no new trades (same rule as Bots A-C), exits and meetings go on"""
+    A.AUTO_MODE = True
+    try:
+        for bal, opens in ((851.0, True), (850.0, False), (800.0, False)):
+            reset(); team()
+            a = A.fresh_state("2026-11-01"); a["balance"] = bal; a["last_ts"] = "2026-12-01T00:00:00+00:00"
+            s = {"ai": a}
+            r = run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+            check((a["position"] is not None) == opens, "stop rule at $%d: opens=%s" % (bal, opens))
+            check(bool(r["stopped"]) != opens and len(a["log"]) == 1, "stop rule at $%d: report + meeting still logged" % bal)
+            check(sum("ကြိုတင်သတ်မှတ်ထားတဲ့" in t for t in F.texts()) == (0 if opens else 1), "stop rule at $%d: one stop message" % bal)
+        NOW[0] += dt.timedelta(days=1)
+        run(s, hours(NOW[0] - dt.timedelta(hours=3), 3))
+        check(a["position"] is None and sum("ကြိုတင်သတ်မှတ်ထားတဲ့" in t for t in F.texts()) == 1, "stop rule is sticky, message not repeated")
+        # a reversal whose losing close crosses the line must not open the new side
+        reset(); team(news="sell", chart="sell", judge="sell")
+        a = A.fresh_state("2026-11-01"); a["balance"] = 852.0; a["last_ts"] = "2026-12-01T00:00:00+00:00"
+        a["position"] = None
+        A.open_trade(a, "buy", 160.5, NOW[0].isoformat(), 1.0, 1, "x")
+        A.OUT.clear()
+        check(a["position"] is not None, "stop rule: setup trade")
+        A.execute(a, {"action": "sell", "size": 1, "atr_d": 1.0, "id": "y"}, 160.0, NOW[0].isoformat(), stats_add)
+        check(a["balance"] < 850 and a["position"] is None and a["stopped"], "stop rule: close crosses the line, no reversal")
+        # old prices: the meeting waits, then runs the same day when data is back
+        reset(); team()
+        s = {}
+        b = hours(NOW[0] - dt.timedelta(hours=3), 3)
+        ctx = {"price": 160.0, "bots": {}, "hourly": {}, "stale": True}
+        A.run(s, b, ctx, stats_add, scorecard, daily=DAILY)
+        check(s["ai"]["position"] is None and not s["ai"]["log"], "stale prices: no meeting")
+        ctx["stale"] = False
+        A.run(s, b, ctx, stats_add, scorecard, daily=DAILY)
+        check(s["ai"]["position"] is not None, "data back: the meeting runs the same day")
+    finally:
+        A.AUTO_MODE = False
+
+
 if __name__ == "__main__":
     for f in (t_parse, t_meeting_rules, t_flow_approve, t_flow_reject_expire_auto, t_schedule_and_hold,
               t_test_mode, t_exits, t_reverse_and_close, t_scoreboard, t_text, t_fx_hook, t_regressions,
-              t_fx_aitest_saves_nothing, t_weekly_review, t_reminders, t_auto_mode):
+              t_fx_aitest_saves_nothing, t_weekly_review, t_reminders, t_auto_mode, t_stop_rule):
         f()
     fuzz()
     fuzz_review()

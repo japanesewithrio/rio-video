@@ -21,6 +21,7 @@ import copy, json, os, re, urllib.request, urllib.parse, urllib.error, datetime 
 
 JST = dt.timezone(dt.timedelta(hours=9))
 START = 1000.0
+MAX_LOSS = 150.0       # same stop rule as Bots A-C (Ye, 2026-12-12): this far below START = no new trades, ever
 RISK = 10.0            # USD lost if the stop is hit (x size 0.5 / 1 from the risk agent)
 SPREAD = 0.003         # yen, same cost as Bot A
 STOP_ATR = 1.5         # x daily ATR
@@ -682,6 +683,15 @@ def manage(a, bars, stats_add):
     a["balance"] = round(a["balance"], 2)
 
 
+def check_stop(a):
+    """sticky stop rule, one message; open trades still close by their own rules and the meetings go on (scoreboard only)"""
+    if not a.get("stopped") and a["balance"] <= START - MAX_LOSS:
+        a["stopped"] = now_jst().strftime("%Y-%m-%d")
+        OUT.append({"text": f"\U0001f6d1 Bot D: ${START - a['balance']:,.2f} ရှုံးလို့ ကြိုတင်သတ်မှတ်ထားတဲ့ စည်းမျဉ်းအတိုင်း trade အသစ် မဝင်တော့ဘူး။ "
+                            "AI team ကတော့ ခန့်မှန်းချက်တွေ ဆက်ပေးမယ်၊ အမှတ်ပေးဖို့ပဲ။" + WARN})
+    return a.get("stopped")
+
+
 def execute(a, dec, price, t, stats_add):
     """carry out an approved decision at the latest hourly close"""
     act = dec["action"]
@@ -690,6 +700,10 @@ def execute(a, dec, price, t, stats_add):
     if act in ("close", "buy", "sell") and pos and (act == "close" or pos["side"] != act):
         close_trade(a, price, t, "team", stats_add)
         did = True
+    stopped = check_stop(a)  # the close above can cross the line
+    if act in ("buy", "sell") and not a["position"] and stopped:
+        OUT.append({"text": "\U0001f9e0 Bot D: ရပ်ထားပြီးသားမို့ ဒီ trade ကို မဝင်ဘူး။" + WARN})
+        return
     if act in ("buy", "sell") and not a["position"]:
         did = bool(open_trade(a, act, price, t, dec.get("atr_d"), dec.get("size", 0), dec["id"])) or did
     if not did:  # e.g. the position was already stopped out before the approval was read
@@ -778,6 +792,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
 
     # 1) stop / target / time exits on new hourly bars
     manage(a, bars, stats_add)
+    check_stop(a)
 
     # 2) approvals for a pending decision
     if AUTO_MODE and not test:  # switch-over: nothing may stay waiting for a tap
@@ -871,7 +886,8 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
                         " \u1014\u102c\u101b\u102e\u101c\u1031\u102c\u1000\u103a\u1015\u1032 \u1000\u103b\u1014\u103a\u1010\u1031\u102c\u1037\u1010\u101a\u103a\u104b \u1021\u1015\u1031\u102b\u103a\u1000 message \u1019\u103e\u102c \u2705 / \u274c \u1014\u103e\u102d\u1015\u103a\u1015\u1031\u1038\u1015\u102b\u1026\u1038\u104b"})
 
     # 3) daily meeting (Mon-Fri, from 07:00 JST, once a day)
-    due = now.weekday() < 5 and now.hour >= MEETING_HOUR and a.get("meeting_day") != today
+    due = now.weekday() < 5 and now.hour >= MEETING_HOUR and a.get("meeting_day") != today \
+        and not ctx_base.get("stale")  # old prices: wait, the meeting runs when data is back
     if test:
         OUT.clear()
         a["pending"] = None
@@ -991,7 +1007,7 @@ def run(s, bars, ctx_base, stats_add, scorecard, force_meeting=False, daily=None
     a["balance"] = round(a["balance"], 2)
     p = a["position"]
     return {"label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a" + (", auto)" if AUTO_MODE else " + Ye \u1001\u103d\u1004\u1037\u103a\u1015\u103c\u102f\u1001\u103b\u1000\u103a)"),
-            "balance": a["balance"],
+            "balance": a["balance"], "stopped": a.get("stopped"),
             "open_position": {"pair": "USD/JPY", "side": p["side"], "entry": p["entry"], "stop": p["stop"], "tp": p["tp"],
                               "since": p["ts"][:10]} if p else None,
             "pending_decision": {k: a["pending"][k] for k in ("id", "action", "created")} if a.get("pending") else None,
