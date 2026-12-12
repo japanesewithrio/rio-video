@@ -29,6 +29,9 @@ jobs:
         # a failing Bot D test must not stop Bot A/B/C (fx.py also catches every Bot D error)
         continue-on-error: true
         run: python fxtests/test_aiteam.py
+      - name: Bot A/E offline tests
+        continue-on-error: true
+        run: python fxtests/test_bots.py
       - name: Run paper bot
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}

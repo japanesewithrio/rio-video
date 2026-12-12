@@ -1,0 +1,748 @@
+{
+ "note": "Research 4 (paper only): can Bot A's lessons make a better hourly bot?\nLessons from Bot A live (60 trades, PF 0.74) and fx/backtest.json (PF ~1.0 with costs):\n  L1 it trades against the big (daily) trend, L2 its 1.5 ATR stop is hit by normal noise (38/60 stopped),\n  L3 hourly noise + costs eat a small edge, L4 it trades in any volatility.\nEach variant fixes one or more lessons. Tested on 6 pairs, 2 years of 1h bars (Yahoo), entries at the NEXT bar's open,\ncosts per pair, gapped stops filled at the open, weekend exit. Results in R (1R = the risk of one trade).\nA variant only 'passes' if: pooled PF >= 1.2, both halves positive, >= 4/6 pairs positive, luck chance < 0.05/variants.",
+ "made": "2026-12-11T12:44+00:00",
+ "pairs": [
+  "USDJPY=X",
+  "EURJPY=X",
+  "GBPJPY=X",
+  "EURUSD=X",
+  "GBPUSD=X",
+  "AUDUSD=X"
+ ],
+ "bars": {
+  "USDJPY=X": 17158,
+  "EURJPY=X": 17262,
+  "GBPJPY=X": 17259,
+  "EURUSD=X": 17254,
+  "GBPUSD=X": 17257,
+  "AUDUSD=X": 17323
+ },
+ "period": {
+  "USDJPY=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ],
+  "EURJPY=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ],
+  "GBPJPY=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ],
+  "EURUSD=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ],
+  "GBPUSD=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ],
+  "AUDUSD=X": [
+   "2024-02-26 00:00",
+   "2026-12-11 12:00"
+  ]
+ },
+ "variants": {
+  "A0 Bot A as it is (1h)": {
+   "all": {
+    "trades": 5937,
+    "R": -261.8,
+    "pf": 0.93,
+    "win%": 34.4,
+    "max_dd_R": 313.4,
+    "R_first_year": -95.3,
+    "R_second_year": -166.5,
+    "luck_chance": 0.993,
+    "pairs_positive": "0/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 876,
+     "R": -5.8,
+     "pf": 0.99,
+     "win%": 35.2,
+     "max_dd_R": 34.0,
+     "R_first_year": 11.6,
+     "R_second_year": -17.4
+    },
+    "EURJPY": {
+     "trades": 889,
+     "R": -45.0,
+     "pf": 0.92,
+     "win%": 34.0,
+     "max_dd_R": 86.8,
+     "R_first_year": 18.8,
+     "R_second_year": -63.8
+    },
+    "GBPJPY": {
+     "trades": 922,
+     "R": -73.1,
+     "pf": 0.88,
+     "win%": 34.4,
+     "max_dd_R": 110.0,
+     "R_first_year": 7.4,
+     "R_second_year": -80.5
+    },
+    "EURUSD": {
+     "trades": 1122,
+     "R": -39.6,
+     "pf": 0.95,
+     "win%": 34.0,
+     "max_dd_R": 47.5,
+     "R_first_year": -33.6,
+     "R_second_year": -6.0
+    },
+    "GBPUSD": {
+     "trades": 1121,
+     "R": -40.7,
+     "pf": 0.95,
+     "win%": 34.2,
+     "max_dd_R": 59.2,
+     "R_first_year": -47.3,
+     "R_second_year": 6.7
+    },
+    "AUDUSD": {
+     "trades": 1007,
+     "R": -57.6,
+     "pf": 0.92,
+     "win%": 34.9,
+     "max_dd_R": 75.1,
+     "R_first_year": -52.1,
+     "R_second_year": -5.5
+    }
+   }
+  },
+  "A1 + only with the daily trend (L1)": {
+   "all": {
+    "trades": 3567,
+    "R": -72.2,
+    "pf": 0.97,
+    "win%": 35.4,
+    "max_dd_R": 178.7,
+    "R_first_year": -25.7,
+    "R_second_year": -46.5,
+    "luck_chance": 0.8107,
+    "pairs_positive": "1/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 527,
+     "R": 21.7,
+     "pf": 1.07,
+     "win%": 37.6,
+     "max_dd_R": 17.1,
+     "R_first_year": 22.7,
+     "R_second_year": -1.0
+    },
+    "EURJPY": {
+     "trades": 540,
+     "R": -4.6,
+     "pf": 0.99,
+     "win%": 35.9,
+     "max_dd_R": 46.7,
+     "R_first_year": 13.0,
+     "R_second_year": -17.6
+    },
+    "GBPJPY": {
+     "trades": 556,
+     "R": -37.6,
+     "pf": 0.9,
+     "win%": 34.7,
+     "max_dd_R": 64.8,
+     "R_first_year": 6.2,
+     "R_second_year": -43.8
+    },
+    "EURUSD": {
+     "trades": 690,
+     "R": -17.3,
+     "pf": 0.96,
+     "win%": 34.8,
+     "max_dd_R": 45.2,
+     "R_first_year": -19.0,
+     "R_second_year": 1.7
+    },
+    "GBPUSD": {
+     "trades": 654,
+     "R": -19.8,
+     "pf": 0.96,
+     "win%": 34.1,
+     "max_dd_R": 49.1,
+     "R_first_year": -17.4,
+     "R_second_year": -2.4
+    },
+    "AUDUSD": {
+     "trades": 600,
+     "R": -14.5,
+     "pf": 0.96,
+     "win%": 35.7,
+     "max_dd_R": 36.2,
+     "R_first_year": -31.2,
+     "R_second_year": 16.7
+    }
+   }
+  },
+  "A2 + wider stop 3 ATR, target 2R (L2)": {
+   "all": {
+    "trades": 2672,
+    "R": -22.7,
+    "pf": 0.98,
+    "win%": 39.1,
+    "max_dd_R": 124.2,
+    "R_first_year": -4.9,
+    "R_second_year": -17.8,
+    "luck_chance": 0.632,
+    "pairs_positive": "3/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 383,
+     "R": 24.5,
+     "pf": 1.13,
+     "win%": 43.1,
+     "max_dd_R": 16.1,
+     "R_first_year": 18.5,
+     "R_second_year": 6.0
+    },
+    "EURJPY": {
+     "trades": 409,
+     "R": -23.0,
+     "pf": 0.9,
+     "win%": 38.4,
+     "max_dd_R": 52.5,
+     "R_first_year": 20.5,
+     "R_second_year": -43.5
+    },
+    "GBPJPY": {
+     "trades": 406,
+     "R": -26.7,
+     "pf": 0.88,
+     "win%": 39.2,
+     "max_dd_R": 50.9,
+     "R_first_year": 7.4,
+     "R_second_year": -34.1
+    },
+    "EURUSD": {
+     "trades": 503,
+     "R": -7.9,
+     "pf": 0.97,
+     "win%": 37.2,
+     "max_dd_R": 24.9,
+     "R_first_year": -19.6,
+     "R_second_year": 11.8
+    },
+    "GBPUSD": {
+     "trades": 511,
+     "R": 2.1,
+     "pf": 1.01,
+     "win%": 37.2,
+     "max_dd_R": 30.1,
+     "R_first_year": -9.0,
+     "R_second_year": 11.1
+    },
+    "AUDUSD": {
+     "trades": 460,
+     "R": 8.4,
+     "pf": 1.03,
+     "win%": 40.7,
+     "max_dd_R": 33.4,
+     "R_first_year": -22.6,
+     "R_second_year": 31.0
+    }
+   }
+  },
+  "A3 trend + wider stop (L1+L2)": {
+   "all": {
+    "trades": 1816,
+    "R": 12.7,
+    "pf": 1.01,
+    "win%": 39.9,
+    "max_dd_R": 86.3,
+    "R_first_year": 10.4,
+    "R_second_year": 2.2,
+    "luck_chance": 0.4007,
+    "pairs_positive": "4/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 269,
+     "R": 22.3,
+     "pf": 1.16,
+     "win%": 44.6,
+     "max_dd_R": 19.3,
+     "R_first_year": 17.1,
+     "R_second_year": 5.2
+    },
+    "EURJPY": {
+     "trades": 281,
+     "R": -3.6,
+     "pf": 0.98,
+     "win%": 39.9,
+     "max_dd_R": 28.2,
+     "R_first_year": 11.6,
+     "R_second_year": -15.2
+    },
+    "GBPJPY": {
+     "trades": 285,
+     "R": -31.4,
+     "pf": 0.81,
+     "win%": 37.2,
+     "max_dd_R": 39.8,
+     "R_first_year": -2.1,
+     "R_second_year": -29.3
+    },
+    "EURUSD": {
+     "trades": 332,
+     "R": 10.4,
+     "pf": 1.06,
+     "win%": 40.4,
+     "max_dd_R": 17.2,
+     "R_first_year": -5.5,
+     "R_second_year": 16.0
+    },
+    "GBPUSD": {
+     "trades": 339,
+     "R": 5.7,
+     "pf": 1.03,
+     "win%": 38.1,
+     "max_dd_R": 22.3,
+     "R_first_year": 2.0,
+     "R_second_year": 3.6
+    },
+    "AUDUSD": {
+     "trades": 310,
+     "R": 9.2,
+     "pf": 1.05,
+     "win%": 40.0,
+     "max_dd_R": 17.3,
+     "R_first_year": -12.7,
+     "R_second_year": 21.9
+    }
+   }
+  },
+  "A4 + normal volatility only (L4)": {
+   "all": {
+    "trades": 4254,
+    "R": -237.9,
+    "pf": 0.92,
+    "win%": 34.0,
+    "max_dd_R": 270.2,
+    "R_first_year": -84.4,
+    "R_second_year": -153.6,
+    "luck_chance": 0.9955,
+    "pairs_positive": "0/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 632,
+     "R": -23.0,
+     "pf": 0.94,
+     "win%": 34.0,
+     "max_dd_R": 38.5,
+     "R_first_year": -6.2,
+     "R_second_year": -16.8
+    },
+    "EURJPY": {
+     "trades": 623,
+     "R": -20.7,
+     "pf": 0.95,
+     "win%": 34.8,
+     "max_dd_R": 46.0,
+     "R_first_year": 6.3,
+     "R_second_year": -27.0
+    },
+    "GBPJPY": {
+     "trades": 636,
+     "R": -85.2,
+     "pf": 0.81,
+     "win%": 32.4,
+     "max_dd_R": 102.0,
+     "R_first_year": -10.7,
+     "R_second_year": -74.5
+    },
+    "EURUSD": {
+     "trades": 794,
+     "R": -13.7,
+     "pf": 0.97,
+     "win%": 34.8,
+     "max_dd_R": 37.8,
+     "R_first_year": -3.5,
+     "R_second_year": -10.2
+    },
+    "GBPUSD": {
+     "trades": 823,
+     "R": -49.6,
+     "pf": 0.91,
+     "win%": 33.3,
+     "max_dd_R": 59.3,
+     "R_first_year": -43.6,
+     "R_second_year": -5.9
+    },
+    "AUDUSD": {
+     "trades": 746,
+     "R": -45.9,
+     "pf": 0.91,
+     "win%": 34.5,
+     "max_dd_R": 67.9,
+     "R_first_year": -26.7,
+     "R_second_year": -19.1
+    }
+   }
+  },
+  "A5 trend + wider stop + volatility": {
+   "all": {
+    "trades": 1425,
+    "R": 18.2,
+    "pf": 1.02,
+    "win%": 40.3,
+    "max_dd_R": 81.7,
+    "R_first_year": 37.1,
+    "R_second_year": -18.9,
+    "luck_chance": 0.3453,
+    "pairs_positive": "3/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 214,
+     "R": -0.4,
+     "pf": 1.0,
+     "win%": 41.1,
+     "max_dd_R": 17.7,
+     "R_first_year": 8.5,
+     "R_second_year": -8.9
+    },
+    "EURJPY": {
+     "trades": 215,
+     "R": 17.6,
+     "pf": 1.16,
+     "win%": 44.2,
+     "max_dd_R": 19.6,
+     "R_first_year": 23.6,
+     "R_second_year": -6.0
+    },
+    "GBPJPY": {
+     "trades": 221,
+     "R": -28.5,
+     "pf": 0.78,
+     "win%": 37.1,
+     "max_dd_R": 41.3,
+     "R_first_year": 5.4,
+     "R_second_year": -34.0
+    },
+    "EURUSD": {
+     "trades": 255,
+     "R": 21.4,
+     "pf": 1.16,
+     "win%": 41.6,
+     "max_dd_R": 13.4,
+     "R_first_year": 11.2,
+     "R_second_year": 10.2
+    },
+    "GBPUSD": {
+     "trades": 275,
+     "R": -12.3,
+     "pf": 0.93,
+     "win%": 36.0,
+     "max_dd_R": 21.4,
+     "R_first_year": -4.4,
+     "R_second_year": -7.9
+    },
+    "AUDUSD": {
+     "trades": 245,
+     "R": 20.3,
+     "pf": 1.16,
+     "win%": 42.4,
+     "max_dd_R": 13.3,
+     "R_first_year": -7.3,
+     "R_second_year": 27.6
+    }
+   }
+  },
+  "A6 buy only (carry side)": {
+   "all": {
+    "trades": 3146,
+    "R": -155.0,
+    "pf": 0.93,
+    "win%": 34.4,
+    "max_dd_R": 204.6,
+    "R_first_year": -38.4,
+    "R_second_year": -116.6,
+    "luck_chance": 0.978,
+    "pairs_positive": "1/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 495,
+     "R": 10.3,
+     "pf": 1.03,
+     "win%": 36.8,
+     "max_dd_R": 22.4,
+     "R_first_year": 0.2,
+     "R_second_year": 10.2
+    },
+    "EURJPY": {
+     "trades": 505,
+     "R": -16.2,
+     "pf": 0.95,
+     "win%": 34.9,
+     "max_dd_R": 49.9,
+     "R_first_year": 12.5,
+     "R_second_year": -28.7
+    },
+    "GBPJPY": {
+     "trades": 525,
+     "R": -46.0,
+     "pf": 0.87,
+     "win%": 34.7,
+     "max_dd_R": 73.4,
+     "R_first_year": 9.9,
+     "R_second_year": -55.9
+    },
+    "EURUSD": {
+     "trades": 564,
+     "R": -62.5,
+     "pf": 0.84,
+     "win%": 31.7,
+     "max_dd_R": 63.2,
+     "R_first_year": -32.7,
+     "R_second_year": -29.8
+    },
+    "GBPUSD": {
+     "trades": 556,
+     "R": -3.1,
+     "pf": 0.99,
+     "win%": 34.7,
+     "max_dd_R": 29.8,
+     "R_first_year": 2.8,
+     "R_second_year": -5.9
+    },
+    "AUDUSD": {
+     "trades": 501,
+     "R": -37.4,
+     "pf": 0.89,
+     "win%": 34.1,
+     "max_dd_R": 49.1,
+     "R_first_year": -31.0,
+     "R_second_year": -6.4
+    }
+   }
+  },
+  "B0 same rules on 4h bars (L3)": {
+   "all": {
+    "trades": 2259,
+    "R": -17.8,
+    "pf": 0.99,
+    "win%": 39.2,
+    "max_dd_R": 133.3,
+    "R_first_year": 50.9,
+    "R_second_year": -68.8,
+    "luck_chance": 0.6195,
+    "pairs_positive": "1/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 363,
+     "R": -0.2,
+     "pf": 1.0,
+     "win%": 39.4,
+     "max_dd_R": 30.4,
+     "R_first_year": 26.5,
+     "R_second_year": -26.7
+    },
+    "EURJPY": {
+     "trades": 345,
+     "R": -16.8,
+     "pf": 0.91,
+     "win%": 38.6,
+     "max_dd_R": 27.7,
+     "R_first_year": 2.2,
+     "R_second_year": -19.0
+    },
+    "GBPJPY": {
+     "trades": 346,
+     "R": -2.0,
+     "pf": 0.99,
+     "win%": 40.5,
+     "max_dd_R": 25.2,
+     "R_first_year": 9.8,
+     "R_second_year": -11.8
+    },
+    "EURUSD": {
+     "trades": 400,
+     "R": -7.6,
+     "pf": 0.97,
+     "win%": 38.2,
+     "max_dd_R": 35.5,
+     "R_first_year": 4.0,
+     "R_second_year": -11.6
+    },
+    "GBPUSD": {
+     "trades": 422,
+     "R": 9.0,
+     "pf": 1.04,
+     "win%": 38.6,
+     "max_dd_R": 29.7,
+     "R_first_year": 14.5,
+     "R_second_year": -5.5
+    },
+    "AUDUSD": {
+     "trades": 383,
+     "R": -0.1,
+     "pf": 1.0,
+     "win%": 39.9,
+     "max_dd_R": 35.4,
+     "R_first_year": -6.0,
+     "R_second_year": 5.8
+    }
+   }
+  },
+  "B1 4h + daily trend (L1+L3)": {
+   "all": {
+    "trades": 1785,
+    "R": 3.9,
+    "pf": 1.0,
+    "win%": 40.2,
+    "max_dd_R": 83.6,
+    "R_first_year": 49.4,
+    "R_second_year": -45.5,
+    "luck_chance": 0.4735,
+    "pairs_positive": "4/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 290,
+     "R": 5.4,
+     "pf": 1.04,
+     "win%": 41.0,
+     "max_dd_R": 28.1,
+     "R_first_year": 28.6,
+     "R_second_year": -23.2
+    },
+    "EURJPY": {
+     "trades": 274,
+     "R": -11.3,
+     "pf": 0.92,
+     "win%": 39.8,
+     "max_dd_R": 19.8,
+     "R_first_year": 2.9,
+     "R_second_year": -14.2
+    },
+    "GBPJPY": {
+     "trades": 282,
+     "R": -12.8,
+     "pf": 0.92,
+     "win%": 40.1,
+     "max_dd_R": 26.1,
+     "R_first_year": 1.6,
+     "R_second_year": -14.4
+    },
+    "EURUSD": {
+     "trades": 311,
+     "R": 4.0,
+     "pf": 1.02,
+     "win%": 40.2,
+     "max_dd_R": 23.8,
+     "R_first_year": 4.5,
+     "R_second_year": -0.5
+    },
+    "GBPUSD": {
+     "trades": 330,
+     "R": 4.8,
+     "pf": 1.03,
+     "win%": 38.8,
+     "max_dd_R": 23.7,
+     "R_first_year": 13.6,
+     "R_second_year": -8.9
+    },
+    "AUDUSD": {
+     "trades": 298,
+     "R": 13.8,
+     "pf": 1.09,
+     "win%": 41.3,
+     "max_dd_R": 20.6,
+     "R_first_year": -1.8,
+     "R_second_year": 15.7
+    }
+   }
+  },
+  "B2 4h + trend + wider stop (L1+L2+L3)": {
+   "all": {
+    "trades": 1067,
+    "R": -24.8,
+    "pf": 0.94,
+    "win%": 45.9,
+    "max_dd_R": 66.8,
+    "R_first_year": 8.5,
+    "R_second_year": -33.4,
+    "luck_chance": 0.7837,
+    "pairs_positive": "2/6",
+    "pass": false
+   },
+   "per_pair": {
+    "USDJPY": {
+     "trades": 173,
+     "R": -3.3,
+     "pf": 0.95,
+     "win%": 45.7,
+     "max_dd_R": 19.8,
+     "R_first_year": 10.8,
+     "R_second_year": -14.0
+    },
+    "EURJPY": {
+     "trades": 171,
+     "R": -9.5,
+     "pf": 0.86,
+     "win%": 46.8,
+     "max_dd_R": 14.3,
+     "R_first_year": 1.4,
+     "R_second_year": -10.9
+    },
+    "GBPJPY": {
+     "trades": 169,
+     "R": -11.4,
+     "pf": 0.82,
+     "win%": 45.6,
+     "max_dd_R": 15.3,
+     "R_first_year": -2.2,
+     "R_second_year": -9.2
+    },
+    "EURUSD": {
+     "trades": 182,
+     "R": 2.6,
+     "pf": 1.03,
+     "win%": 46.2,
+     "max_dd_R": 14.2,
+     "R_first_year": 5.1,
+     "R_second_year": -2.5
+    },
+    "GBPUSD": {
+     "trades": 195,
+     "R": -6.6,
+     "pf": 0.92,
+     "win%": 44.1,
+     "max_dd_R": 16.9,
+     "R_first_year": -0.9,
+     "R_second_year": -5.7
+    },
+    "AUDUSD": {
+     "trades": 177,
+     "R": 3.3,
+     "pf": 1.05,
+     "win%": 47.5,
+     "max_dd_R": 15.2,
+     "R_first_year": -5.7,
+     "R_second_year": 9.0
+    }
+   }
+  }
+ }
+}
