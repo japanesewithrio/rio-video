@@ -1,4 +1,85 @@
-{"out": "bucho_sing.wav",
- "speakers": {"Bucho": "Algenib", "Rio": "Achird"},
- "style": "Bucho is a cheerful Japanese office manager in his fifties, a little drunk, SINGING an old-fashioned enka karaoke song with exaggerated vibrato and long dramatic notes, slightly off-key, very passionate and proud of himself. This must be sung with a melody, not spoken.",
- "lines": [["Bucho", "singing slowly with heavy enka vibrato, stretching the vowels", "きんようびの よるは〜 ぶかと ふたりで〜 ああ〜 さけよ〜 あしたも がんばろう〜"]]}
+{
+ "out": "manin_densha.wav",
+ "speakers": {
+  "Rio": "Achird",
+  "Yui": "Laomedeia"
+ },
+ "style": "Two young Japanese friends, Rio (a young man) and Yui (a young woman), talking casually at natural native speed, like a modern anime. Natural, not like a teacher. Read the lines in order exactly as written, and leave a clear pause of about one second of silence between every line.",
+ "lines": [
+  [
+   "Rio",
+   "quick and punchy, asking the viewer a challenge",
+   "ドアが閉まる！なんて言う？"
+  ],
+  [
+   "Yui",
+   "suddenly noticing her stop, a little panicked",
+   "あ、ここで降りなきゃ！"
+  ],
+  [
+   "Yui",
+   "disappointed sigh, deflated",
+   "あー…閉まっちゃった…"
+  ],
+  [
+   "Rio",
+   "curious, gently teasing",
+   "なんで「降ります」って言わなかったの？"
+  ],
+  [
+   "Yui",
+   "surprised, then shy and embarrassed",
+   "え、言っていいの？恥ずかしい…"
+  ],
+  [
+   "Rio",
+   "friendly and encouraging, casual",
+   "大きい声で「すみません、降ります！」でいいんだよ。"
+  ],
+  [
+   "Yui",
+   "brave and clear, loud enough for a crowded train",
+   "すみません、降ります！"
+  ],
+  [
+   "Yui",
+   "happy and excited, a little out of breath",
+   "できた！みんな、通してくれた！"
+  ],
+  [
+   "Rio",
+   "warm smile, light",
+   "ね？簡単でしょ。"
+  ],
+  [
+   "Rio",
+   "clear model pronunciation, natural speed",
+   "すみません、降ります！"
+  ],
+  [
+   "Yui",
+   "clear model pronunciation, polite, natural speed",
+   "すみません、ちょっと通してください。"
+  ],
+  [
+   "Rio",
+   "asking the viewer, playful",
+   "エレベーターが満員！なんて言う？"
+  ],
+  [
+   "Yui",
+   "confident answer",
+   "すみません、降ります！"
+  ],
+  [
+   "Rio",
+   "cheerful outro",
+   "リアルな日本語を話したいなら、Rioをフォローしてね！"
+  ],
+  [
+   "Yui",
+   "cute and cheerful goodbye",
+   "バイバーイ！"
+  ]
+ ]
+}
