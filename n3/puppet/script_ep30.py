@@ -25,10 +25,10 @@ def _chip(y, name, col):
     return ("<g transform='translate(0 %d)'><rect x='-135' y='-36' width='270' height='72' rx='36' fill='#fff' %s/>"
             "<text x='-32' y='13' font-size='36' fill='#333' %s>%s</text><circle cx='92' cy='0' r='28' fill='%s'/>"
             "<text x='92' y='8' font-size='22' fill='#fff' %s>ON</text></g>") % (y, LN, JF, name, col, JF)
-def appliances(*items):
+def appliances(*items, x=900):
     """stack of ON chips, the newest one pops in"""
     def draw(lt, t):
-        s = "<g transform='translate(900 130)'>"
+        s = "<g transform='translate(%d 130)'>" % x
         for i, (name, col) in enumerate(items):
             k = min(1, lt / .3) if i == len(items) - 1 else 1
             s += "<g opacity='%.2f'>%s</g>" % (k, _chip(i * 86, name, col))
@@ -107,8 +107,8 @@ EP = [
     NR("Mio ဆီက ဖုန်းထပ်လာတယ်။ 📱", "rm", dict(smile=.5), sfx="ring", pose={R: "phone_ear"}),
     PH("22", M, "リオ、うちのお風呂《ふろ》がこわれちゃった。今《いま》から行《い》くね！", "Rio၊ ငါ့အိမ်က ရေချိုးခန်း ပျက်သွားလို့။ အခု လာခဲ့မယ်နော်!", dict(worry=.5, smile=.8, tilt=5)),
     PH("23", R, "え、今《いま》！？", "ဟင်၊ အခု!?", dict(SHOCK, mouth=.4)),
-    two("24", M, "おじゃましま〜す！ ドライヤー、借《か》りるね！", "ဝင်ခဲ့ပြီနော်~! Dryer ငှားဦးမယ်!", dict(eye=1.2, brow=.8, look=.7, smile=.1), dict(happy=1, smile=1, look=-.4), enter={M: (1250, .9)}, sfx="chime", svg=appliances(KT, HT)),
-    two("25", R, "あっ、待《ま》って！ ヒーターが……！", "အာ၊ နေဦး! Heater ဖွင့်ထားတယ်…!", dict(SHOCK, look=.7), dict(smile=1, shut=1, look=-.5), svg=appliances(KT, HT, DR)),
+    two("24", M, "おじゃましま〜す！ ドライヤー、借《か》りるね！", "ဝင်ခဲ့ပြီနော်~! Dryer ငှားဦးမယ်!", dict(eye=1.2, brow=.8, look=.7, smile=.1), dict(happy=1, smile=1, look=-.4), enter={M: (1250, .9)}, sfx="chime", svg=appliances(KT, HT, x=540)),
+    two("25", R, "あっ、待《ま》って！ ヒーターが……！", "အာ၊ နေဦး! Heater ဖွင့်ထားတယ်…!", dict(SHOCK, look=.7), dict(smile=1, shut=1, look=-.5), svg=appliances(KT, HT, DR, x=540)),
     two("26", M, "きゃー！ 何《なに》これ、停電《ていでん》！？", "အမလေး! ဘာဖြစ်တာလဲ၊ မီးပျက်တာလား!?", dict(smile=.5, brow=.4, look=.7), dict(SHOCK, mouth=.6, shake=1), bg="nt", dark=.45, sfx="don"),
     two("27", R, "落《お》ち着《つ》いてください。ブレーカーが落《お》ちました。", "စိတ်အေးအေးထားပါ။ Breaker ကျသွားတာပါ။", dict(shut=1, smile=1, brow=.6, tilt=-5), dict(eye=1.25, brow=.8, look=-.7, smile=.2), bg="nt", dark=.45),
     two("28", M, "すごーい！ リオ、かっこいい♡", "တော်လိုက်တာ! Rio က မိုက်တယ် ♡", dict(smile=1, blush=1, happy=1, look=.6), dict(happy=1, smile=1, blush=1, look=-.6, hearts=1), bg="nt", dark=.45, sfx="heart"),
