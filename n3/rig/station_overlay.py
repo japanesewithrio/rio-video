@@ -27,7 +27,7 @@ def title_html():
 def card_html(k):
     rows = ''.join("<div class='ri' style='opacity:%d'><div class='j'>%s</div><div class='m'>%s</div></div>" % (1 if i < k else 0, MA.ruby(j), m)
                    for i, (j, m) in enumerate(CARD[2]))
-    return MA.page("<div class='card'><h2 style='font-size:72px'>%s</h2><div class='cm'>%s</div>%s</div>" % (CARD[0], CARD[1], rows))
+    return MA.page("<div class='card'><h2 style='font-size:58px;white-space:nowrap'>%s</h2><div class='cm'>%s</div>%s</div>" % (CARD[0], CARD[1], rows))
 
 
 def main(base, tl, out):
