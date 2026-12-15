@@ -1,0 +1,149 @@
+[
+ {
+  "id": "m01",
+  "who": "senpai",
+  "jp": "リオくん、このあとラーメン行かない？",
+  "kana": "りおくん、このあとらーめんいかない？",
+  "style": "casually inviting a younger co-worker after work, friendly"
+ },
+ {
+  "id": "m02",
+  "who": "rio",
+  "jp": "はい、行きません。",
+  "kana": "はい、いきません。",
+  "style": "polite but stiff, flatly declining without realizing it"
+ },
+ {
+  "id": "m03",
+  "who": "senpai",
+  "jp": "あ…そう…",
+  "kana": "あ…そう…",
+  "style": "small, disappointed, quiet"
+ },
+ {
+  "id": "m04",
+  "who": "yui",
+  "jp": "ちがう！誘ってるの！「行く行く！」でいいよ",
+  "kana": "ちがう！さそってるの！いくいく！でいいよ",
+  "style": "urgent whisper, then helpful"
+ },
+ {
+  "id": "m05",
+  "who": "rio",
+  "jp": "行く行く！！",
+  "kana": "いくいく！！",
+  "style": "loud and eager"
+ },
+ {
+  "id": "m06",
+  "who": "rio",
+  "jp": "ユイさんも一緒に行きませんか？",
+  "kana": "ゆいさんもいっしょにいきませんか？",
+  "style": "very polite and formal"
+ },
+ {
+  "id": "m07",
+  "who": "yui",
+  "jp": "「行かない？」でいいって！…まあ、行くけど",
+  "kana": "いかない？でいいって！…まあ、いくけど",
+  "style": "exasperated, then shy and happy"
+ },
+ {
+  "id": "m08",
+  "who": "senpai",
+  "jp": "何にする？",
+  "kana": "なににする？",
+  "style": "relaxed, looking at the menu"
+ },
+ {
+  "id": "m09",
+  "who": "rio",
+  "jp": "しょうゆラーメンを注文したいと思います。",
+  "kana": "しょうゆらーめんをちゅうもんしたいとおもいます。",
+  "style": "stiff and formal like a business meeting"
+ },
+ {
+  "id": "m10",
+  "who": "yui",
+  "jp": "会議か！もっと普通でいいよ",
+  "kana": "かいぎか！もっとふつうでいいよ",
+  "style": "laughing, teasing"
+ },
+ {
+  "id": "m11",
+  "who": "rio",
+  "jp": "しょうゆにする！",
+  "kana": "しょうゆにする！",
+  "style": "bright and casual, proud"
+ },
+ {
+  "id": "m13",
+  "who": "rio",
+  "jp": "えっ、だめです！",
+  "kana": "えっ、だめです！",
+  "style": "shocked, polite protest"
+ },
+ {
+  "id": "m14",
+  "who": "yui",
+  "jp": "「だめ！」でいいよ〜",
+  "kana": "だめ！でいいよ〜",
+  "style": "chewing, playful and teasing"
+ },
+ {
+  "id": "m15",
+  "who": "rio",
+  "jp": "…だめ…",
+  "kana": "…だめ…",
+  "style": "almost crying, tiny voice"
+ },
+ {
+  "id": "m16",
+  "who": "senpai",
+  "jp": "今日はおれがおごるよ",
+  "kana": "きょうはおれがおごるよ",
+  "style": "generous and casual"
+ },
+ {
+  "id": "m17",
+  "who": "yui",
+  "jp": "払ってくれるって！「ごちそうさまです」って言って",
+  "kana": "はらってくれるって！ごちそうさまですっていって",
+  "style": "quick whisper"
+ },
+ {
+  "id": "m18",
+  "who": "rio",
+  "jp": "ごちそうさまです！！！",
+  "kana": "ごちそうさまです！！！",
+  "style": "very loud, bowing, too enthusiastic"
+ },
+ {
+  "id": "m19",
+  "who": "senpai",
+  "jp": "じゃあ、来週はリオくんのおごりで行かない？",
+  "kana": "じゃあ、らいしゅうはりおくんのおごりでいかない？",
+  "style": "smiling, playful"
+ },
+ {
+  "id": "m20",
+  "who": "rio",
+  "jp": "行く行く！！",
+  "kana": "いくいく！！",
+  "style": "eager, without thinking"
+ },
+ {
+  "id": "m21",
+  "who": "rio",
+  "jp": "…あれ？",
+  "kana": "…あれ？",
+  "style": "confused, sweating, realizing"
+ },
+ {
+  "id": "m22",
+  "who": "yui",
+  "jp": "リオ、ごちそうさまです！",
+  "kana": "りお、ごちそうさまです！",
+  "style": "sweet and mischievous"
+ }
+]

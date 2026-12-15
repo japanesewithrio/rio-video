@@ -3,13 +3,14 @@ import base64, json, os, re, sys, time, wave
 import requests
 KEY = os.environ["GEMINI_API_KEY"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
-CHAIN = os.environ.get("CHAIN", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview").split(",")
-VOICE = {"rio": "Achird", "yui": "Laomedeia", "tencho": "Umbriel"}
+CHAIN = os.environ.get("CHAIN", "gemini-3.1-flash-tts-preview,gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-2.5-flash-preview-tts").split(",")
+VOICE = {"rio": "Achird", "yui": "Laomedeia", "tencho": "Umbriel", "senpai": "Puck"}
 WHO = {"rio": "a 20-year-old Burmese man who works part-time at a Japanese convenience store",
        "yui": "a cheerful 20-year-old Japanese woman, his co-worker and friend",
-       "tencho": "a friendly Japanese store manager in his forties"}
-lines = json.load(open("s2voice/lines.json", encoding="utf-8"))
-out = "s2voice/out"; os.makedirs(out, exist_ok=True)
+       "tencho": "a friendly Japanese store manager in his forties",
+       "senpai": "a laid-back Japanese man in his mid-twenties, a senior co-worker at the store"}
+lines = json.load(open(os.environ.get("LINES", "s2voice/lines.json"), encoding="utf-8"))
+out = os.environ.get("OUT", "s2voice/out"); os.makedirs(out, exist_ok=True)
 dead = set(); report = []
 for L in lines:
     path = "%s/%s.wav" % (out, L["id"])
@@ -38,6 +39,9 @@ for L in lines:
                     print(L["id"], m, "empty", r.text[:200]); time.sleep(8); continue
                 pcm = base64.b64decode(part["data"])
                 rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
+                if pcm[:4] == b"RIFF":  # some models return a whole WAV file
+                    import io
+                    iw = wave.open(io.BytesIO(pcm)); rate = iw.getframerate(); pcm = iw.readframes(iw.getnframes())
                 dur = len(pcm) / 2 / rate
                 kana = len(re.sub(r"[^぀-ヿ一-鿿]", "", L["kana"]))
                 if not (0.07 * kana <= dur <= 0.4 * kana + 3.0):

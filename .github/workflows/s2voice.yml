@@ -19,7 +19,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           pip install --quiet requests
-          python s2voice/voice.py 2>&1 | tee s2voice/log.txt
+          export LINES=s2voice/lines3.json OUT=s2voice/out3
+          python s2voice/voice.py 2>&1 | tee s2voice/log3.txt
       - name: Save
         if: always()
         run: |
