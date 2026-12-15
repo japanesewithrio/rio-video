@@ -12,6 +12,11 @@ const glyphs = JSON.parse(fs.readFileSync(D + 'glyphs.json', 'utf8'));
 const R = new N.Renderer({ makeCanvas: (w, h) => new Canvas(w, h), Path2D, width: 1920, height: 1080, glyphs });
 R.noGirl = true;
 const frame = new Canvas(W, H), c = frame.getContext('2d');
+let POS = {};
+function rec(who, x, y) { const m = c.st.m; POS[who] = [Math.round(m[0] * x + m[2] * y + m[4]), Math.round(m[1] * x + m[3] * y + m[5])]; }
+const _dc = C.drawChar, _db = C.drawBust;
+C.drawChar = (cc, x, y, s, who, st) => { if (cc === c) rec(who, x, y - (150 + 350) * s + ((st && st.hop) || 0) * s); return _dc(cc, x, y, s, who, st); };
+C.drawBust = (cc, x, y, s, who, st) => { if (cc === c) rec(who, x, y - 350 * s); return _db(cc, x, y, s, who, st); };
 const SMALL = {}; function small(k) { if (!SMALL[k]) SMALL[k] = new Canvas(Math.ceil(W / k), Math.ceil(H / k)); return SMALL[k]; }
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, u) => a + (b - a) * u;
@@ -119,6 +124,10 @@ const two = (t, u, q, rio, milo, k = 2.2) => {
   C.drawChar(c, 1105, 950, 0.85, 'milo', MILO(t, Object.assign({ look: -0.4, gaze: -1 }, milo)));
 };
 const SHOT = {
+  recap(t, u, e, q) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = N.vgrad(c, 0, H, [[0, '#FFF6E8'], [1, '#FAE2D6']]); c.fillRect(0, 0, W, H);
+    C.drawChar(c, 400, 1880, 0.95, 'rio', RIO(t, { armR: 'wave', mood: 'happy', hop: u > 3 ? -Math.abs(Math.sin(u * 3)) * 8 : 0 }));
+    C.drawChar(c, 690, 1880, 0.92, 'milo', MILO(t, { armL: 'wave', mood: 'happy', look: -0.3 }));
+    if (e.end) fade((u - (e.dur - 0.6)) / 0.6, '#000'); },
   hook(t, u, e, q) { CAM = camAt([1000, 520, 1.25], [1040, 590, 1.75], eio(q)); bg(1, STATION); SINNER();
     C.drawChar(c, 1060, 950, 0.85, 'milo', MILO(t, { armR: 'look', mood: 'worried', look: 0.3, talk: 0 })); grade('day', t); },
   milo_phone(t, u, e, q) { CAM = camAt([1060, 520, 2.3], [1060, 470, 2.7], eio(q)); bg(3, STATION); SINNER();
@@ -196,5 +205,6 @@ function draw(t) {
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
 if (PREV) { for (const t of PREV) { draw(t); REC.emit('W ' + frame.id + ' /tmp/ok/st/p2_' + t.toFixed(2) + '.png'); } }
-else { const n = Math.round(TL.dur * FPS); for (let i = 0; i < n; i++) { draw(i / FPS); REC.emit('O ' + frame.id); if (i % 10 === 9) REC.flush(); } }
+else { const n = Math.round(TL.dur * FPS), tags = []; for (let i = 0; i < n; i++) { POS = {}; draw(i / FPS); tags.push(POS); REC.emit('O ' + frame.id); if (i % 10 === 9) REC.flush(); }
+  fs.writeFileSync(process.argv[2].replace('.json', '_tags.json'), JSON.stringify(tags)); }
 REC.flush();

@@ -15,8 +15,8 @@ PAL.milo = Object.assign({}, G, {
   blouse: '#FFFFFF', blouseS: '#E2E4EE', skirt: '#5B7FB4', skirtS: '#46679A', sock: '#FFFFFF', shoe: '#F2F2F4', frame: '#6B4A3A',
 });
 PAL.rio = Object.assign({}, PAL.rio, {
-  hair: '#1E1C24', hairS: '#141218', hairHi: '#4A4656', iris: '#4A3A34', eye: '#24202A',
-  jacket: '#C9CCD4', jacketS: '#A9ADB8', jacketHi: '#E4E6EC', pants: '#2F3A56', pantsS: '#242D44', shoe: '#F2F2F4',
+  hair: '#2A2430', hairS: '#1C1722', hairHi: '#585068', iris: '#4E6A8E', eye: '#2C2838',   // same Rio as rio-story-02 (blue hoodie)
+  jacket: '#5B8FD0', jacketS: '#4672AE', jacketHi: '#8DB6E6', pants: '#36405E', pantsS: '#283049', shoe: '#F2EEE6',
 });
 function isGirl(w) { return w === 'yui' || w === 'milo'; }
 function isBoy(w) { return w === 'rio'; }
@@ -142,12 +142,14 @@ function drawFace(c, who, st) {
   } else {
     // short side hair above the ears
     for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(sx * 62, -280); c.quadraticCurveTo(sx * 64, -248, sx * 58, -236); c.lineTo(sx * 50, -246); c.quadraticCurveTo(sx * 48, -262, sx * 46, -270); c.closePath(); c.fill(); c.stroke(); }
-    // spiky fringe
-    c.beginPath(); c.moveTo(-64, -258); c.bezierCurveTo(-70, -318, -30, -336, 2, -336); c.bezierCurveTo(36, -336, 72, -318, 64, -258);
-    const pts = [[56, -264], [46, -248], [36, -266], [24, -244], [14, -264], [2, -242], [-10, -264], [-22, -246], [-34, -266], [-46, -250], [-56, -266]];
-    for (const [px, py] of pts) c.lineTo(px + lk * 0.4, py); c.closePath(); c.fill(); c.stroke();
-    // cowlick
-    c.beginPath(); c.moveTo(-6, -334); c.quadraticCurveTo(4, -362, 22, -356); c.quadraticCurveTo(10, -350, 8, -334); c.closePath(); c.fill(); c.stroke();
+    // soft rounded fringe (same as rio-story-02)
+    const left = [-64, -256], right = [64, -256], topY = -334;
+    const valleys = [[44, -266], [24, -264], [2, -262], [-20, -264], [-42, -266], [-62, -258]], tips = [[57, -254], [34, -252], [13, -250], [-9, -250], [-31, -252], [-54, -254]];
+    c.beginPath(); c.moveTo(left[0], left[1]);
+    c.bezierCurveTo(left[0] - 6, topY + 30, -30, topY, 0, topY); c.bezierCurveTo(30, topY, right[0] + 6, topY + 30, right[0], right[1]);
+    for (let i = 0; i < tips.length; i++) { const t = tips[i], v = valleys[i];
+      c.quadraticCurveTo(t[0] + lk * 0.4 + 6, t[1] - 2, t[0] + lk * 0.4, t[1]); c.quadraticCurveTo(v[0] + lk * 0.4 + 4, v[1] + 4, v[0] + lk * 0.4, v[1]); }
+    c.closePath(); c.fill(); c.stroke();
     c.strokeStyle = pc(p, 'hairHi', sh); c.lineWidth = 5; c.beginPath(); c.arc(lk * 0.3, -262, 54, -2.5, -2.05); c.stroke(); c.beginPath(); c.arc(lk * 0.3, -262, 54, -1.7, -1.35); c.stroke();
   }
 }

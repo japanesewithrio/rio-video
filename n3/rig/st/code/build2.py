@@ -5,7 +5,7 @@ SR = 24000; FPS = 30
 GV = '/home/claude/rio-video/n3/gv/out'
 # (shot, who, wav, jp, mm, extra)   wav None = silent shot (extra['len'])
 L = [
- ('hook', None, None, '', '', {'len': 2.6, 'hook': 1}),
+ ('hook', None, None, '', '', {'len': 3.0, 'hook': 1}),
  ('milo_phone', 'milo', 'lt_01', 'もしもし、リオ？ 今《いま》どこ？', 'ဟဲလို Rio? အခု ဘယ်ရောက်နေပြီလဲ?', {}),
  ('rio_home', 'rio', 'lt_02', 'ごめん！ 今《いま》から家《いえ》を[出《で》るところ]！', 'ဆောရီး! အခု အိမ်က ထွက်တော့မလို့!', {}),
  ('milo_cu', 'milo', 'lt_03', 'えっ、まだ家《いえ》？ 電車《でんしゃ》、あと十分《じゅっぷん》だよ！', 'ဟင်! အိမ်မှာ ရှိသေးတာလား? ရထား နောက် ၁၀ မိနစ်ဆို လာပြီနော်!', {}),
@@ -16,14 +16,14 @@ L = [
  ('milo_hurry', 'milo', 'lt_07', '早《はや》く〜！ 電車《でんしゃ》、もう見《み》えてるよ！', 'မြန်မြန်~! ရထား မြင်နေရပြီနော်!', {'tail': 0.6, 'train': 1}),
  ('arrive', 'rio', 'lt_08', 'はぁ…はぁ… 電車《でんしゃ》は？', 'ဟူး… ဟူး… ရထားကော?', {'lead': 1.7, 'runIn': 1.3}),
  ('milo_point', 'milo', 'lt_09', '今《いま》、[出《で》たところ]。', 'အခုလေးတင် ထွက်သွားပြီ။', {'tail': 0.9}),
- ('rio_cu', 'rio', 'lt_10', 'うそ〜！', 'ဟာ… မဖြစ်နိုင်ဘူး~!', {'tail': 0.4}),
+ ('rio_cu', 'rio', 'lt_10', 'うそ〜！', 'ဟာ… မဖြစ်နိုင်ဘူး~!', {'tail': 0.4, 'bubble': ['!!', 820, 560, 0.1]}),
  ('two', 'milo', 'lt_11', '次《つぎ》は三十分後《さんじゅっぷんご》だよ〜。', 'နောက်တစ်စီးက မိနစ် ၃၀ နေမှ လာမယ်~', {'milo': {'mood': 'happy', 'armR': 'chin'}, 'rio': {'mood': 'worried', 'sweat': 0.5}}),
- ('rio_sad', 'rio', 'lt_12', '三十分《さんじゅっぷん》も…。', 'မိနစ် ၃၀ တောင်…', {'tail': 0.5}),
+ ('rio_sad', 'rio', 'lt_12', '三十分《さんじゅっぷん》も…。', 'မိနစ် ၃၀ တောင်…', {'tail': 0.5, 'bubble': ['😭', 800, 560, 0.6]}),
  ('two', 'rio', 'lt_13', 'じゃあ、ジュース買《か》おう！', 'ဒါဆို ဖျော်ရည် ဝယ်သောက်ကြမယ်!', {'rio': {'mood': 'happy', 'armR': 'wave', 'handR': 'peace', 'hopBeat': 1}, 'c0': [985, 560, 2.3], 'c1': [985, 588, 2.1]}),
  ('milo_cu2', 'milo', 'lt_14', 'リオのおごりね！', 'Rio ကျွေးနော်!', {'milo': {'mood': 'happy', 'armR': 'fist', 'handR': 'thumb'}}),
- ('vending', 'rio', 'lt_15', 'ボタン[押《お》してるところ]… あれ？ 出《で》てこない！', 'ခလုတ် နှိပ်နေတာ… ဟင်? မထွက်လာဘူး!', {}),
+ ('vending', 'rio', 'lt_15', 'ボタン[押《お》してるところ]… あれ？ 出《で》てこない！', 'ခလုတ် နှိပ်နေတာ… ဟင်? မထွက်လာဘူး!', {'bubble': ['!?', 300, 640, 1.6]}),
  ('milo_cu2', 'milo', 'lt_16', '…お金《かね》、入《い》れた？', '…ပိုက်ဆံ ထည့်ပြီးပြီလား?', {'milo': {'mood': 'annoyed', 'mouth': 'flat', 'look': -0.3, 'gaze': -1}}),
- ('rio_cu_shy', 'rio', 'lt_17', '…今《いま》から[入《い》れるところ]。', '…အခု ထည့်တော့မလို့။', {'tail': 0.5}),
+ ('rio_cu_shy', 'rio', 'lt_17', '…今《いま》から[入《い》れるところ]。', '…အခု ထည့်တော့မလို့။', {'tail': 0.5, 'bubble': ['💦', 820, 620, 0.3]}),
  ('two', 'milo', 'lt_18', 'もう〜、リオらしいね！', 'ကဲပါ~ Rio ဆိုတော့လည်း ဒီလိုပဲပေါ့!', {'milo': {'mood': 'happy', 'armL': 'clasp', 'armR': 'chin', 'hopBeat': 1}, 'rio': {'mood': 'worried', 'blush': 1, 'sweat': 0.4}}),
  ('two', 'rio', 'lt_19', 'はい、どうぞ！', 'ရော့၊ ယူပါ!', {'rio': {'mood': 'happy', 'armR': 'point', 'handR': 'relax'}, 'can': [1022, 712], 'c0': [985, 588, 2.1], 'c1': [985, 600, 2.3]}),
  ('milo_cu2', 'milo', 'lt_20', 'ありがとう！', 'ကျေးဇူးပဲ!', {'milo': {'mood': 'happy', 'armR': 'fist', 'handR': 'fist', 'blush': 1}, 'can': 1, 'tail': 0.5}),
@@ -31,9 +31,9 @@ L = [
  ('train', 'milo', 'lt_21', 'あっ、電車《でんしゃ》来《き》た！', 'ဟာ၊ ရထား လာပြီ!', {'lead': 1.4, 'tail': 1.2, 'arrive_sfx': 1}),
  ('rio_go', 'rio', 'lt_22', '今度《こんど》こそ乗《の》るぞ！', 'ဒီတစ်ခါတော့ စီးကို စီးရမယ်!', {}),
  ('dusk2', 'milo', 'lt_23', 'リオ、走《はし》らなくていいよ〜。', 'Rio၊ မပြေးလည်း ရပါတယ်~', {'rio': {'runMark': 1, 'mood': 'normal', 'wide': True}, 'milo': {'mood': 'happy', 'armR': 'chin'}, 'tail': 0.6}),
- ('dusk2', 'rio', 'lt_24', '', '', {'recap': 1, 'tail': 3.0, 'dim': 0.5, 'rio': {'mood': 'happy'}, 'milo': {'mood': 'happy'}}),
- ('dusk2', 'rio', 'st_12', 'リアルな日本語《にほんご》を話《はな》したいなら、リオとミロをフォローしてね！', 'Japanese အစစ်ကို ပြောချင်ရင် Rio နဲ့ Milo ကို Follow လုပ်ထားနော်!', {'outro': 1, 'tail': 0.1, 'rio': {'armR': 'wave', 'mood': 'happy'}, 'milo': {'armR': 'wave', 'mood': 'happy'}, 'c0': [960, 600, 2.2], 'c1': [960, 520, 1.6]}),
- ('dusk2', 'milo', 'st_13', 'バイバーイ！', 'တာ့တာ~!', {'outro': 1, 'lead': 0.1, 'tail': 1.6, 'end': 1, 'rio': {'armR': 'wave', 'mood': 'happy'}, 'milo': {'armR': 'wave', 'mood': 'happy', 'hopBeat': 1}, 'c0': [960, 520, 1.6], 'c1': [960, 420, 1.3]}),
+ ('recap', 'rio', 'lt_24', '', '', {'recap': 1, 'lead': 1.0, 'tail': 3.5}),
+ ('recap', 'rio', 'st_12', 'リアルな日本語《にほんご》を話《はな》したいなら、リオとミロをフォローしてね！', 'Japanese အစစ်ကို ပြောချင်ရင် Rio နဲ့ Milo ကို Follow လုပ်ထားနော်!', {'outro': 1, 'tail': 0.1, 'rio': {'armR': 'wave', 'mood': 'happy'}, 'milo': {'armR': 'wave', 'mood': 'happy'}, 'c0': [960, 600, 2.2], 'c1': [960, 520, 1.6]}),
+ ('recap', 'milo', 'st_13', 'バイバーイ！', 'တာ့တာ~!', {'outro': 1, 'lead': 0.1, 'tail': 1.6, 'end': 1, 'rio': {'armR': 'wave', 'mood': 'happy'}, 'milo': {'armR': 'wave', 'mood': 'happy', 'hopBeat': 1}, 'c0': [960, 520, 1.6], 'c1': [960, 420, 1.3]}),
 ]
 def load(name):
     p = os.path.join(GV, name + '.wav')
@@ -86,10 +86,10 @@ def main():
     arr = [e for e in ev if e['shot'] == 'arrive'][0]; clacks(mix, arr['st'] - 1.6, 18, 0.35)               # train leaves
     tr = ([e for e in ev if e['shot'] == 'train'] or [None])[0]
     if tr: clacks(mix, tr['st'] + 0.2, 20, 0.3, fade_out=False, seed=5)   # train comes in
-    TX = {'title': ['リオとミロ', '第2話', '今《いま》、出《で》たところ！'], 'hook': '"出るところ" နဲ့ "出たところ" ဘာကွာလဲ? 🤔',
-          'card': ['「〜ところ」３つ', 'မလုပ်ရသေး → လုပ်နေတုန်း → လုပ်ပြီးပြီ',
+    TX = {'title': ['リオとミロ', '第2話', '今《いま》、出《で》たところ！'], 'hook': ['"出るところ" နဲ့ "出たところ"', 'ဘာကွာလဲ သိလား? 🤔'],
+          'card': ['今日のポイント', '⏳ မလုပ်ရသေး → 🏃 လုပ်နေတုန်း → ✅ ပြီးပြီ',
                    [['家《いえ》を[出《で》るところ]', 'အိမ်က ထွက်တော့မလို့ (မထွက်ရသေး)'], ['今《いま》、[走《はし》ってるところ]', 'အခု ပြေးနေတုန်း'], ['電車《でんしゃ》は[出《で》たところ]', 'ရထား အခုလေးတင် ထွက်သွားပြီ']]],
-          'later': ['30分後《さんじゅっぷんご》…', '၃၀ မိနစ်အကြာ…']}
+          'later': ['30分後《さんじゅっぷんご》…', '၃၀ မိနစ်အကြာ…'], 'comment': ['မင်းရော အခု ဘာလုပ်နေတုန်းလဲ?', '「今、〜てるところ」 နဲ့ Comment ရေးခဲ့နော် 👇']}
     json.dump(dict({'dur': dur, 'ev': ev, 'env': env}, **TX), open('/tmp/ok/st/timeline2%s.json' % ('_run' if '--run' in sys.argv else ''), 'w'), ensure_ascii=False)
     a = np.clip(mix[:int(dur * SR)], -1, 1)
     w = wave.open('/tmp/ok/st/voice2%s.wav' % ('_run' if '--run' in sys.argv else ''), 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes()); w.close()
