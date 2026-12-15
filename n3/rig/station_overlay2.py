@@ -64,7 +64,7 @@ def main(base, tl, out):
     items.append(('comment', page("<div class='cm'><div class='a'>%s</div><div class='b'>%s</div></div>" % tuple(T['comment']))))
     for i in range(8):
         z = 1 + 0.06 * np.sin(i / 8 * 2 * np.pi)
-        items.append(('follow%d' % i, page("<div style='position:absolute;left:0;right:0;top:1265px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);background:#fe2c55;color:#fff;border-radius:60px;padding:18px 50px;font-family:Round;font-size:50px;box-shadow:0 8px 0 #b81e3d'>＋ Follow　Learn with Rio ♡</span></div>" % z)))
+        items.append(('follow%d' % i, page("<div style='position:absolute;left:0;right:0;top:1345px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);background:#fe2c55;color:#fff;border-radius:60px;padding:18px 50px;font-family:Round;font-size:50px;box-shadow:0 8px 0 #b81e3d'>＋ Follow　Learn with Rio ♡</span></div>" % z)))
     for i, e in enumerate(ev):
         if e.get('jp') and not e.get('outro'): items.append(('sub%d' % i, sub_html(e)))
         if e.get('bubble'): items.append(('bub%d' % i, page("<div style='position:absolute;left:0;top:0'><span class='bub'>%s</span></div>" % e['bubble'][0])))

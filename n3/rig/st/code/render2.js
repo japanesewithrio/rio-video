@@ -125,8 +125,8 @@ const two = (t, u, q, rio, milo, k = 2.2) => {
 };
 const SHOT = {
   recap(t, u, e, q) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = N.vgrad(c, 0, H, [[0, '#FFF6E8'], [1, '#FAE2D6']]); c.fillRect(0, 0, W, H);
-    C.drawChar(c, 400, 1880, 0.95, 'rio', RIO(t, { armR: 'wave', mood: 'happy', hop: u > 3 ? -Math.abs(Math.sin(u * 3)) * 8 : 0 }));
-    C.drawChar(c, 690, 1880, 0.92, 'milo', MILO(t, { armL: 'wave', mood: 'happy', look: -0.3 }));
+    C.drawChar(c, 410, 1890, 0.8, 'rio', RIO(t, { armR: 'wave', mood: 'happy', hop: u > 3 ? -Math.abs(Math.sin(u * 3)) * 8 : 0 }));
+    C.drawChar(c, 670, 1890, 0.78, 'milo', MILO(t, { armL: 'wave', mood: 'happy', look: -0.3 }));
     if (e.end) fade((u - (e.dur - 0.6)) / 0.6, '#000'); },
   hook(t, u, e, q) { CAM = camAt([1000, 520, 1.25], [1040, 590, 1.75], eio(q)); bg(1, STATION); SINNER();
     C.drawChar(c, 1060, 950, 0.85, 'milo', MILO(t, { armR: 'look', mood: 'worried', look: 0.3, talk: 0 })); grade('day', t); },
