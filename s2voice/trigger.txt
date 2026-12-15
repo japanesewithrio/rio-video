@@ -1,1 +1,2 @@
-story03 run 1 2026-12-15T11:16:17Z
+story03 run 2 (missing lines, pro model after today's daily run)
+CHAIN=gemini-2.5-pro-preview-tts

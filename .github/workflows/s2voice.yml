@@ -20,6 +20,8 @@ jobs:
         run: |
           pip install --quiet requests
           export LINES=s2voice/lines3.json OUT=s2voice/out3
+          C=$(sed -n 's/^CHAIN=//p' s2voice/trigger.txt); [ -n "$C" ] && export CHAIN="$C"; echo "chain: ${CHAIN:-default}"
+          [ -f s2voice/log3.txt ] && cp s2voice/log3.txt s2voice/log3_prev.txt || true
           python s2voice/voice.py 2>&1 | tee s2voice/log3.txt
       - name: Save
         if: always()
