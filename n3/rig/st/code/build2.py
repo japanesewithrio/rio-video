@@ -53,7 +53,11 @@ def clacks(mix, t0, n, g0, fade_out=True, seed=3):
         s = rng.standard_normal(L).astype(np.float32) * np.exp(-np.arange(L) / (0.012 * SR)) + np.sin(2 * np.pi * 70 * np.arange(L) / SR) * np.exp(-np.arange(L) / (0.03 * SR))
         mix[i:i + L] += s * g
 def main():
+    global L
     ph = '--placeholder' in sys.argv
+    if '--run' in sys.argv:   # preview of the running part only, with the voices we already have
+        L = [x for x in L if x[0] in ('feet', 'milo_phone2', 'rio_run', 'arrive', 'milo_point')]
+        L = [(a, b, {'lt_06': 'st_04', 'lt_08': 'st_05', 'lt_09': 'st_06'}.get(c, c), d, e, f) for a, b, c, d, e, f in L]
     ev = []; t = 0.0; voices = []
     for shot, who, wav, jp, mm, ex in L:
         if wav is None:
@@ -80,13 +84,14 @@ def main():
         a = env[k]; m = np.percentile(a[a > 0.005], 90) if (a > 0.005).any() else 1
         env[k] = np.clip(a / m, 0, 1).round(3).tolist()
     arr = [e for e in ev if e['shot'] == 'arrive'][0]; clacks(mix, arr['st'] - 1.6, 18, 0.35)               # train leaves
-    tr = [e for e in ev if e['shot'] == 'train'][0]; clacks(mix, tr['st'] + 0.2, 20, 0.3, fade_out=False, seed=5)   # train comes in
+    tr = ([e for e in ev if e['shot'] == 'train'] or [None])[0]
+    if tr: clacks(mix, tr['st'] + 0.2, 20, 0.3, fade_out=False, seed=5)   # train comes in
     TX = {'title': ['リオとミロ', '第2話', '今《いま》、出《で》たところ！'], 'hook': '"出るところ" နဲ့ "出たところ" ဘာကွာလဲ? 🤔',
           'card': ['「〜ところ」３つ', 'မလုပ်ရသေး → လုပ်နေတုန်း → လုပ်ပြီးပြီ',
                    [['家《いえ》を[出《で》るところ]', 'အိမ်က ထွက်တော့မလို့ (မထွက်ရသေး)'], ['今《いま》、[走《はし》ってるところ]', 'အခု ပြေးနေတုန်း'], ['電車《でんしゃ》は[出《で》たところ]', 'ရထား အခုလေးတင် ထွက်သွားပြီ']]],
           'later': ['30分後《さんじゅっぷんご》…', '၃၀ မိနစ်အကြာ…']}
-    json.dump(dict({'dur': dur, 'ev': ev, 'env': env}, **TX), open('/tmp/ok/st/timeline2.json', 'w'), ensure_ascii=False)
+    json.dump(dict({'dur': dur, 'ev': ev, 'env': env}, **TX), open('/tmp/ok/st/timeline2%s.json' % ('_run' if '--run' in sys.argv else ''), 'w'), ensure_ascii=False)
     a = np.clip(mix[:int(dur * SR)], -1, 1)
-    w = wave.open('/tmp/ok/st/voice2.wav', 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes()); w.close()
+    w = wave.open('/tmp/ok/st/voice2%s.wav' % ('_run' if '--run' in sys.argv else ''), 'w'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((a * 32767).astype(np.int16).tobytes()); w.close()
     print('dur', dur, 'events', len(ev))
 main()

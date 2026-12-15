@@ -83,6 +83,34 @@ function dim(a) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = 'rgba(20,20,40
 function fade(a, col) { if (a <= 0) return; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = clamp(a); c.fillStyle = col || '#000'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 function can(x, y, s) { c.save(); c.translate(x, y); c.scale(s, s); c.fillStyle = '#E8604C'; c.strokeStyle = '#2B2033'; c.lineWidth = 2.6; N.rrect(c, -11, -30, 22, 40, 4); c.fill(); c.stroke(); c.fillStyle = '#FFFFFF'; c.fillRect(-11, -16, 22, 10); c.fillStyle = '#C9CDD4'; c.fillRect(-9, -32, 18, 4); c.restore(); }
 
+
+// running street: sky (blurred scene1) + parallax layers drawn sharp in screen space; the camera tracks Rio sideways
+function street(t, gy, z, speed) { // gy = ground line on screen, z = zoom of the near layers, speed = ground px/s at z=1
+  CAM = [700 + t * 20, 560, 1.78]; bg(3, g => N.scene1(g, 3, R, 0));
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const off = t * speed;
+  // far houses
+  c.fillStyle = '#B9C8D8'; for (let i = -1; i < 6; i++) { const x = ((i * 300 - off * 0.25) % 1800 + 1800) % 1800 - 300; c.fillRect(x, gy - 330 * z * 0.6, 220, 330 * z * 0.6); N.poly(c, [x - 20, gy - 330 * z * 0.6, x + 240, gy - 330 * z * 0.6, x + 110, gy - 420 * z * 0.6]); c.fill(); }
+  // hedge
+  c.fillStyle = '#2C6E3E'; c.fillRect(0, gy - 90 * z, W, 90 * z);
+  for (let i = -2; i < 30; i++) { const x = ((i * 70 * z - off * 0.7) % (W + 300) + W + 300) % (W + 300) - 150; c.fillStyle = i % 2 ? '#3E8A4E' : '#4F9A58'; N.circ(c, x, gy - 90 * z, 56 * z); c.fill(); }
+  // lamp poles passing (mid layer)
+  for (let i = 0; i < 3; i++) { const x = ((i * 620 - off * 0.9) % 1860 + 1860) % 1860 - 300; c.fillStyle = '#5E5866'; c.fillRect(x, gy - 620 * z, 14 * z, 620 * z); c.fillStyle = '#F2EBD8'; N.rrect(c, x - 20 * z, gy - 640 * z, 54 * z, 22 * z, 8); c.fill(); }
+  // sidewalk with moving joints
+  c.fillStyle = N.vgrad(c, gy, H, [[0, '#CFC8C0'], [1, '#A89F98']]); c.fillRect(0, gy, W, H - gy);
+  c.fillStyle = '#8F877F'; c.fillRect(0, gy, W, 6);
+  c.strokeStyle = 'rgba(90,80,80,0.35)'; c.lineWidth = 3;
+  for (let i = -1; i < 12; i++) { const x = ((i * 220 * z - off) % (W + 440) + W + 440) % (W + 440) - 220; c.beginPath(); c.moveTo(x, gy); c.lineTo(x - (H - gy) * 0.5, H); c.stroke(); }
+  c.fillStyle = '#8F877F'; c.fillRect(0, gy + (H - gy) * 0.55, W, 4);
+}
+function dust(t, x, gy, s, phase, speed) { // little puffs where the feet hit the ground
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  const k0 = Math.floor(phase / Math.PI);
+  for (let k = k0; k > k0 - 4; k--) { const age = (phase - k * Math.PI) / (phase / Math.max(t, 0.01)); if (age < 0 || age > 0.5) continue;
+    const a = 0.45 * (1 - age / 0.5), px = x - age * speed * 0.9 + (k % 2 ? 20 : -10) * s;
+    for (const [dx, r] of [[0, 18], [26, 13], [-20, 11]]) { c.fillStyle = 'rgba(235,228,218,' + a + ')'; N.circ(c, px + dx * s, gy - 10 * s - age * 40 * s, r * s * (1 + age * 2)); c.fill(); } }
+}
+
 // ---------------- shots ----------------
 // each: (t, u, ev, q) ; q = u / ev.dur (0..1)
 const two = (t, u, q, rio, milo, k = 2.2) => {
@@ -104,12 +132,16 @@ const SHOT = {
   milo_cu(t, u, e, q) { CAM = [990, 560, 3.2]; bg(6, STATION);
     const z = lerp(1, 1.12, eo(clamp(u / 0.35))); c.setTransform(z, 0, 0, z, 540 * (1 - z), 1300 * (1 - z));
     C.drawBust(c, 540, 1990, 3.1, 'milo', MILO(t, Object.assign({ armR: 'ear', mood: 'worried', wide: true, sweat: 0.3 }, e.milo || {}))); grade('day', t); },
-  feet(t, u, e, q) { CAM = [960, 540, 1.6]; bg(5, ROAD(300 + u * 1500)); // low close-up of running legs
-    c.setTransform(1, 0, 0, 1, 0, 0); C.drawChar(c, 600, 1790, 7.0, 'rio', RIO(t, { pose: 'run', phase: t * 12, dir: 0.8, shadow: false })); speedLines(t, 0.6); grade('day', t); },
+  feet(t, u, e, q) { // low close-up: legs + shoes hitting the pavement
+    const gy = 1560, sp = 2600, ph = t * 12; street(t, gy, 2.2, sp);
+    c.setTransform(1, 0, 0, 1, 0, 0); C.drawChar(c, 560, gy + 150, 5.6, 'rio', RIO(t, { pose: 'run', phase: ph, dir: 0.8, lean: 0.2 }));
+    dust(t, 560, gy + 150, 2.2, ph, sp); speedLines(t, 0.35); grade('day', t); },
   milo_phone2(t, u, e, q) { CAM = camAt([1150, 640, 2.6], [1120, 600, 2.9], eio(q)); bg(4, STATION); SINNER();
     C.drawChar(c, 1060, 950, 0.85, 'milo', MILO(t, { armR: 'ear', mood: 'worried', sweat: 0.4 + u % 1, look: 0.5, gaze: 1, facing: -1 })); grade('day', t); },
-  rio_run(t, u, e, q) { CAM = [960, 540, 1.78]; bg(2, ROAD(80 + q * 1150));
-    c.setTransform(1, 0, 0, 1, 0, 0); C.drawChar(c, 520, 1960, 2.5, 'rio', RIO(t, { pose: 'run', phase: t * 11, dir: 0.8, armR: 'ear', mood: 'worried', sweat: 0.4 + (t % 1) })); speedLines(t, 0.5); grade('day', t); },
+  rio_run(t, u, e, q) { // side tracking shot (camera runs with him), whole body on the pavement
+    const gy = 1520, sp = 1500, ph = t * 11, x = 520 + Math.sin(u * 1.3) * 30; street(t, gy, 1.0, sp);
+    c.setTransform(1, 0, 0, 1, 0, 0); C.drawChar(c, x, gy + 110, 2.3, 'rio', RIO(t, { pose: 'run', phase: ph, dir: 0.8, lean: 0.2, armR: 'ear', mood: 'worried', sweat: 0.4 + (t % 1) }));
+    dust(t, x, gy + 110, 1.0, ph, sp); speedLines(t, 0.4); grade('day', t); },
   milo_hurry(t, u, e, q) { CAM = camAt([990, 560, 3.2], [1010, 560, 3.4], q); bg(6, STATION);
     c.setTransform(1, 0, 0, 1, 0, 0); C.drawBust(c, 560, 1990, 3.1, 'milo', MILO(t, { armR: 'ear', mood: 'worried', wide: true, look: 0.6, gaze: 1, sweat: 0.5 + u % 1 })); grade('day', t); },
   arrive(t, u, e, q) { const tr = e.runIn || 1.3, r = clamp(u / tr); CAM = camAt([985, 560, 1.7], [985, 588, 2.1], eio(clamp(u / (tr + 0.8)))); bg(1.5, STATION); SINNER();
