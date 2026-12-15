@@ -79,7 +79,7 @@ def stack(n, label=""):
 def otoro(lt, t):
     s = _pop(lt, 890, 260) + "<rect x='-150' y='-135' width='300' height='260' rx='20' fill='#2f3440' %s/><rect x='-130' y='-115' width='260' height='220' rx='8' fill='#fff'/>" % LN
     s += "<text x='0' y='-62' font-size='40' fill='#333' %s>一番高いの</text>" % JF + _plate(0, -6, "#f6a5b5", 1.0, "#c9a227")
-    return s + "<text x='0' y='82' font-size='56' fill='#d8362a' %s>× たくさん</text></g>" % JF
+    return s + "<text x='0' y='82' font-size='42' fill='#d8362a' %s>× たくさん</text></g>" % JF
 def cup(lt, t):
     s = _pop(lt, 890, 310) + "<path d='M -62 -60 h 124 l -12 130 h -100 z' fill='#7fae7a' %s/><ellipse cx='0' cy='-60' rx='62' ry='14' fill='#c8dc8a' %s/>" % (LN, LN)
     for i in range(3):
