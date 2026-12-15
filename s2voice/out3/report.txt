@@ -1,0 +1,21 @@
+m01 gemini-3.1-flash-tts-preview 2.68
+m02 gemini-3.8-flash-tts 1.05
+m03 gemini-3.8-flash-tts 1.22
+m04 gemini-3.8-flash-lite-tts 2.79
+m05 gemini-3.8-flash-lite-tts 0.87
+m06 gemini-3.8-flash-lite-tts 1.52
+m07 gemini-3.8-flash-lite-tts 3.08
+m08 gemini-3.8-flash-lite-tts 0.65
+m09 gemini-3.8-flash-lite-tts 2.38
+m10 gemini-3.8-flash-lite-tts 2.20
+m11 gemini-3.8-flash-lite-tts 0.79
+m13 gemini-3.8-flash-lite-tts 1.23
+m14 gemini-3.8-flash-lite-tts 1.19
+m15 gemini-2.5-flash-preview-tts 2.05
+m16 FAILED
+m17 FAILED
+m18 FAILED
+m19 FAILED
+m20 FAILED
+m21 FAILED
+m22 FAILED
