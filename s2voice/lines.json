@@ -1,0 +1,16 @@
+[
+ {"id":"l11","who":"tencho","jp":"リオくん、今週の土曜、入れる？","kana":"りおくん、こんしゅうのどよう、はいれる？","style":"casually asking a part-timer about a shift"},
+ {"id":"l12","who":"rio","jp":"はい。わたしは土曜日に働くことができます。","kana":"はい。わたしはどようびにはたらくことができます。","style":"stiff and over-formal, like reading a textbook sentence, a bit robotic"},
+ {"id":"l14","who":"yui","jp":"リオ、ロボットみたい！「大丈夫です！」でいいよ。","kana":"りお、ろぼっとみたい！だいじょうぶです！でいいよ。","style":"laughing and teasing him, then kindly helpful"},
+ {"id":"l15","who":"tencho","jp":"じゃあ、日曜日も入れる？","kana":"じゃあ、にちようびもはいれる？","style":"light and hopeful"},
+ {"id":"l17","who":"rio","jp":"いいえ、働きたくないです。","kana":"いいえ、はたらきたくないです。","style":"flat and blunt, too direct, not rude on purpose"},
+ {"id":"l19","who":"yui","jp":"ストレートすぎ！「その日はちょっと…」って言えばいいの。","kana":"すとれーとすぎ！そのひはちょっと…っていえばいいの。","style":"exasperated at first, then explaining helpfully in a low voice"},
+ {"id":"l21","who":"rio","jp":"ちょっとって、「少し」じゃないの？","kana":"ちょっとって、すこしじゃないの？","style":"confused, quietly asking"},
+ {"id":"l22","who":"yui","jp":"ここでは「ムリです」って意味！","kana":"ここでは、むりですっていみ！","style":"confident and bright"},
+ {"id":"l23","who":"rio","jp":"すみません、日曜日はちょっと…","kana":"すみません、にちようびはちょっと…","style":"polite and apologetic, trailing off at the end"},
+ {"id":"l24","who":"tencho","jp":"あ、そっか！了解！","kana":"あ、そっか！りょうかい！","style":"easygoing, not bothered at all"},
+ {"id":"l27","who":"yui","jp":"ねえ、帰りにラーメン行かない？","kana":"ねえ、かえりにらーめんいかない？","style":"bright and friendly, a little shy"},
+ {"id":"l28","who":"rio","jp":"すみません、今日はちょっと…","kana":"すみません、きょうはちょっと…","style":"automatic and polite, proud of using the new phrase"},
+ {"id":"l29","who":"yui","jp":"え…フラれた？","kana":"え…ふられた？","style":"small, surprised and a bit hurt, half joking"},
+ {"id":"l30","who":"rio","jp":"ち、違う！行く行く！","kana":"ち、ちがう！いくいく！","style":"panicking, fast, waving it off"}
+]
