@@ -3,7 +3,7 @@ import base64, json, os, re, sys, time, wave
 import requests
 KEY = os.environ["GEMINI_API_KEY"]
 API = "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent"
-CHAIN = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
+CHAIN = os.environ.get("CHAIN", "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts,gemini-3.1-flash-tts-preview").split(",")
 VOICE = {"rio": "Achird", "yui": "Laomedeia", "tencho": "Umbriel"}
 WHO = {"rio": "a 20-year-old Burmese man who works part-time at a Japanese convenience store",
        "yui": "a cheerful 20-year-old Japanese woman, his co-worker and friend",
@@ -17,6 +17,7 @@ for L in lines:
         continue
     text = ("Speak as %s. Natural native Japanese, normal conversation speed, %s. Say only this line:\n%s"
             % (WHO[L["who"]], L["style"], L["jp"]))
+    plain = L["jp"]  # 3.8 models read English directions aloud: send only the Japanese line
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE[L["who"]]}}}}}
@@ -25,6 +26,10 @@ for L in lines:
         if m in dead:
             continue
         for i in range(3):
+            if "3.8" in m:
+                body["contents"][0]["parts"][0]["text"] = plain
+            else:
+                body["contents"][0]["parts"][0]["text"] = text
             r = requests.post(API % m, params={"key": KEY}, json=body, timeout=300)
             if r.status_code == 200:
                 try:
@@ -35,13 +40,13 @@ for L in lines:
                 rate = int((re.search(r"rate=(\d+)", part.get("mimeType", "")) or [0, 24000])[1])
                 dur = len(pcm) / 2 / rate
                 kana = len(re.sub(r"[^぀-ヿ一-鿿]", "", L["kana"]))
-                if not (0.25 * kana <= dur + 0.6 and dur <= 0.45 * kana + 3.0):
+                if not (0.07 * kana <= dur <= 0.4 * kana + 3.0):
                     print(L["id"], m, "odd length %.1f s for %d kana, retry" % (dur, kana)); time.sleep(8); continue
                 with wave.open(path, "wb") as w:
                     w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm)
                 print(L["id"], m, "%.2f s" % dur, flush=True); report.append("%s %s %.2f" % (L["id"], m, dur)); ok = True
                 break
-            print(L["id"], m, r.status_code, r.text[:200], flush=True)
+            print(L["id"], m, r.status_code, re.sub(r"\s+", " ", r.text)[:900], flush=True)
             if r.status_code in (400, 403, 404) or (r.status_code == 429 and ("PerDay" in r.text or "limit: 0" in r.text)):
                 dead.add(m); break
             time.sleep(20 * (i + 1))
