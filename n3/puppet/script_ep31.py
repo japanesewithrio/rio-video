@@ -78,8 +78,8 @@ def stack(n, label=""):
     return draw
 def otoro(lt, t):
     s = _pop(lt, 890, 260) + "<rect x='-150' y='-135' width='300' height='260' rx='20' fill='#2f3440' %s/><rect x='-130' y='-115' width='260' height='220' rx='8' fill='#fff'/>" % LN
-    s += "<text x='0' y='-62' font-size='40' fill='#333' %s>大トロ</text>" % JF + _plate(0, -6, "#f6a5b5", 1.0, "#c9a227")
-    return s + "<text x='0' y='82' font-size='56' fill='#d8362a' %s>× 10皿</text></g>" % JF
+    s += "<text x='0' y='-62' font-size='40' fill='#333' %s>一番高いの</text>" % JF + _plate(0, -6, "#f6a5b5", 1.0, "#c9a227")
+    return s + "<text x='0' y='82' font-size='56' fill='#d8362a' %s>× たくさん</text></g>" % JF
 def cup(lt, t):
     s = _pop(lt, 890, 310) + "<path d='M -62 -60 h 124 l -12 130 h -100 z' fill='#7fae7a' %s/><ellipse cx='0' cy='-60' rx='62' ry='14' fill='#c8dc8a' %s/>" % (LN, LN)
     for i in range(3):
@@ -104,15 +104,15 @@ def NR(mm, bg, ex, dur=1.8, **k):      # silent beat with Burmese narration
 def two(n, who, jp, mm, r, m, prop=(), **k):    # Rio + Mio together, in person only
     return V(n, who, shot="two", jp=jp, mm=mm, bg="sh", ex={R: r, M: m}, svg=shop(*prop), **k)
 def burn(**k):
-    return RC("00", "あつ〜〜〜い！！", "ပူ ပူ ပူ!!!", dict(SHOCK, mouth=.9, shake=1, tears=1), prop=(tap,), sfx="don", zoom=(1.35, 1.05), **k)
+    return RC("00", "あちちちち！！", "ပူ ပူ ပူ!!!", dict(SHOCK, mouth=.9, shake=1, tears=1), prop=(tap,), sfx="don", zoom=(1.35, 1.05), **k)
 EP = [
     # cold open: the trouble first
     burn(),
     NR("မိနစ် ၁၀ အရင်က… Mio ဆီက ဖုန်းလာတယ်။", "st", dict(smile=.8), pose={R: "phone_ear"}, sfx="ring"),
     PH("01", M, "リオ、今日《きょう》は回転《かいてん》ずしに行《い》くんでしょ？", "Rio၊ ဒီနေ့ kaiten-zushi (လည်နေတဲ့ ဆူရှီဆိုင်) သွားမှာဆို?", dict(smile=.7, tilt=-4)),
     PH("02", M, "黒《くろ》いボタンは、お茶《ちゃ》のお湯《ゆ》だから、気《き》をつけてね。", "ခလုတ်အနက်က လက်ဖက်ရည်ဖျော်ဖို့ ရေနွေးနော်၊ သတိထား။", dict(smile=.3, brow=.8, tilt=-3)),
-    PH("03", M, "あと、今日《きょう》は、リオのおごりでいい？", "ပြီးတော့ ဒီနေ့ Rio ဒကာခံမယ်နော်?", dict(happy=.8, smile=1, tilt=6)),
-    PH("04", R, "うん、うん！ わかった！", "အင်း အင်း၊ သိပြီ!", dict(smile=1, shut=1, nod=5)),
+    PH("03", M, "あと、今日《きょう》は、リオのおごりで、いいよね？", "ပြီးတော့ ဒီနေ့ Rio ဒကာခံမယ်နော်?", dict(happy=.8, smile=1, tilt=6)),
+    PH("04", R, "うん、いいよ、いいよ！", "အင်း ရပါတယ်၊ ရပါတယ်!", dict(smile=1, shut=1, nod=5)),
     NR("(ဘာမှ နားမထောင်ခဲ့ဘူး…)", "st", dict(HAP), sfx="twinkle"),
     RC("05", "わあ！ おすしが、回《まわ》ってる！", "ဝါး! ဆူရှီတွေ လည်နေတာပဲ!", dict(eye=1.3, brow=.8, smile=1, spark=1, look=-.5), sfx="chime"),
     RC("06", "まず、手《て》を洗《あら》おう。これかな？", "အရင်ဆုံး လက်ဆေးမယ်။ ဒါလား?", dict(smile=.9, look=.7, brow=.4), prop=(tap,), post=.2),
@@ -135,13 +135,13 @@ EP = [
     ST("19", "はい。お皿《さら》の数《かず》を数《かぞ》えますね。六皿《ろくさら》です。", "ဟုတ်ကဲ့။ ပန်းကန်အရေအတွက် ရေတွက်ပါမယ်။ ၆ ချပ်ပါ။", dict(smile=.9, nod=3), prop=(stack(6, "6皿"),)),
     RC("20", "六皿《ろくさら》なら、安《やす》い！ よかった〜。", "၆ ချပ်ဆို ဈေးသက်သာတယ်! တော်ပါသေးရဲ့~", dict(smile=1, shut=1, nod=4), prop=(stack(6, "6皿"),)),
     # the twist
-    two("21", M, "おまたせ〜！ おなか、ペコペコ！", "လာပြီနော်~! ဗိုက်ဆာလိုက်တာ!", dict(eye=1.25, brow=.8, look=.7, smile=.3), dict(happy=1, smile=1, look=-.4), prop=(stack(6, "6皿"),), enter={M: (1250, .9)}, sfx="chime"),
+    two("21", M, "おまたせ〜！ もう、おなかすいた〜！", "လာပြီနော်~! ဗိုက်ဆာလှပြီ!", dict(eye=1.25, brow=.8, look=.7, smile=.3), dict(happy=1, smile=1, look=-.4), prop=(stack(6, "6皿"),), enter={M: (1250, .9)}, sfx="chime"),
     two("22", R, "えっ、ミオも来《き》たの！？", "ဟင်၊ Mio လည်း လာတာလား!?", dict(SHOCK, look=.7), dict(smile=.8, look=-.6, tilt=5)),
-    two("23", M, "今日《きょう》はリオのおごりでしょ？ 大《おお》トロ、食《た》べよう！", "ဒီနေ့ Rio ဒကာခံမှာဆို? Ootoro (ဈေးအကြီးဆုံး တူနာအဆီ) စားကြမယ်!", dict(eye=1.3, brow=1, sweat=1, smile=0, look=.7), dict(spark=1, smile=1, happy=1, look=-.5), prop=(otoro,)),
+    two("23", M, "今日《きょう》はリオのおごりでしょ？ 一番《いちばん》高《たか》いの、食《た》べよう！", "ဒီနေ့ Rio ဒကာခံမှာဆို? ဈေးအကြီးဆုံးဟာ စားကြမယ်!", dict(eye=1.3, brow=1, sweat=1, smile=0, look=.7), dict(spark=1, smile=1, happy=1, look=-.5), prop=(otoro,)),
     two("24", R, "だれが、そんなこと言《い》ったの！？", "ဘယ်သူက အဲ့လိုပြောလို့လဲ!?", dict(SHOCK, mouth=.6, shake=.8), dict(smile=.5, brow=.5, look=-.7), prop=(otoro,)),
-    two("25", M, "電話《でんわ》で「うん、うん」って言《い》ったじゃん。", "ဖုန်းထဲမှာ “အင်း အင်း” လို့ ပြောခဲ့တယ်လေ။", dict(eye=1.2, brow=.7, smile=0, sweat=1, look=.6), dict(smile=.7, brow=.9, tilt=-6, look=-.7), prop=(otoro,), sfx="don"),
+    two("25", M, "電話《でんわ》で「いいよ」って言《い》ったじゃん。", "ဖုန်းထဲမှာ “ရပါတယ်” လို့ ပြောခဲ့တယ်လေ။", dict(eye=1.2, brow=.7, smile=0, sweat=1, look=.6), dict(smile=.7, brow=.9, tilt=-6, look=-.7), prop=(otoro,), sfx="don"),
     dict(RC("26", "（心《こころ》の声《こえ》）ぜんぜん、聞《き》いてなかった……。", "(စိတ်ထဲက) လုံးဝ နားမထောင်ခဲ့ဘူး…", dict(SAD)), inner=1),
-    V("27", M, shot="mio", jp="じゃあ、大《おお》トロ十皿《じゅっさら》！ ポチッ！", mm="ဒါဆို Ootoro ၁၀ ချပ်! နှိပ်လိုက်ပြီ!", bg="sh", ex={M: dict(happy=1, smile=1, spark=1, tilt=-8)}, svg=shop(otoro), sfx="beep", post=.0),
+    V("27", M, shot="mio", jp="じゃあ、一番《いちばん》高《たか》いの、たくさん注文《ちゅうもん》！", mm="ဒါဆို ဈေးအကြီးဆုံးဟာ အများကြီး မှာလိုက်ပြီ!", bg="sh", ex={M: dict(happy=1, smile=1, spark=1, tilt=-8)}, svg=shop(otoro), sfx="beep", post=.0),
     dict(RC("28", "待《ま》って〜〜〜！！", "နေဦး~~~!!", dict(SHOCK, mouth=.9, shake=1, tears=1), prop=(otoro,), zoom=(1.35, 1.1)), gap=.1),
     NR("ခဏအကြာ… ပန်းကန်တွေ တောင်လိုပုံသွားတယ် 😇", "sh", dict(SAD), dur=2.2, sfx="fall", svg=shop(stack(12, "16皿"))),
     RC("29", "ぼくは……お茶《ちゃ》だけで、おなかいっぱいです。", "ကျွန်တော်ကတော့… ရေနွေးကြမ်းနဲ့တင် ဗိုက်ပြည့်ပါပြီ။", dict(SAD, smile=.3, tears=1), prop=(cup,), post=.6),
