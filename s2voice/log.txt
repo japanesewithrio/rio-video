@@ -1,0 +1,16 @@
+l11 gemini-3.8-flash-tts 2.02 s
+l12 gemini-3.8-flash-tts 3.15 s
+l14 gemini-3.8-flash-tts 4.40 s
+l15 gemini-3.8-flash-tts 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h55m4.218733266s.", "status": "RESOURCE_EXHAUSTED", "details": [ { "@type": "type.googleapis.com/google.rpc.Help", "links": [ { "description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits" } ] }, { "@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [ { "descript
+l15 gemini-3.8-flash-lite-tts 2.62 s
+l17 gemini-3.8-flash-lite-tts 2.19 s
+l19 gemini-3.8-flash-lite-tts 3.74 s
+l21 gemini-3.8-flash-lite-tts 2.62 s
+l22 gemini-3.8-flash-lite-tts 1.53 s
+l23 gemini-3.8-flash-lite-tts 2.30 s
+l24 gemini-3.8-flash-lite-tts 1.58 s
+l27 gemini-3.8-flash-lite-tts 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-lite-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h53m37.142253332s.", "status": "RESOURCE_EXHAUSTED", "details": [ { "@type": "type.googleapis.com/google.rpc.Help", "links": [ { "description": "Learn more about Gemini API quotas", "url": "https://aistudio.google.com/docs/rate-limits" } ] }, { "@type": "type.googleapis.com/google.rpc.QuotaFailure", "violations": [ { "de
+l27 gemini-3.1-flash-tts-preview 2.76 s
+l28 gemini-3.1-flash-tts-preview 3.60 s
+l29 gemini-3.1-flash-tts-preview 2.20 s
+l30 gemini-3.1-flash-tts-preview 1.88 s
