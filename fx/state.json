@@ -8,7 +8,7 @@
   "tp": 162.298,
   "ts": "2026-12-14T07:00:00+00:00"
  },
- "last_ts": "2026-12-15T13:00:00+00:00",
+ "last_ts": "2026-12-15T14:00:00+00:00",
  "day": "2026-12-15",
  "day_pnl": 0.0,
  "halted": false,
@@ -913,7 +913,7 @@
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-15T13:00:00+00:00",
+  "last_ts": "2026-12-15T14:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -950,7 +950,7 @@
   "last_trades": [],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.3,
+   "months": 0.4,
    "trades": 0,
    "win_rate": null,
    "profit_factor": null,
