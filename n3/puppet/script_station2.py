@@ -1,0 +1,9 @@
+"""Rio & Milo EP.2 (code-drawn, 今、出たところ): text layer over n3/rig/st/base.mp4 -> n3/puppet/out/station_ep2.mp4
+Trigger: n3/puppet/trigger.txt = "script_station2 <ts>" """
+import os, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'rig'))
+import station_overlay
+station_overlay.main(os.path.join(HERE, '..', 'rig', 'st', 'base.mp4'), os.path.join(HERE, '..', 'rig', 'st', 'timeline.json'),
+                     os.path.join(HERE, 'out', 'station_ep2.mp4'))
+sys.exit(0)
