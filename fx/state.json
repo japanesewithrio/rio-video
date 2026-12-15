@@ -8,7 +8,7 @@
   "tp": 162.298,
   "ts": "2026-12-14T07:00:00+00:00"
  },
- "last_ts": "2026-12-14T22:00:00+00:00",
+ "last_ts": "2026-12-14T23:00:00+00:00",
  "day": "2026-12-15",
  "day_pnl": 0.0,
  "halted": false,
@@ -565,7 +565,7 @@
  ],
  "daily": {
   "B": {
-   "balance": 1000.42,
+   "balance": 1000.48,
    "position": {
     "s": 1,
     "e": 160.71150671386718,
@@ -573,7 +573,7 @@
     "date": "2026-12-02",
     "units": 680.0743579270509
    },
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "trades": [],
    "since": "2026-10-07",
    "stats": {
@@ -587,7 +587,7 @@
    }
   },
   "C": {
-   "balance": 997.72,
+   "balance": 997.77,
    "position": {
     "s": 1,
     "e": 159.78149877929687,
@@ -595,7 +595,7 @@
     "date": "2026-11-16",
     "units": 592.4431027172336
    },
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "trades": [
     {
      "pair": "USD/JPY",
@@ -620,15 +620,15 @@
    }
   },
   "E": {
-   "balance": 999.59,
+   "balance": 995.19,
    "cash": 181.42817111563954,
    "vals": {
-    "SPY": 490.8975480658476,
-    "IEF": 327.26503204389843
+    "SPY": 485.42682303483645,
+    "IEF": 328.335325382172
    },
-   "last": "2026-12-11",
+   "last": "2026-12-14",
    "peak": 1000.0,
-   "dd": 0.41,
+   "dd": 4.81,
    "since": "2026-12-13",
    "first_day": "2026-12-11",
    "rebal_month": "2026-12",
@@ -648,17 +648,17 @@
   "dd": 171.5
  },
  "daily_tries": {
-  "2026-12-14": 1
+  "2026-12-15": 1
  },
  "daily_errors": [],
- "daily_as_of": "2026-12-14 09:16",
- "daily_run": "2026-12-14",
+ "daily_as_of": "2026-12-15 09:15",
+ "daily_run": "2026-12-15",
  "daily_out": {
   "B": {
    "label": "Bot B \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Breakout (20)",
-   "balance": 1000.42,
+   "balance": 1000.48,
    "stopped": null,
-   "hold_usdjpy_instead": 1020.62,
+   "hold_usdjpy_instead": 1019.67,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -670,7 +670,7 @@
    "last_trades": [],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.2,
+    "months": 2.3,
     "trades": 0,
     "win_rate": null,
     "profit_factor": null,
@@ -687,9 +687,9 @@
   },
   "C": {
    "label": "Bot C \u2013 \u1014\u1031\u1037\u1005\u1009\u103a Trend (EMA20/100)",
-   "balance": 997.72,
+   "balance": 997.77,
    "stopped": null,
-   "hold_usdjpy_instead": 1020.62,
+   "hold_usdjpy_instead": 1019.67,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -712,7 +712,7 @@
    ],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.2,
+    "months": 2.3,
     "trades": 1,
     "win_rate": 0.0,
     "profit_factor": 0.0,
@@ -729,19 +729,19 @@
   },
   "E": {
    "label": "Bot E \u2013 60/40 (US \u1005\u1010\u1031\u102c\u1037/bond) + \u101c\u103e\u102f\u1015\u103a\u101b\u103e\u102c\u1038\u1019\u103e\u102f \u1011\u102d\u1014\u103a\u1038",
-   "balance": 999.59,
+   "balance": 995.19,
    "open_position": null,
    "holdings_pct": {
-    "SPY": 49.1,
-    "IEF": 32.7
+    "SPY": 48.8,
+    "IEF": 33.0
    },
    "cash_pct": 18.2,
    "rebalances": 1,
-   "return_pct": -0.04,
+   "return_pct": -0.48,
    "scorecard": {
     "since": "2026-12-13",
-    "months": 0.0,
-    "max_drawdown": 0.41,
+    "months": 0.1,
+    "max_drawdown": 4.81,
     "checks": {
      "months_6": false,
      "profit": false,
@@ -750,7 +750,7 @@
     "ready": false
    },
    "stopped": null,
-   "hold_spy_instead": 1000.0,
+   "hold_spy_instead": 988.86,
    "rules": "hold US stocks (SPY) 60% + US 7-10y bonds (IEF) 40%, scaled so the mix moves about 10%/yr (never more than 100% invested), rebalanced at the close when a weight drifts >5 points or a new month starts; dividends counted (adjusted prices); 0.05% cost per trade; prices in USD; sells everything if $250 below the start; paper money"
   }
  },
@@ -913,7 +913,7 @@
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-14T22:00:00+00:00",
+  "last_ts": "2026-12-14T23:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
