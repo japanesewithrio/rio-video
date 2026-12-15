@@ -13,6 +13,9 @@ jobs:
       - run: pip install -q requests numpy
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u n3/gv/batch.py || true
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -u n3/gv/lines.py
       - if: always()
         run: |
