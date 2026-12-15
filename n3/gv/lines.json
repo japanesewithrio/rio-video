@@ -1,146 +1,128 @@
 [
  {
-  "out": "lt_01.wav",
+  "out": "hy_01.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: on the phone at the station, normal, a little impatient. Say only the line.",
-  "text": "もしもし、リオ？ 今どこ？"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: shivering, sudden, short and sharp, cold night air. Say only the line.",
+  "text": "寒っ！"
  },
  {
-  "out": "lt_02.wav",
+  "out": "hy_02.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: on the phone, putting on his shoes in a hurry, apologetic. Say only the line.",
-  "text": "ごめん！ 今から家を出るところ！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: noticing something, then surprised and excited, looking up at the sky. Say only the line.",
+  "text": "…あ、雪じゃん！"
  },
  {
-  "out": "lt_03.wav",
+  "out": "hy_03.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: surprised, scolding a little. Say only the line.",
-  "text": "えっ、まだ家？ 電車、あと十分だよ！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: excited and delighted, looking up. Say only the line.",
+  "text": "うそ！初雪？"
  },
  {
-  "out": "lt_04.wav",
+  "out": "hy_04.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: overconfident, light. Say only the line.",
-  "text": "大丈夫、大丈夫！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: soft, quiet, gentle, a little moved. Say only the line.",
+  "text": "きれいだね。"
  },
  {
-  "out": "lt_05.wav",
+  "out": "hy_05.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: on the phone again, impatient. Say only the line.",
-  "text": "リオ、今どこ？"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: soft agreement, then a small complaint, rubbing cold hands. Say only the line.",
+  "text": "うん…でも、手が冷たい。"
  },
  {
-  "out": "lt_06.wav",
+  "out": "hy_06.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: running hard, out of breath but cheerful. Say only the line.",
-  "text": "今、走ってるところ！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: gentle, a little teasing, caring. Say only the line.",
+  "text": "手袋、忘れたの？"
  },
  {
-  "out": "lt_07.wav",
+  "out": "hy_07.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: urgent, worried. Say only the line.",
-  "text": "早く〜！ 電車、もう見えてるよ！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: small, sheepish, embarrassed. Say only the line.",
+  "text": "…うん。"
  },
  {
-  "out": "lt_08.wav",
+  "out": "hy_08.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: just arrived, panting hard, asking. Say only the line.",
-  "text": "はぁ…はぁ…… 電車は？"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: a bit shy, trying to sound casual, offering his gloves. Say only the line.",
+  "text": "じゃあ…これ、使っていいよ。"
  },
  {
-  "out": "lt_09.wav",
+  "out": "hy_09.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: calm, deadpan, pointing. Say only the line.",
-  "text": "今、出たところ。"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: surprised, worried about him. Say only the line.",
+  "text": "え、リオは？"
  },
  {
-  "out": "lt_10.wav",
+  "out": "hy_10.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: shocked and disappointed, whining. Say only the line.",
-  "text": "うそ〜！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: acting cool and tough, confident. Say only the line.",
+  "text": "俺は大丈夫。"
  },
  {
-  "out": "lt_11.wav",
+  "out": "hy_11.wav",
+  "voice": "Achird",
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: a big loud natural sneeze. Say only the line.",
+  "text": "ハックション！"
+ },
+ {
+  "out": "hy_12.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: teasing, sing-song. Say only the line.",
-  "text": "次は三十分後だよ〜。"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: laughing and scolding him at the same time. Say only the line.",
+  "text": "全然大丈夫じゃないじゃん！"
  },
  {
-  "out": "lt_12.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: tired, sighing. Say only the line.",
-  "text": "三十分も……。"
- },
- {
-  "out": "lt_13.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: recovering quickly, cheerful idea. Say only the line.",
-  "text": "じゃあ、ジュース買おう！"
- },
- {
-  "out": "lt_14.wav",
+  "out": "hy_13.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: happy, teasing. Say only the line.",
-  "text": "リオのおごりね！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: warm, bright idea, a little shy. Say only the line.",
+  "text": "じゃあ、半分こしよう。"
  },
  {
-  "out": "lt_15.wav",
+  "out": "hy_14.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: pressing a button, then confused. Say only the line.",
-  "text": "ボタン押してるところ…… あれ？ 出てこない！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: flustered, very surprised, quiet, heart pounding. Say only the line.",
+  "text": "…え、手…？"
  },
  {
-  "out": "lt_16.wav",
+  "out": "hy_15.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: suspicious, flat. Say only the line.",
-  "text": "……お金、入れた？"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: soft, shy, sweet, a little proud. Say only the line.",
+  "text": "こうすれば、寒くないでしょ？"
  },
  {
-  "out": "lt_17.wav",
+  "out": "hy_16.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: embarrassed, small voice. Say only the line.",
-  "text": "……今から入れるところ。"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: quiet, embarrassed, very warm and happy. Say only the line.",
+  "text": "…うん。あったかい。"
  },
  {
-  "out": "lt_18.wav",
+  "out": "hy_17.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing, affectionate teasing. Say only the line.",
-  "text": "もう〜、リオらしいね！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: soft, hopeful, sweet, looking at the snow. Say only the line.",
+  "text": "来年も、一緒に見ようね。"
  },
  {
-  "out": "lt_19.wav",
+  "out": "hy_18.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: kind, handing a drink. Say only the line.",
-  "text": "はい、どうぞ！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: quiet happy yes, then a sudden loud sneeze. Say only the line.",
+  "text": "…うん。…ハックション！"
  },
  {
-  "out": "lt_20.wav",
+  "out": "hy_19.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: happy, warm. Say only the line.",
-  "text": "ありがとう！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: laughing, playfully exasperated. Say only the line.",
+  "text": "もう〜！"
  },
  {
-  "out": "lt_21.wav",
-  "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: surprised, happy, looking at the train coming. Say only the line.",
-  "text": "あっ、電車来た！"
- },
- {
-  "out": "lt_22.wav",
+  "out": "hy_20.wav",
   "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: determined, pumped up, about to run. Say only the line.",
-  "text": "今度こそ乗るぞ！"
+  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: bright and friendly, talking to the viewer. Say only the line.",
+  "text": "リアルな日本語を話したいなら、Rioをフォローしてね！"
  },
  {
-  "out": "lt_23.wav",
+  "out": "hy_21.wav",
   "voice": "Laomedeia",
-  "style": "Milo is a cheerful, playful Japanese young woman about 22; soft, lively, natural casual voice, like talking to a close friend. Speak this Japanese line naturally, at normal native speed, in this manner: laughing, gentle. Say only the line.",
-  "text": "リオ、走らなくていいよ〜。"
- },
- {
-  "out": "lt_24.wav",
-  "voice": "Achird",
-  "style": "Rio is a young Burmese man in his twenties who lives in Japan; natural, friendly, casual young male voice. Speak this Japanese line naturally, at normal native speed, in this manner: bright, clear, like a friend summing up a lesson. Say only the line.",
-  "text": "「出るところ」は、これから。「走ってるところ」は、今やってる。「出たところ」は、もう終わった！"
+  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: cheerful, waving goodbye. Say only the line.",
+  "text": "バイバーイ！"
  }
 ]
