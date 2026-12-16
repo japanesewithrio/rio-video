@@ -51,7 +51,7 @@ def bag(lt, t):
     s = _pop(lt, 890, 310) + "<path d='M -110 -60 h 220 l -18 210 h -184 z' fill='#a8d5a2' %s/><path d='M -55 -60 q 0 -100 55 -100 q 55 0 55 100' fill='none' stroke='#3b2a24' stroke-width='9'/>" % LN
     return s + "<text x='0' y='60' font-size='42' fill='#222' %s>エコバッグ</text></g>" % JF
 S_SCAN = screen(("バーコードを", "#fff3a0"), ("かざしてください", "#fff3a0"))
-S_ERR = screen(("エラーです", "#ffc7c2"), ("係員を呼んでいます", "#ffc7c2"), head="！！！", col="#d8362a")
+S_ERR = screen(("エラーです", "#ffc7c2"), ("お待ちください", "#ffc7c2"), head="！！！", col="#d8362a")
 S_FRUIT = screen(("くだもの", "#ffc7c2"), ("やさい", "#cdeec0"), ("パン", "#ffe2b0"), head="バーコードなし")
 S_50 = screen(("りんご × 50", "#ffc7c2"), ("9,000円", "#fff3a0"), head="合計", col="#d8362a")
 S_CANCEL = screen(("りんご × 50", "#eee"), ("取り消し", "#9fd0ff"), head="間違えたら")
