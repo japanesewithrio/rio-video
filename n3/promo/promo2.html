@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Round;src:url('fonts/MPLUSRounded1c-Bold.ttf'),local('Noto Sans CJK JP Bold'),local('Noto Sans CJK JP')}
+@font-face{font-family:My;src:url('fonts/NotoSansMyanmar.ttf')}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}
+*{box-sizing:border-box}
+#st{position:absolute;inset:0;overflow:hidden;font-family:My,Round,'Noto Color Emoji',sans-serif;color:#2A222C}
+.abs{position:absolute}.ctr{position:absolute;left:0;right:0;text-align:center}
+.t{font-weight:700;font-size:92px;line-height:1.4}
+.w{color:#fff}.p{color:#E8457A}.d{color:#2A222C}
+.jp{font-family:Round}
+.cmt{background:#fff;border-radius:34px;box-shadow:0 14px 34px rgba(160,40,90,.16);padding:24px 32px;width:620px}
+.cmt .n{font-family:Round;font-size:28px;color:#B4A2AC}.cmt .x{font-size:40px;line-height:1.5;margin-top:6px}
+.cmt .r{font-size:26px;color:#C9B9C1;margin-top:6px;display:flex;justify-content:space-between}
+.phone{width:640px;height:1200px;border-radius:86px;background:#211D27;padding:20px;box-shadow:0 40px 90px rgba(90,20,60,.3)}
+.scr{width:100%;height:100%;border-radius:68px;background:#FBF7F9;overflow:hidden;position:relative}
+.hdr{height:150px;background:#E8457A;color:#fff;font-family:Round;font-size:38px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px}
+.lc{position:absolute;left:36px;right:36px;background:#fff;border-radius:30px;box-shadow:0 8px 20px rgba(0,0,0,.08);padding:22px 26px}
+.tag{display:inline-block;font-family:Round;font-size:24px;color:#fff;border-radius:12px;padding:2px 12px}
+.pill{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#C2306A;border-radius:60px;padding:16px 36px;font-size:44px;margin:14px;box-shadow:0 10px 24px rgba(120,20,60,.18)}
+.ic{width:52px;height:52px;border-radius:50%;background:#E8457A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-family:Round}
+.hl{background:linear-gradient(#0000 55%,#FFE14D 55%,#FFE14D 92%,#0000 92%);background-repeat:no-repeat}
+.follow{display:inline-block;background:#fff;color:#E8457A;border-radius:70px;padding:22px 64px;font-family:Round,My;font-size:54px;box-shadow:0 12px 30px rgba(90,10,40,.25)}
+</style></head>
+<body><div id="st"></div>
+<script>
+const $ = document.getElementById('st');
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = u => 1 - Math.pow(1 - cl(u), 3);
+const eio = u => { u = cl(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = cl(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+// soft blurred gradient backgrounds that drift slowly (pink / white-blue)
+function bgPink(t) { const a = 30 + 10 * Math.sin(t * .6), b = 70 + 8 * Math.cos(t * .5);
+  return `<div class="abs" style="inset:0;background:radial-gradient(circle at ${a}% 20%,#FF9CBB 0,#0000 45%),radial-gradient(circle at ${b}% 85%,#F2617E 0,#0000 50%),linear-gradient(160deg,#F47AA0,#DE3F70)"></div>`; }
+function bgWhite(t) { const a = 20 + 10 * Math.sin(t * .5);
+  return `<div class="abs" style="inset:0;background:radial-gradient(circle at ${80 - a}% 8%,#DCE8FB 0,#0000 40%),radial-gradient(circle at ${a}% 95%,#FFD3E2 0,#0000 45%),#FBF8FA"></div>`; }
+// one line of text: blur + rise in, blur out
+function line(u, t0, t1, html, y, cls, extra) {
+  if (u < t0 || u > t1 + .25) return '';
+  const i = eo((u - t0) / .35), o = cl((u - t1) / .25), sc = .9 + .1 * i;
+  return `<div class="ctr ${cls}" style="top:${y}px;opacity:${i * (1 - o)};transform:translateY(${(1 - i) * 40 - o * 30}px) scale(${sc});filter:blur(${((1 - i) * 12 + o * 10).toFixed(1)}px);${extra || ''}">${html}</div>`;
+}
+function cursor(x, y, press) { // arrow cursor + click ripple
+  return `<svg class="abs" style="left:${x}px;top:${y}px;width:70px;height:90px;transform:scale(${1 - .12 * press});transform-origin:0 0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))" viewBox="0 0 24 30"><path d="M2 2 L2 24 L8 18 L12 27 L16 25 L12 16 L20 16 Z" fill="#fff" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/></svg>` +
+    (press > 0 ? `<div class="abs" style="left:${x - 50}px;top:${y - 50}px;width:100px;height:100px;border-radius:50%;border:5px solid rgba(255,255,255,${.9 * (1 - press)});transform:scale(${.4 + press * 1.4})"></div>` : '');
+}
+const S = [];
+// 1 hook
+S.push([0, 3.0, u => bgPink(u) + line(u, 0, 1.25, 'ဂျပန်ရောက်တာ<br>၁ နှစ် 🇯🇵', 760, 't w') +
+  line(u, 1.4, 2.8, 'ဂျပန်သူငယ်ချင်းက…', 640, 't w', 'font-size:78px') +
+  (u > 1.75 ? `<div class="abs" style="left:170px;top:900px;transform:scale(${back((u - 1.75) / .35)});transform-origin:0 100%;opacity:${1 - cl((u - 2.8) / .2)}">
+     <div class="jp" style="background:#fff;border-radius:44px 44px 44px 8px;padding:30px 44px;font-size:72px;color:#2A222C;box-shadow:0 14px 30px rgba(0,0,0,.15)">マジで？<br>それヤバくない？</div></div>` : '')]);
+// 2 confused
+S.push([3.0, 4.8, u => bgPink(u + 3) +
+  `<img src="h_rio_sweat.png" class="abs" style="left:290px;top:${520 - eo(u / .4) * 40}px;width:500px;opacity:${eo(u / .3)}">` +
+  line(u, .2, 1.6, '…ဘာပြောသွားတာလဲ 😵', 1180, 't w', 'font-size:84px')]);
+// 3 relatable comments stacking
+const CM = [['Learner', 'အမြန်ပြောရင် လုံးဝ နားမလည်ဘူး 😭'], ['Learner', 'Anime ထဲက စကားနဲ့ မတူဘူး'], ['Learner', '「ナンデスカ？」ပဲ ပြန်မေးနေရတယ်'], ['Learner', 'စာအုပ်ထဲမှာ ဒီစကားတွေ မပါဘူး']];
+S.push([4.8, 8.4, u => {
+  let h = bgWhite(u) + line(u, 0, 3.4, 'မင်းလည်း ဒီလိုပဲလား?', 230, 't p', 'font-size:76px');
+  CM.forEach(([n, x], k) => { const t0 = .35 + k * .55; if (u < t0) return; const q = eo((u - t0) / .4);
+    h += `<div class="abs" style="left:${k % 2 ? 330 : 130}px;top:${470 + k * 270}px;opacity:${q};transform:translateY(${(1 - q) * 60}px) scale(${.92 + .08 * q})">
+      <div class="cmt"><div class="n">👤 ${n} · just now</div><div class="x">${x}</div><div class="r"><span>Reply</span><span>💬　❤️</span></div></div></div>`; });
+  return h;
+}]);
+// 4 promise
+S.push([8.4, 10.4, u => bgPink(u + 8) + line(u, 0, 1.8, 'စာအုပ်ထဲမှာ မပါတဲ့', 700, 't w', 'font-size:72px') +
+  line(u, .3, 1.8, `<span style="background:#fff;color:#E8457A;border-radius:30px;padding:6px 36px">တကယ့် ဂျပန်စကား</span>`, 860, 't', 'font-size:96px')]);
+// 5 the app: phone with Learn with Rio cards, cursor taps each real phrase
+const CARDS = [['マジで？', 'တကယ်လား?', '#F28A30'], ['ヤバい！', 'အရမ်းမိုက် / အရမ်းဆိုး (နှစ်မျိုးလုံး)', '#E8457A'], ['〜じゃん！', '~ပဲဟာ / ~ဖြစ်နေတာပဲ', '#3BA776']];
+S.push([10.4, 16.4, u => {
+  const ry = -8 + 10 * eio(u / 6), z = .9 + .1 * eo(u / .6);
+  let cards = '';
+  CARDS.forEach(([j, m, col], k) => { const t0 = .8 + k * 1.6; if (u < t0) return; const q = back((u - t0) / .4), hl = eo((u - t0 - .75) / .35);
+    cards += `<div class="lc" style="top:${380 + k * 250}px;transform:scale(${q});opacity:${cl(q)}"><span class="tag" style="background:${col}">REAL</span>
+      <div class="jp" style="font-size:60px;margin-top:8px"><span class="hl" style="background-size:${hl * 100}% 100%">${j}</span></div>
+      <div style="font-size:32px;color:#6E5A78;margin-top:2px;opacity:${hl}">${m}</div></div>`; });
+  // cursor travels to the newest card and taps it
+  const k = Math.min(2, Math.max(0, Math.floor((u - .8) / 1.6))), lt = u - .8 - k * 1.6;
+  const cx = 600 + 40 * Math.sin(k), cy = 380 + k * 250 + 520 + 60, px = lt < .55 ? 900 - (900 - cx) * eio(lt / .55) : cx, py = lt < .55 ? 1500 - (1500 - cy) * eio(lt / .55) : cy;
+  const press = lt > .6 && lt < 1.1 ? (lt - .6) / .5 : 0;
+  return bgWhite(u + 10) + line(u, 0, 5.8, 'ဂျပန်လူငယ်တွေ<br><span class="p">တကယ်ပြောတဲ့ စကား</span>', 90, 't d', 'font-size:66px') +
+    `<div class="abs" style="left:220px;top:430px;perspective:1800px"><div class="phone" style="transform:rotateY(${ry}deg) rotateX(4deg) scale(${z})"><div class="scr">
+      <div class="hdr">Learn with Rio ♡</div><img src="h_rio.png" class="abs" style="left:230px;top:150px;width:150px">${cards}</div></div></div>` +
+    (u > .8 ? cursor(px, py, press) : '');
+}]);
+// 6 not just listening: say it
+S.push([16.4, 19.0, u => bgPink(u + 16) + line(u, 0, 2.4, 'နားထောင်ရုံ မဟုတ်ဘူး', 620, 't w', 'font-size:76px') +
+  line(u, .45, 2.4, 'ကိုယ်တိုင် <span style="color:#FFE14D">ပြောကြည့်</span>ရမယ် 🗣️', 780, 't w', 'font-size:80px') +
+  (u > 1.0 ? `<div class="ctr" style="top:1040px;transform:scale(${back((u - 1.0) / .4)})"><span style="display:inline-block;background:#fff;border-radius:30px;padding:22px 34px;font-family:Round;font-size:42px;color:#2A222C">YOUR TURN! <span style="color:#3A7BD5;text-decoration:underline">昨日</span>、ラーメン食べた<span style="color:#E8457A">じゃん</span></span></div>` : '')]);
+// 7 what you get
+const F = [['▶', 'နေ့တိုင်း video အသစ်'], ['🔊', 'ပုံမှန်နှုန်း ဂျပန်အသံ'], ['あ', '漢字 + ひらがな + မြန်မာ'], ['💬', 'သူငယ်ချင်းလို ပြောတဲ့ စကား'], ['⏱', '၁ မိနစ်ခွဲ လောက်ပဲ']];
+S.push([19.0, 23.2, u => bgPink(u + 19) + line(u, 0, 4.0, 'Learn with Rio မှာ', 330, 't w', 'font-size:68px') +
+  `<div class="ctr" style="top:470px">${F.map(([i, x], k) => { const t0 = .3 + k * .4; if (u < t0) return '<div style="height:118px"></div>'; const q = back((u - t0) / .35);
+    return `<div style="transform:translateX(${(1 - eo((u - t0) / .35)) * 300}px);opacity:${cl(q)}"><span class="pill"><span class="ic">${i}</span>${x}</span></div>`; }).join('')}</div>` +
+  line(u, 2.5, 4.0, 'အခမဲ့ ကြည့်လို့ရတယ် 🎉', 1180, 't', 'font-size:72px;color:#FFE14D')]);
+// 8 tagline with highlighter sweep
+S.push([23.2, 25.4, u => bgWhite(u + 23) +
+  `<div class="ctr jp" style="top:760px;font-size:88px;color:#E8457A;opacity:${eo(u / .3)}"><span class="hl" style="background-size:${eo((u - .4) / .5) * 100}% 100%">話せるようになろう！</span></div>` +
+  line(u, .6, 2.2, 'ပြောတတ်အောင် အတူတူ လေ့ကျင့်ကြမယ်', 940, 't d', 'font-size:50px') + line(u, .8, 2.2, "LET'S SPEAK", 1030, 't', 'font-size:34px;color:#B4A2AC;font-family:Round')]);
+// 9 end card: avatars, follow tap, platforms
+S.push([25.4, 30.0, u => {
+  const r = back(u / .5), m = back((u - .35) / .5), press = u > 2.0 && u < 2.5 ? (u - 2.0) / .5 : 0;
+  const cx = u < 1.9 ? 860 - 300 * eio((u - 1.2) / .7) : 560, cy = u < 1.9 ? 1600 - 330 * eio((u - 1.2) / .7) : 1270;
+  return bgPink(u + 25) + `<div class="abs" style="left:190px;top:330px;width:700px;height:700px;border-radius:50%;background:rgba(255,255,255,.22);transform:scale(${eo(u / .5)})"></div>
+    <img src="h_rio.png" class="abs" style="left:150px;top:360px;width:520px;transform:scale(${r})">
+    <img src="h_milo.png" class="abs" style="left:450px;top:380px;width:500px;transform:scale(${cl(m, 0, 2)})">
+    <div class="ctr" style="top:1050px;font-family:Round;font-size:84px;color:#fff;opacity:${eo((u - .5) / .4)}">Learn with Rio ♡</div>
+    <div class="ctr" style="top:1210px;opacity:${eo((u - .8) / .4)}"><span class="follow" style="transform:scale(${1 - .08 * Math.sin(press * Math.PI)});display:inline-block">${press > .5 || u > 2.5 ? 'Following ✓' : 'Follow လုပ်ထားနော်'}</span></div>
+    <div class="ctr" style="top:1390px;font-family:Round;font-size:38px;color:#fff;opacity:${eo((u - 2.6) / .4)}">Facebook · TikTok · YouTube</div>` + (u > 1.2 ? cursor(cx, cy, press) : '') +
+    (u > 4.3 ? `<div class="abs" style="inset:0;background:#000;opacity:${(u - 4.3) / .5}"></div>` : '');
+}]);
+window.DUR = 30.0;
+window.render = function (t) { let h = ''; for (const [a, b, f] of S) if (t >= a && t < b) h = f(t - a); if (!h) { const s = S[S.length - 1]; h = s[2](t - s[0]); } $.innerHTML = h; };
+window.SCENES = S.map(s => s[0]);
+render(0);
+</script></body></html>
