@@ -112,17 +112,5 @@
   "voice": "Laomedeia",
   "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: laughing, playfully exasperated. Say only the line.",
   "text": "もう〜！"
- },
- {
-  "out": "hy_20.wav",
-  "voice": "Achird",
-  "style": "Rio is a young man in his twenties living in Japan; natural, friendly, casual young male voice, like a modern anime. Speak this Japanese line naturally at normal native speed, in this manner: bright and friendly, talking to the viewer. Say only the line.",
-  "text": "リアルな日本語を話したいなら、Rioをフォローしてね！"
- },
- {
-  "out": "hy_21.wav",
-  "voice": "Laomedeia",
-  "style": "Yui is a cheerful young Japanese woman about 20; soft, lively, natural casual voice, like a modern anime heroine. Speak this Japanese line naturally at normal native speed, in this manner: cheerful, waving goodbye. Say only the line.",
-  "text": "バイバーイ！"
  }
 ]
