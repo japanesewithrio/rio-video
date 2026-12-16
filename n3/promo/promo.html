@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Round;src:url('fonts/MPLUSRounded1c-Bold.ttf'),local('Noto Sans CJK JP Bold'),local('Noto Sans CJK JP')}
+@font-face{font-family:My;src:url('fonts/NotoSansMyanmar.ttf')}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#fff}
+*{box-sizing:border-box}
+#st{position:absolute;inset:0;overflow:hidden;font-family:My,Round,'Noto Color Emoji',sans-serif;color:#2A222C}
+.abs{position:absolute}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.pinkbg{background:radial-gradient(circle at 30% 30%,#FF9DB8 0,#FF5C8A 45%,#F0386E 100%)}
+.card{background:#fff;border-radius:44px;box-shadow:0 18px 40px rgba(120,20,60,.25);padding:34px 40px}
+.av{width:86px;height:86px;border-radius:50%;background:#FFE3EC;display:inline-flex;align-items:center;justify-content:center;font-size:52px;vertical-align:middle}
+.who{display:inline-block;vertical-align:middle;margin-left:18px;font-family:Round;font-size:34px;color:#fff;opacity:.95}
+.cm{font-size:50px;line-height:1.55}
+.big{font-weight:700;font-size:96px;line-height:1.35;color:#FF4F80}
+.bigw{font-weight:700;font-size:92px;line-height:1.35;color:#fff}
+.jp{font-family:Round;}
+.pill{display:inline-block;background:#fff;color:#F0386E;border-radius:60px;padding:16px 40px;font-size:52px;margin:14px;box-shadow:0 10px 0 rgba(0,0,0,.12)}
+.strike{position:absolute;left:-10px;height:8px;background:#F0386E;border-radius:4px;top:52%}
+.phone{width:620px;height:1180px;border-radius:84px;background:#1D1A22;padding:22px;box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.scr{width:100%;height:100%;border-radius:64px;background:#F6F1F4;overflow:hidden;position:relative}
+.bub{position:absolute;right:30px;max-width:520px;background:#FF5C8A;color:#fff;border-radius:40px 40px 8px 40px;padding:22px 30px;font-family:Round;font-size:44px;line-height:1.35}
+.bub .h{background:#fff;color:#F0386E;border-radius:12px;padding:0 8px}
+.follow{display:inline-block;background:#FF2C55;color:#fff;border-radius:70px;padding:24px 60px;font-family:Round;font-size:56px;box-shadow:0 10px 0 #B81E3D}
+.brand{font-family:Round;font-size:40px;color:#FF4F80}
+</style></head>
+<body><div id="st"></div>
+<script>
+const $ = document.getElementById('st');
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eo = u => 1 - Math.pow(1 - cl(u), 3);
+const eio = u => { u = cl(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = cl(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+// a word that flies in from the right with motion blur, and out to the left
+function fly(t, t0, t1, html, y, cls, extra) {
+  const i = eo((t - t0) / 0.38), o = eio((t - t1) / 0.32);
+  if (t < t0 || t > t1 + 0.32) return '';
+  const x = (1 - i) * 900 - o * 1100, v = (t - t0 < 0.38 ? (1 - (t - t0) / 0.38) : 0) + (t > t1 ? (t - t1) / 0.32 : 0);
+  const sc = 0.85 + 0.15 * i;
+  return `<div class="ctr ${cls || 'big'}" style="top:${y}px;transform:translateX(${x}px) scale(${sc});filter:blur(${(v * 14).toFixed(1)}px);opacity:${cl(i * 1.5) * (1 - o)};${extra || ''}">${html}</div>`;
+}
+function pop(t, t0, html, style) { if (t < t0) return ''; const k = back((t - t0) / 0.35); return `<div class="abs" style="${style};transform:scale(${k});opacity:${cl((t - t0) / 0.15)}">${html}</div>`; }
+const S = [];  // [start, end, fn(t, u)]
+// ① hook: comment cards on a pink glow, camera slowly pushing in
+S.push([0, 4.4, (t, u) => {
+  const z = 1 + 0.08 * eio(u / 4.4), cards = [
+    [0.2, 560, '😣', 'Customer', 'N3 အောင်ထားတာတောင် ဂျပန်သူငယ်ချင်းနဲ့<br>စကားပြောရင် တောင့်နေတယ် 😭'],
+    [1.5, 1080, '🥲', 'Customer', 'ငါပြောရင် ဂျပန်တွေ ရယ်ကြတယ်…<br>ဘာလို့လဲ မသိဘူး']];
+  let h = `<div class="abs pinkbg" style="inset:0"></div><div class="abs" style="inset:0;transform:scale(${z})">`;
+  for (const [t0, y, e, n, txt] of cards) { if (u < t0) continue; const k = eo((u - t0) / 0.5);
+    h += `<div class="abs" style="left:90px;right:90px;top:${y + (1 - k) * 80}px;opacity:${k}"><span class="av">${e}</span><span class="who">${n} · just now</span>
+          <div class="card cm" style="margin-top:18px">${txt}<div style="font-size:30px;color:#B9A9B2;margin-top:10px">Reply　　　👍　👎</div></div></div>`; }
+  return h + '</div>';
+}]);
+// ② big kinetic question
+S.push([4.4, 7.4, (t, u) => `<div class="abs" style="inset:0;background:#FFF5F8"></div>
+  ${fly(u, 0.0, 2.7, 'ဂျပန်စာကို', 600)}${fly(u, 0.25, 2.7, 'စာအုပ်ထဲကအတိုင်း', 760, 'big', 'color:#2A222C')}${fly(u, 0.5, 2.7, 'ပြောနေတုန်းလား? 😅', 920)}`]);
+// ③ not wrong… but robot
+S.push([7.4, 11.6, (t, u) => `<div class="abs pinkbg" style="inset:0"></div>
+  ${fly(u, 0.0, 1.75, 'စာအုပ်ထဲက ဂျပန်စာက', 700, 'bigw')}${fly(u, 0.2, 1.75, 'မှားတာ မဟုတ်ဘူး…', 850, 'bigw')}
+  ${fly(u, 2.0, 3.9, 'ဒါပေမဲ့ သူငယ်ချင်းကြားမှာ ပြောရင်', 560, 'bigw', 'font-size:66px')}
+  ${u > 2.3 ? `<div class="ctr" style="top:700px;font-size:${220 + 30 * Math.sin(u * 9) * Math.max(0, 1 - (u - 2.3))}px;transform:rotate(${Math.sin(u * 14) * 6}deg)">🤖</div>` : ''}
+  ${fly(u, 2.6, 3.9, 'စက်ရုပ်ပြောနေသလို ဖြစ်နေမယ်', 1040, 'bigw', 'font-size:78px')}`]);
+// ④ textbook vs real: one card each
+const CMP = [
+  ['私は日本語を勉強しています', '日本語、勉強してる', 'です/ます ဖြုတ်၊ は/を လည်း ဖြုတ်ပြော'],
+  ['これは何ですか？', 'これ何？', 'တိုတိုလေးပဲ မေး'],
+  ['とてもおいしいです', 'めっちゃおいしい！', 'とても → めっちゃ'],
+  ['わかりました', 'わかった！', 'သူငယ်ချင်းဆို ဒါပဲ လုံလောက်ပြီ'],
+  ['行きません', '行かない〜', 'ငြင်းရင် ない form နဲ့'],
+];
+const CW = 3.4, C0 = 11.6;
+S.push([C0, C0 + CMP.length * CW, (t, u) => {
+  let h = `<div class="abs" style="inset:0;background:linear-gradient(#FFF5F8,#FFE6EE)"></div>
+    <div class="ctr" style="top:250px;font-size:56px;font-weight:700">📕 စာအုပ်ထဲက <span style="color:#FF4F80">vs</span> 💬 တကယ်ပြောတာ</div>`;
+  const i = Math.min(CMP.length - 1, Math.floor(u / CW)), lu = u - i * CW, [a, b, m] = CMP[i];
+  const inn = eo(lu / 0.4), out = eio((lu - (CW - 0.3)) / 0.3), x = (1 - inn) * 1000 - out * 1100, bl = (1 - inn) * 16 + out * 16;
+  const sk = eo((lu - 0.7) / 0.35), nb = back((lu - 1.05) / 0.4), mm = eo((lu - 1.6) / 0.4);
+  h += `<div class="abs" style="left:70px;right:70px;top:600px;transform:translateX(${x}px);filter:blur(${bl.toFixed(1)}px)">
+    <div class="card" style="text-align:center;padding:50px 30px">
+      <div style="font-size:40px;color:#A99AA2">📕 စာအုပ်ထဲက</div>
+      <div style="position:relative;display:inline-block;margin-top:14px" class="jp"><span style="font-size:64px;color:${sk > 0.5 ? '#B8AEB4' : '#2A222C'}">${a}</span>
+        <div class="strike" style="width:${sk * 102}%"></div></div>
+      <div style="font-size:60px;color:#E2C6D0;margin:16px 0">↓</div>
+      <div style="font-size:40px;color:#FF4F80;opacity:${cl(nb)}">💬 တကယ်ပြောတာ</div>
+      <div class="jp" style="font-size:96px;color:#F0386E;margin-top:8px;transform:scale(${nb});opacity:${cl(nb * 2)}">${b}</div>
+    </div>
+    <div class="ctr" style="position:relative;margin-top:50px;opacity:${mm};transform:translateY(${(1 - mm) * 30}px)"><span class="pill" style="font-size:46px;background:#FF5C8A;color:#fff">${m}</span></div>
+  </div>
+  <div class="ctr" style="top:1720px;font-size:36px;color:#C9A9B6">${i + 1} / ${CMP.length}</div><img src="rio_worried.png" class="abs" style="left:60px;top:1330px;width:300px;opacity:${cl(u / 0.4)}">`;
+  return h;
+}]);
+const T5 = C0 + CMP.length * CW;   // 28.6
+// ⑤ the three tips
+S.push([T5, T5 + 4.4, (t, u) => `<div class="abs pinkbg" style="inset:0"></div>
+  <div class="ctr" style="top:520px">${['です/ます ဖြုတ်', 'စကားလုံး တိုတို', 'ね・よ・じゃん ထည့်'].map((p, k) => u > 0.2 + k * 0.45 ? `<div style="transform:scale(${back((u - 0.2 - k * 0.45) / 0.35)})"><span class="pill">${p}</span></div>` : '<div style="height:116px"></div>').join('')}</div>
+  ${fly(u, 1.9, 4.1, 'ဒါဆို ဂျပန်လို ဖြစ်သွားပြီ 🔥', 1060, 'bigw', 'font-size:80px')}`]);
+// ⑥ chain the patterns: chat on a tilted phone
+const T6 = T5 + 4.4, CH = [['昨日', 'さ', '、'], ['ラーメン食べに行った', 'んだけど', '、'], ['', 'めっちゃ', 'おいしかった！'], ['また行き', 'たいな〜', '']];
+S.push([T6, T6 + 7.0, (t, u) => {
+  const ry = -18 + 10 * eio(u / 7), rx = 6 - 4 * eio(u / 7), z = 0.92 + 0.08 * eo(u / 0.8);
+  let chat = '';
+  CH.forEach(([a, p, b], k) => { const t0 = 0.7 + k * 1.15; if (u < t0) return; const q = back((u - t0) / 0.35);
+    chat += `<div class="bub" style="top:${150 + k * 190}px;transform:scale(${q});transform-origin:right bottom">${a}<span class="h">${p}</span>${b}</div>`; });
+  return `<div class="abs" style="inset:0;background:linear-gradient(#FFF5F8,#FFDCE7)"></div>
+  <div class="ctr" style="top:120px;font-size:58px;font-weight:700">Pattern တွေကို <span style="color:#FF4F80">ချိတ်ပြော</span>ကြည့် 👇</div>
+  <div class="abs" style="left:230px;top:280px;perspective:1600px"><div class="phone" style="transform:rotateY(${ry}deg) rotateX(${rx}deg) scale(${z})"><div class="scr">
+    <div style="height:110px;background:#fff;font-family:Round;font-size:38px;padding:40px 40px 0">💬 ユイ</div>${chat}</div></div></div>
+  <div class="ctr" style="top:1520px;font-size:42px;line-height:1.55;opacity:${eo((u - 5.4) / 0.5)}">မနေ့က ရာမင် သွားစားတာ၊ အရမ်းကောင်းတယ်!<br>နောက်ထပ် သွားချင်သေးတယ်~</div>`;
+}]);
+const T7 = T6 + 7.0;
+S.push([T7, T7 + 4.6, (t, u) => `<div class="abs" style="inset:0;background:#FFF5F8"></div>
+  ${fly(u, 0.0, 4.4, 'Pattern တစ်ခုချင်း ကျက်ရုံနဲ့', 560, 'big', 'font-size:74px;color:#2A222C')}${fly(u, 0.25, 4.4, 'မလုံလောက်ဘူး ကိုယ့်လူ…', 700, 'big', 'font-size:80px;color:#2A222C')}
+  ${fly(u, 1.6, 4.4, 'ချိတ်ဆက်ပြောကြည့်မှ', 940, 'big', 'font-size:90px')}${fly(u, 1.85, 4.4, 'သဘာဝကျလာမှာ 💪', 1090, 'big', 'font-size:100px')}`]);
+const T8 = T7 + 4.6;
+// ⑦ CTA
+S.push([T8, T8 + 6.4, (t, u) => {
+  const r = eo(u / 0.6), f = 1 + 0.05 * Math.sin(u * 6);
+  return `<div class="abs pinkbg" style="inset:0"></div>
+  <div class="ctr" style="top:220px;opacity:${r}"><div class="bigw" style="font-size:60px">နေ့တိုင်း pattern အသစ်နဲ့</div><div class="bigw" style="font-size:60px">အမှန်တကယ် ပြောတဲ့ ဂျပန်စာ 👇</div></div>
+  <img src="rio_wave.png" class="abs" style="left:${120 + (1 - r) * -300}px;top:${560}px;width:440px;transform:translateY(${-Math.abs(Math.sin(u * 3)) * 16}px)">
+  <img src="milo_wave.png" class="abs" style="left:${540 + (1 - r) * 300}px;top:${570}px;width:420px">
+  ${pop(u, 0.9, `<div class="card" style="padding:26px 50px"><span class="brand" style="font-size:64px">Learn with Rio ♡</span></div>`, 'left:0;right:0;top:1330px;text-align:center;display:flex;justify-content:center')}
+  ${u > 1.6 ? `<div class="ctr" style="top:1500px"><span class="follow" style="transform:scale(${f});display:inline-block">＋ Follow</span></div>` : ''}
+  <div class="ctr" style="top:1680px;font-size:40px;color:#fff;line-height:1.5;opacity:${eo((u - 2.4) / 0.5)}">💬 မင်းရော စာအုပ်ထဲကအတိုင်း ပြောမိတဲ့<br>စကားလုံး ဘာရှိလဲ? Comment မှာ ပြောခဲ့!</div>`;
+}]);
+window.DUR = T8 + 6.4;
+window.render = function (t) {
+  let h = '';
+  for (const [a, b, f] of S) if (t >= a && t < b) h = f(t, t - a);
+  if (!h) h = S[S.length - 1][2](t, t - S[S.length - 1][0]);
+  $.innerHTML = h;
+};
+window.SCENES = S.map(s => s[0]);
+render(0);
+</script></body></html>
