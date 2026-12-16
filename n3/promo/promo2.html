@@ -92,9 +92,9 @@ S.push([16.4, 19.0, u => bgPink(u + 16) + line(u, 0, 2.4, 'နားထောင
 // 7 what you get
 const F = [['▶', 'နေ့တိုင်း video အသစ်'], ['🔊', 'ပုံမှန်နှုန်း ဂျပန်အသံ'], ['あ', '漢字 + ひらがな + မြန်မာ'], ['💬', 'သူငယ်ချင်းလို ပြောတဲ့ စကား'], ['⏱', '၁ မိနစ်ခွဲ လောက်ပဲ']];
 S.push([19.0, 23.2, u => bgPink(u + 19) + line(u, 0, 4.0, 'Learn with Rio မှာ', 330, 't w', 'font-size:68px') +
-  `<div class="ctr" style="top:470px">${F.map(([i, x], k) => { const t0 = .3 + k * .4; if (u < t0) return '<div style="height:118px"></div>'; const q = back((u - t0) / .35);
+  `<div class="ctr" style="top:440px">${F.map(([i, x], k) => { const t0 = .3 + k * .4; if (u < t0) return '<div style="height:118px"></div>'; const q = back((u - t0) / .35);
     return `<div style="transform:translateX(${(1 - eo((u - t0) / .35)) * 300}px);opacity:${cl(q)}"><span class="pill"><span class="ic">${i}</span>${x}</span></div>`; }).join('')}</div>` +
-  line(u, 2.5, 4.0, 'အခမဲ့ ကြည့်လို့ရတယ် 🎉', 1180, 't', 'font-size:72px;color:#FFE14D')]);
+  line(u, 2.5, 4.0, 'အခမဲ့ ကြည့်လို့ရတယ် 🎉', 1330, 't', 'font-size:72px;color:#FFE14D')]);
 // 8 tagline with highlighter sweep
 S.push([23.2, 25.4, u => bgWhite(u + 23) +
   `<div class="ctr jp" style="top:760px;font-size:88px;color:#E8457A;opacity:${eo(u / .3)}"><span class="hl" style="background-size:${eo((u - .4) / .5) * 100}% 100%">話せるようになろう！</span></div>` +
