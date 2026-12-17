@@ -1,13 +1,13 @@
 {
- "time_jst": "2026-12-17 09:54",
- "price": 162.009,
- "change_24h": 0.226,
+ "time_jst": "2026-12-17 10:16",
+ "price": 162.082,
+ "change_24h": 0.359,
  "high_24h": 162.264,
  "low_24h": 161.677,
- "week_change": 0.96,
+ "week_change": 1.033,
  "trend": "up",
- "rsi": 48.5,
- "atr": 0.142,
+ "rsi": 52.6,
+ "atr": 0.146,
  "paper": {
   "balance": 909.0,
   "start": 1000.0,
@@ -179,7 +179,7 @@
  "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice.",
  "ai_team": {
   "label": "Bot D – AI Research Team (Gemini ၄ ကောင်, auto)",
-  "balance": 1000.24,
+  "balance": 1000.36,
   "stopped": null,
   "open_position": {
    "pair": "USD/JPY",
