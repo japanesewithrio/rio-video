@@ -32,8 +32,10 @@ srv.listen(0, '127.0.0.1', async () => {
   try {
     const f = prof + '/DevToolsActivePort'; while (!fs.existsSync(f)) await new Promise(r => setTimeout(r, 200)); await new Promise(r => setTimeout(r, 2000));
     const t = (await (await fetch(`http://127.0.0.1:${fs.readFileSync(f, 'utf8').split('\n')[0]}/json`)).json()).find(t => t.type === 'page' && t.url.startsWith('http://127'));
-    const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-    let id = 0; const ev = e => new Promise(r => { const k = ++id; ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id === k) r(d); }; ws.send(JSON.stringify({ id: k, method: 'Runtime.evaluate', params: { expression: e, awaitPromise: true, returnByValue: true } })); });
+    const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r); ws.addEventListener('message', m => { const d = JSON.parse(m.data); if (d.method === 'Runtime.exceptionThrown') console.error('PAGE ERROR', JSON.stringify(d.params.exceptionDetails).slice(0, 600)); });
+    let id = 0; const ev = e => new Promise(r => { const k = ++id; const h = m => { const d = JSON.parse(m.data); if (d.id === k) { ws.removeEventListener('message', h); r(d); } }; ws.addEventListener('message', h); ws.send(JSON.stringify({ id: k, method: 'Runtime.evaluate', params: { expression: e, awaitPromise: true, returnByValue: true } })); });
+    ws.send(JSON.stringify({ id: 900, method: 'Runtime.enable' }));
+    for (let i = 0; i < 240; i++) { const r = await ev('typeof make'); if (r.result?.result?.value === 'function') break; if (i === 239) { const e = await ev('document.readyState+" "+document.title+" "+(document.body?document.body.innerHTML.length:0)'); console.log('page never defined make()', JSON.stringify(e).slice(0, 400)); end(1); } await new Promise(q => setTimeout(q, 500)); }
     const pre = await ev(`(async()=>{if(${!!fontCss})await Promise.all(['700 40px "Myanmar Text"','700 40px "Yu Gothic"','400 40px "Myanmar Text"'].map(s=>document.fonts.load(s)));
       const s=await VideoEncoder.isConfigSupported({codec:'avc1.64002a',width:1080,height:1920,bitrate:8e6,framerate:60});return {avc:s.supported,ua:navigator.userAgent,fonts:[...document.fonts].map(f=>f.family+':'+f.status)}})()`);
     console.error('pre', JSON.stringify(pre.result.result.value || pre));
