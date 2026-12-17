@@ -1,36 +1,39 @@
 {
- "time_jst": "2026-12-17 21:16",
- "price": 161.875,
- "change_24h": -0.119,
+ "time_jst": "2026-12-17 22:17",
+ "price": 161.222,
+ "change_24h": -0.84,
  "high_24h": 162.264,
- "low_24h": 161.818,
- "week_change": 0.68,
- "trend": "up",
- "rsi": 37.2,
- "atr": 0.112,
+ "low_24h": 161.04,
+ "week_change": 0.012,
+ "trend": "down",
+ "rsi": 24.1,
+ "atr": 0.183,
  "paper": {
-  "balance": 909.0,
+  "balance": 898.96,
   "start": 1000.0,
-  "day_pnl": 0.0,
+  "day_pnl": -10.04,
   "halted_today": false,
-  "open_position": {
-   "side": "buy",
-   "entry": 161.658,
-   "units": 5053,
-   "stop": 161.339,
-   "tp": 162.298,
-   "ts": "2026-12-14T07:00:00+00:00"
-  },
-  "trades_24h": [],
-  "total_trades": 61,
-  "win_rate": 32.8,
+  "open_position": null,
+  "trades_24h": [
+   {
+    "side": "buy",
+    "entry": 161.658,
+    "exit": 161.338,
+    "open": "2026-12-14T07:00:00+00:00",
+    "close": "2026-12-17T12:00:00+00:00",
+    "pnl": -10.04,
+    "why": "stop"
+   }
+  ],
+  "total_trades": 62,
+  "win_rate": 32.3,
   "scorecard": {
    "since": "2026-12-12",
    "months": 0.2,
-   "trades": 0,
-   "win_rate": null,
-   "profit_factor": null,
-   "max_drawdown": 0.0,
+   "trades": 1,
+   "win_rate": 0.0,
+   "profit_factor": 0.0,
+   "max_drawdown": 10.04,
    "checks": {
     "months_6": false,
     "trades_30": false,
@@ -42,9 +45,9 @@
   "scorecard_all_time": {
    "since": "2026-09-28",
    "months": 2.6,
-   "trades": 61,
-   "win_rate": 32.8,
-   "profit_factor": 0.77,
+   "trades": 62,
+   "win_rate": 32.3,
+   "profit_factor": 0.75,
    "max_drawdown": 171.5,
    "checks": {
     "months_6": false,
@@ -58,17 +61,17 @@
   "role": "Bot A v2 (A3 rules since 2026-12-12): old rules lost on all 6 pairs in a 2-year test (fx/research4.json); the fixed rules cut that loss to about break-even there. Kept as a paper experiment: does the fix hold live?",
   "since_rules_v2": {
    "since": "2026-12-12T03:16",
-   "trades": 0,
-   "pnl": 0,
-   "win_rate": null,
-   "profit_factor": null
+   "trades": 1,
+   "pnl": -10.04,
+   "win_rate": 0.0,
+   "profit_factor": 0.0
   },
   "stopped": null,
   "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
   "backtest_30d": {
-   "trades": 10,
-   "pnl": 40.21,
-   "win_rate": 60.0
+   "trades": 11,
+   "pnl": 30.17,
+   "win_rate": 54.5
   },
   "rules": "EMA20/EMA50 trend + RSI, ONLY in the direction of the daily trend (daily close vs 50-day EMA), stop 3xATR, target 2R (6xATR), $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
   "backtest_2y": "old rules: about break-even over ~2.7 years on USD/JPY and lost on 6/6 pairs over 2 years; A3 rules: +12.7R on 6 pairs over 2 years, profit factor 1.01 - still no proven edge (fx/research4.json)"
