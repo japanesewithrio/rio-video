@@ -20,6 +20,7 @@ jobs:
           node-version: 22
       - name: Fonts
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           G=https://raw.githubusercontent.com/google/fonts/b5efa9c32e8f9b63005f5cdb1ad5527a77d2cd04/ofl
           mkdir -p motion/kit/fonts
           curl -fsSL -o motion/kit/fonts/NotoSansMyanmar.ttf "$G/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf"
