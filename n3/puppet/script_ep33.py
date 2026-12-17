@@ -59,6 +59,8 @@ def plug(lt, t):
     s = _pop(lt, 890, 300) + "<rect x='-160' y='-190' width='150' height='210' rx='20' fill='#e9ecf2' %s/><circle cx='-110' cy='-90' r='14' fill='#3b2a24'/><circle cx='-60' cy='-90' r='14' fill='#3b2a24'/>" % LN
     s += "<path d='M 150 190 C 150 40 -20 210 -10 90' fill='none' stroke='#3b2a24' stroke-width='14' stroke-linecap='round'/><rect x='-55' y='10' width='95' height='85' rx='18' fill='#f2b233' %s/><path d='M -30 10 V -38 M 15 10 V -38' stroke='#3b2a24' stroke-width='13' stroke-linecap='round'/>" % LN
     return s + "<text x='40' y='-115' font-size='100' fill='#d8362a' stroke='#fff' stroke-width='10' paint-order='stroke' %s>！</text></g>" % JF
+def plug2(lt, t):     # two-shot: between Rio and Mio
+    return "<g transform='translate(540 250) scale(.52) translate(-890 -300)'>" + plug(lt, t) + "</g>"
 def heater(lt, t):
     s = _pop(lt, 890, 300) + "<rect x='-140' y='-170' width='280' height='330' rx='30' fill='#b9c4d0' %s/><rect x='-105' y='-125' width='210' height='200' rx='18' fill='#4a4e5c' %s/>" % (LN, LN)
     s += "<text x='0' y='20' font-size='130' fill='#8fd3ff' %s>❄</text>" % JF
@@ -111,8 +113,8 @@ EP = [
     # the twist
     two("19", M, "おかえり〜。リオ、ヒーター、直《なお》しておいたよ。", "ပြန်လာပြီလား~။ Rio၊ heater ပြင်ထားပေးပြီနော်။", dict(smile=1, look=.6), dict(happy=1, smile=1, look=-.6), sfx="chime"),
     two("20", R, "ほんとに！？ どこが壊《こわ》れてたの？", "တကယ်!? ဘယ်နေရာ ပျက်နေတာလဲ?", dict(eye=1.2, brow=.8, smile=.6, look=.6), dict(smile=.7, look=-.6, tilt=4)),
-    two("21", M, "コンセントが、抜《ぬ》けてた。", "Plug က ပြုတ်နေတာ။", dict(smile=.4, look=.6), dict(eye=.9, brow=.3, smile=.2, look=-.7, tilt=-5), svg=plug, sfx="don"),
-    two("22", R, "……それだけ？", "…ဒါပဲလား?", dict(SHOCK, mouth=.4), dict(smile=.6, look=-.7), svg=plug),
+    two("21", M, "コンセントが、抜《ぬ》けてた。", "Plug က ပြုတ်နေတာ။", dict(smile=.4, look=.6), dict(eye=.9, brow=.3, smile=.2, look=-.7, tilt=-5), svg=plug2, sfx="don"),
+    two("22", R, "……それだけ？", "…ဒါပဲလား?", dict(SHOCK, mouth=.4), dict(smile=.6, look=-.7), svg=plug2),
     two("23", M, "それだけ。これで、もう銭湯《せんとう》に行《い》かなくていいね。", "ဒါပဲ။ ဒါဆို sento သွားစရာ မလိုတော့ဘူးနော်။", dict(smile=.2, look=.6), dict(happy=1, smile=1, look=-.6, tilt=5)),
     dict(RC("24", "（心《こころ》の声《こえ》）……コーヒー牛乳《ぎゅうにゅう》……。", "(စိတ်ထဲက) …coffee milk လေး…", dict(SAD)), inner=1, bg="rm", sfx="fall"),
     NR("နောက်တစ်နေ့ ညမှာ…", "rm", dict(smile=.3), dur=1.5),
