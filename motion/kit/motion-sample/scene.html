@@ -1,0 +1,108 @@
+<!doctype html><meta charset=utf-8><canvas id=c width=1080 height=1920></canvas><script>
+const W=1080,H=1920,DUR=12.5,c=document.getElementById('c'),x=c.getContext('2d');
+const MM='"Myanmar Text"',JP='"Yu Gothic","Noto Sans JP"',F=(s,f,w=700)=>`${w} ${s}px ${f}, sans-serif`;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),P=(t,s,d)=>cl((t-s)/d),out=p=>1-(1-p)**3,back=p=>1+2.7*(p-1)**3+1.7*(p-1)**2;
+// Burmese syllables: a consonant starts a new one unless it is killed (asat) or stacked
+const syl=s=>s.split(/(?<!္)(?=[က-အ](?![့]?[်္]))|(?<=\s)/u).filter(Boolean);
+const boxes=[];
+// one list drives both the hook text and its sounds, so they cannot drift apart
+const HOOK=[['ဂျပန်စာ ကျက်တိုင်း',820,92,'white',.3,.17,'tick'],['မေ့နေလား?',1010,140,'pink',1.35,.2,'pop'],['ဒီလိုလေး ကြည့်လိုက်',1180,56,'soft',2.2,.13,'tick']];
+function words(t,str,cx,y,size,font,start,gap,style,hold){
+  x.font=F(size,font);const w=x.measureText(str).width;let x0=cx-w/2,pre='';
+  if(Math.abs(t-hold)<.03)boxes.push([str,Math.round(x0),Math.round(x0+w),y,size]);
+  const parts=/[က-အ]/.test(str)?syl(str):[...str];
+  parts.forEach((s,i)=>{const p=P(t,start+i*gap,.38),px=x0+x.measureText(pre).width;pre+=s;if(p<=0)return;
+    const e=back(p);x.save();x.globalAlpha*=cl(p*8);x.translate(px,y+(1-e)*45);
+    if(style==='pink'){x.shadowColor='#ff2fd0';x.shadowBlur=38;const g=x.createLinearGradient(0,-size,0,size*.3);g.addColorStop(0,'#ffd3f5');g.addColorStop(1,'#ff4fd8');x.fillStyle=g;}
+    else if(style==='soft'){x.fillStyle='#e6d3ff';}else{x.shadowColor='#b77bff';x.shadowBlur=22;x.fillStyle='#fff';}
+    x.fillText(s,0,0);x.restore();});
+}
+const glow=(r,col)=>{const g=document.createElement('canvas');g.width=g.height=r*2;const q=g.getContext('2d'),a=q.createRadialGradient(r,r,0,r,r,r);a.addColorStop(0,col);a.addColorStop(1,'transparent');q.fillStyle=a;q.fillRect(0,0,r*2,r*2);return g;};
+const g1=glow(800,'rgba(170,40,255,.60)'),g2=glow(700,'rgba(255,40,190,.30)');
+const dots=Array.from({length:36},(_,i)=>({x:(i*397)%W,y:(i*727)%H,r:2+i%4,s:20+i%5*14}));
+function bg(t){x.fillStyle='#0b0214';x.fillRect(0,0,W,H);x.drawImage(g1,300+Math.sin(t*.7)*130,-620+Math.cos(t*.5)*80);x.drawImage(g2,-520+Math.cos(t*.6)*110,1120+Math.sin(t*.8)*80);
+  x.fillStyle='#e9b8ff';for(const d of dots){x.globalAlpha=.18+.18*Math.sin(t*2+d.x);x.beginPath();x.arc(d.x,(d.y-t*d.s+H*2)%H,d.r,0,7);x.fill();}x.globalAlpha=1;}
+function rr(X,Y,w,h,r,fill,stroke){x.beginPath();x.roundRect(X,Y,w,h,r);x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=3;x.stroke();}}
+const VERBS=[['食べた','စားခဲ့တယ်'],['食べたい','စားချင်တယ်'],['食べない','မစားဘူး']];
+const A=0,B=3.7,C=9.2,VGAP=.9;
+// [start, end] of each word inside voice-taberu.mp3, and when it is spoken in the video
+const VOICE=[[.08,.62,B+.5],[.73,1.24,B+2.2],[1.28,1.84,B+2.2+VGAP],[1.855,2.42,B+2.2+VGAP*2]];
+function draw(t){
+  bg(t);x.textBaseline='alphabetic';x.textAlign='left';
+  if(t<B){const o=P(t,B-.3,.3);x.save();x.globalAlpha=1-o;x.translate(W/2,H/2);x.scale(1+o*.35+t*.012,1+o*.35+t*.012);x.translate(-W/2,-H/2);
+    for(const [str,y,size,style,st,gap] of HOOK)words(t,str,W/2,y,size,MM,st,gap,style,3);x.restore();}
+  if(t>=B&&t<C){const o=P(t,C-.3,.3);x.save();x.globalAlpha=1-o;x.translate(0,-o*160);
+    const p=P(t,B,.6),e=back(p);x.save();x.translate(W/2,640);x.rotate((1-out(p))*-.22);x.scale(.5+.5*e,.5+.5*e);x.globalAlpha*=cl(p*2);
+    x.shadowColor='#c03cff';x.shadowBlur=60;const g=x.createLinearGradient(-420,-240,420,240);g.addColorStop(0,'#5a1590');g.addColorStop(1,'#2a0a4a');rr(-420,-260,840,520,56,g);x.shadowBlur=0;rr(-420,-260,840,520,56,'transparent','rgba(255,170,245,.55)');
+    words(t,'食べる',0,20,190,JP,B+.3,.1,'white',8.2);words(t,'たべる',0,110,64,JP,B+.7,.06,'soft',8.2);words(t,'စားတယ်',0,212,76,MM,B+1.05,.14,'pink',8.2);x.restore();
+    VERBS.forEach(([j,m],i)=>{const s=B+2+i*VGAP,q=P(t,s,.5);if(q<=0)return;const k=back(q),Y=1010+i*190;x.save();x.globalAlpha*=cl(q*2);x.translate((1-k)*(i%2?700:-700),0);
+      const h=x.createLinearGradient(120,0,960,0);h.addColorStop(0,'#a516d6');h.addColorStop(1,'#ff35c4');rr(120,Y,840,156,44,h);rr(140,Y+20,410,116,32,'rgba(255,255,255,.95)');
+      x.textAlign='center';x.fillStyle='#4a0d78';x.font=F(76,JP);x.fillText(j,345,Y+104);x.fillStyle='#fff';x.font=F(52,MM);x.fillText(m,752,Y+98);
+      if(Math.abs(t-8.2)<.03){const a=x.measureText(m).width/2;boxes.push([m,Math.round(752-a),Math.round(752+a),Y+98,52]);}x.restore();});
+    x.restore();}
+  if(t>=C){const p=P(t,C,.6),k=.6+.4*back(p)+(t-C)*.02;x.save();x.translate(W/2,900);x.scale(k,k);x.globalAlpha=cl(p*2);
+    words(t,'Learn with Rio',0,0,128,'"Segoe UI"',C+.05,.04,'white',12);
+    const b=1+.08*Math.max(0,Math.sin((t-C)*7));x.save();x.translate(0,150);x.scale(b,b);words(t,'♡',0,50,150,'"Segoe UI Symbol"',C+.7,.1,'pink',12);x.restore();
+    words(t,'ဂျပန်စာ တစ်နေ့ တစ်လုံး',0,330,64,MM,C+1,.08,'soft',12);x.restore();}
+  for(const s of [B,C]){const f=1-Math.abs(t-s)/.14;if(f>0){x.globalAlpha=f*.55;x.fillStyle='#f3c9ff';x.fillRect(0,0,W,H);x.globalAlpha=1;}}
+}
+function sfx(ac,dst,t0){
+  const m=ac.createGain();m.gain.value=.8;m.connect(dst);
+  const nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const env=(t,pk,a,r)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+r);g.connect(m);return g;};
+  const whoosh=(s,v=.5)=>{const t=t0+s,n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=nb;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3800,t+.28);f.frequency.exponentialRampToValueAtTime(500,t+.55);n.connect(f).connect(env(t,v,.25,.3));n.start(t);n.stop(t+.6);};
+  const tone=(s,f0,f1,v,r,ty='sine')=>{const t=t0+s,o=ac.createOscillator();o.type=ty;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+Math.min(r,.12));o.connect(env(t,v,.006,r));o.start(t);o.stop(t+r+.05);};
+  const tick=s=>tone(s,1900,1200,.22,.045,'square'),pop=s=>tone(s,320,880,.4,.12),boom=s=>tone(s,130,42,.7,.5),ding=(s,f=1318)=>{tone(s,f,f,.25,.7);tone(s,f*2,f*2,.08,.5);};
+  for(const [str,,,,st,gap,kind] of HOOK)syl(str).forEach((_,i)=>(kind==='pop'?pop:tick)(st+i*gap+.02));boom(HOOK[1][4]+.02);
+  whoosh(B-.28);boom(B);[...'食べる'].forEach((_,i)=>pop(B+.32+i*.1));syl('စားတယ်').forEach((_,i)=>tick(B+1.07+i*.14));ding(B+1.07);
+  VERBS.forEach((_,i)=>{whoosh(B+1.8+i*VGAP,.22);pop(B+2.02+i*VGAP);});
+  whoosh(C-.28);boom(C);[1047,1319,1568,2093].forEach((f,i)=>ding(C+.7+i*.09,f));
+}
+// --- exact encoder: every frame gets its own timestamp, sound is rendered offline on the same clock ---
+const FPS=60,SR=48000;
+const u8=(...a)=>{const p=a.flat().map(v=>typeof v==='string'?new TextEncoder().encode(v):v instanceof Uint8Array?v:new Uint8Array([v]));const o=new Uint8Array(p.reduce((n,q)=>n+q.length,0));let k=0;for(const q of p){o.set(q,k);k+=q.length;}return o;};
+const n4=v=>new Uint8Array([v>>>24,v>>>16&255,v>>>8&255,v&255]),n2=v=>new Uint8Array([v>>8&255,v&255]),Z=n=>new Uint8Array(n);
+const box=(t,...a)=>{const d=u8(...a);return u8(n4(d.length+8),t,d);},full=(t,v,f,...a)=>box(t,n4((v<<24|f)>>>0),...a);
+const MAT=u8(n4(65536),Z(12),n4(65536),Z(12),n4(0x40000000));
+function mp4(tr){ // tr: {video,ts,samples:[{data,dur,key}],entry,skip}
+  const ftyp=box('ftyp','isom',n4(512),'isomiso2avc1mp41'),ms=q=>Math.round(q*1000);
+  const order=[];const idx=tr.map(()=>0),tm=tr.map(()=>0);
+  for(;;){let k=-1;tr.forEach((q,i)=>{if(idx[i]<q.samples.length&&(k<0||tm[i]/q.ts<tm[k]/tr[k].ts))k=i;});if(k<0)break;const m=tr[k].samples[idx[k]++];tm[k]+=m.dur;order.push([k,m]);}
+  const total=Math.max(...tr.map((q,i)=>(tm[i]-q.skip)/q.ts));
+  const build=base=>{const off=tr.map(()=>[]);let o=base;for(const [k,m] of order){off[k].push(o);o+=m.data.length;}
+    return box('moov',full('mvhd',0,0,Z(8),n4(1000),n4(ms(total)),n4(65536),n2(256),Z(10),MAT,Z(24),n4(tr.length+1)),...tr.map((q,i)=>{
+      const dur=tm[i],d=ms((dur-q.skip)/q.ts),stts=[];for(const m of q.samples){const l=stts[stts.length-1];l&&l[1]===m.dur?l[0]++:stts.push([1,m.dur]);}
+      const keys=q.samples.flatMap((m,j)=>m.key?[j+1]:[]);
+      return box('trak',full('tkhd',0,3,Z(8),n4(i+1),Z(4),n4(d),Z(8),n2(0),n2(0),n2(q.video?0:256),n2(0),MAT,n4(q.video?W*65536:0),n4(q.video?H*65536:0)),
+        box('edts',full('elst',0,0,n4(1),n4(d),n4(q.skip),n4(65536))),
+        box('mdia',full('mdhd',0,0,Z(8),n4(q.ts),n4(dur),n2(0x55c4),n2(0)),full('hdlr',0,0,Z(4),q.video?'vide':'soun',Z(12),'rio',0),
+          box('minf',q.video?full('vmhd',0,1,Z(8)):full('smhd',0,0,Z(4)),box('dinf',full('dref',0,0,n4(1),full('url ',0,1))),
+            box('stbl',full('stsd',0,0,n4(1),q.entry),full('stts',0,0,n4(stts.length),...stts.map(e=>u8(n4(e[0]),n4(e[1])))),
+              ...(q.video?[full('stss',0,0,n4(keys.length),...keys.map(n4))]:[]),full('stsc',0,0,n4(1),n4(1),n4(1),n4(1)),
+              full('stsz',0,0,n4(0),n4(q.samples.length),...q.samples.map(m=>n4(m.data.length))),full('stco',0,0,n4(off[i].length),...off[i].map(n4))))));}));};
+  const len=build(0).length,moov=build(ftyp.length+len+8);return new Blob([ftyp,moov,box('mdat',...order.map(o=>o[1].data))],{type:'video/mp4'});
+}
+window.make=async()=>{
+  await document.fonts.ready;const N=Math.round(DUR*FPS),vs=[],as=[];let avcC,asc,err;
+  const take=(arr,set)=>(ch,md)=>{const d=new Uint8Array(ch.byteLength);ch.copyTo(d);arr.push({data:d,ts:ch.timestamp,key:ch.type==='key'});if(md&&md.decoderConfig&&md.decoderConfig.description){const q=md.decoderConfig.description;set(new Uint8Array(q.buffer?q.buffer.slice(q.byteOffset,q.byteOffset+q.byteLength):q.slice(0)));}};
+  const ve=new VideoEncoder({output:take(vs,d=>avcC=d),error:e=>err=e});
+  ve.configure({codec:'avc1.64002a',width:W,height:H,framerate:FPS,bitrate:9e6,latencyMode:'realtime',avc:{format:'avc'}});
+  for(let i=0;i<N;i++){draw(i/FPS);const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(f,{keyFrame:i%FPS===0});f.close();while(ve.encodeQueueSize>4)await new Promise(r=>setTimeout(r,2));if(err)throw err;}
+  await ve.flush();if(vs.length!==N||vs.some((q,i)=>i&&q.ts<=vs[i-1].ts))throw new Error('video frames lost or reordered '+vs.length+'/'+N);
+  const oc=new OfflineAudioContext(2,DUR*SR,SR);sfx(oc,oc.destination,0);const vr=await fetch('/voice.mp3');
+  if(vr.ok){const vb=await oc.decodeAudioData(await vr.arrayBuffer());for(const [a,b,at] of VOICE){const q=oc.createBufferSource(),g=oc.createGain(),d=b-a;q.buffer=vb;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.01);g.gain.setValueAtTime(1,at+d-.02);g.gain.linearRampToValueAtTime(0,at+d);q.connect(g).connect(oc.destination);q.start(at,a,d);}}const ab=await oc.startRendering();
+  const ae=new AudioEncoder({output:take(as,d=>asc=d),error:e=>err=e});ae.configure({codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:2,bitrate:192000});
+  for(let i=0;i<ab.length;i+=1024){const n=Math.min(1024,ab.length-i),d=new Float32Array(n*2);d.set(ab.getChannelData(0).subarray(i,i+n));d.set(ab.getChannelData(1).subarray(i,i+n),n);const q=new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i*1e6/SR),data:d});ae.encode(q);q.close();}
+  await ae.flush();if(err)throw err;asc=asc||new Uint8Array([0x11,0x90]);
+  vs.forEach(q=>q.dur=1);as.forEach(q=>q.dur=1024);
+  const ve1=box('avc1',Z(6),n2(1),Z(16),n2(W),n2(H),n4(0x480000),n4(0x480000),Z(4),n2(1),Z(32),n2(24),n2(65535),box('avcC',avcC));
+  const ds=(t,...a)=>{const d=u8(...a);return u8(t,d.length,d);};
+  const esds=full('esds',0,0,ds(3,n2(2),0,ds(4,0x40,0x15,Z(3),n4(192000),n4(192000),ds(5,asc)),ds(6,2)));
+  const ae1=box('mp4a',Z(6),n2(1),Z(8),n2(2),n2(16),Z(4),n4(SR*65536),esds);
+  const blob=mp4([{video:true,ts:FPS,samples:vs,entry:ve1,skip:0},{ts:SR,samples:as,entry:ae1,skip:AUDIO_SKIP}]);
+  await fetch('/save',{method:'POST',body:blob});
+  let peak=0;for(const v of ab.getChannelData(0))peak=Math.max(peak,Math.abs(v));
+  return{bytes:blob.size,voice:vr.ok,peak:+peak.toFixed(2),frames:vs.length,audioPackets:as.length,marks:HOOK.flatMap(([str,y,size,,st,gap])=>{x.font=F(size,MM);const l=W/2-x.measureText(str).width/2;let pre='';return syl(str).map((q,i)=>{const X=l+x.measureText(pre).width;pre+=q;return[q.trim(),+(st+i*gap).toFixed(2),Math.round(X),Math.round(l+x.measureText(pre.trimEnd()).width),y-size,y+size*.3|0];});})};
+};
+const AUDIO_SKIP=0;
+</script>

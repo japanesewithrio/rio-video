@@ -1,0 +1,38 @@
+name: motion
+# Ye's motion lesson videos (3 approved formats). Started by a push of motion/trigger.txt ("voice <name>" or "render <name>").
+# See motion/kit/README.md.
+on:
+  push:
+    paths: ["motion/trigger.txt"]
+concurrency:
+  group: motion
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fonts
+        run: |
+          G=https://raw.githubusercontent.com/google/fonts/b5efa9c32e8f9b63005f5cdb1ad5527a77d2cd04/ofl
+          mkdir -p motion/kit/fonts
+          curl -fsSL -o motion/kit/fonts/NotoSansMyanmar.ttf "$G/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf"
+          curl -fsSL -o motion/kit/fonts/NotoSansJP.ttf "$G/notosansjp/NotoSansJP%5Bwght%5D.ttf"
+          ls -l motion/kit/fonts; google-chrome --version || true
+      - name: Run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: bash motion/kit/run.sh
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name rio-bot; git config user.email rio-bot@users.noreply.github.com
+          rm -rf motion/kit/fonts
+          git add motion/kit motion/out 2>/dev/null
+          git commit -qm "motion: $(cat motion/trigger.txt) [skip ci]" && for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 7; done || echo nothing
