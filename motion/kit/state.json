@@ -1,7 +1,41 @@
-{"next":"f2","rotation":["f2","f1","f3"],
- "done":[
-  {"date":"2026-12-17","format":"f2","name":"iidesu","topic":"いい - 5 meanings (いいよ/いいです/いいね/いいなあ/もういい)"},
-  {"date":"2026-12-19","format":"f1","name":"kotowari","topic":"refusing a friend softly: 〜たいんだけど / 〜ちゃってて / 無理かも / また誘って"},
-  {"date":"2026-12-21","format":"f3","name":"hagemashi","topic":"cheering up a tired friend: なんか〜てない？ / 〜すぎだって / 〜ばいいじゃん / 〜なら付き合うよ (battery)"},
-  {"date":"earlier","format":"f2","name":"chotto","topic":"ちょっと - meanings (original motion-03 video, not posted yet)"}
- ]}
+{
+ "next": "f1",
+ "rotation": [
+  "f2",
+  "f1",
+  "f3"
+ ],
+ "done": [
+  {
+   "date": "2026-12-17",
+   "format": "f2",
+   "name": "iidesu",
+   "topic": "いい - 5 meanings (いいよ/いいです/いいね/いいなあ/もういい)"
+  },
+  {
+   "date": "2026-12-19",
+   "format": "f1",
+   "name": "kotowari",
+   "topic": "refusing a friend softly: 〜たいんだけど / 〜ちゃってて / 無理かも / また誘って"
+  },
+  {
+   "date": "2026-12-21",
+   "format": "f3",
+   "name": "hagemashi",
+   "topic": "cheering up a tired friend: なんか〜てない？ / 〜すぎだって / 〜ばいいじゃん / 〜なら付き合うよ (battery)"
+  },
+  {
+   "date": "earlier",
+   "format": "f2",
+   "name": "chotto",
+   "topic": "ちょっと - meanings (original motion-03 video, not posted yet)"
+  },
+  {
+   "date": "2026-12-19",
+   "format": "f2",
+   "name": "m261219",
+   "place": "駅 (station)",
+   "topic": "すみません - 5 meanings at the station (thanks/sorry/excuse me/no thanks/calling staff)"
+  }
+ ]
+}
