@@ -104,3 +104,22 @@ pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML,
 audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 73841787
 {"bytes":73841787,"ended":true,"dur":85.8,"w":1080,"h":1920,"audioBytes":1808143,"framesSeen":2572,"e":""}
 == exit 0
+== render m261219 Fri Dec 18 08:54:43 UTC 2026
+jp.json [[0.35,1.68],[2.58,3.56],[4.46,5.5],[6.4,7.73],[8.63,10.06],[10.96,12.18],[13.08,14.56],[15.46,16.96],[17.86,18.81],[19.71,21.21],[22.11,23.39]]
+off.json {"five":3.25,"q":[1.35,2.8,4.7]}
+DUR 85.8 S 5.8 15.9 25.8 35.9 47.4 R 56.8 Q 69.2 ans 78.1 O 82.4 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+9s frame-0
+24s frame-900
+40s frame-1800
+55s frame-2700
+73s frame-3600
+90s frame-4500
+99s video-done
+101s audio-rendered
+101s saved
+{"bytes":72104619,"voice":true,"peak":0.87,"frames":5148,"audioPackets":0,"rms":[0.165,0.153,0.201,0.127,0.125,0.125,0.169,0.175,0.164,0.132,0.163,0.158,0.243,0.161,0.126,0.161,0.17,0.198,0.135,0.17,0.134,0.163,0.203,0.162,0.133,0.159,0.152,0.125,0.163,0.161,0.134,0.159,0.117,0.139,0.127],"bad":{"bad":[["edge ဘူတာမှာ",[5.5,371,164,708,258]],["overlap 「すみません」 / ဘူတာမှာ",[5.5,[265,243,815,334],[371,164,708,258]]],["overlap ကျေးဇူးတင်တယ် / あ、すみません！",[62.1,[291,577,670,686],[181,474,739,589]]],["overlap လမ်းဖယ်ပေးပါ / すみません、降ります！",[66.3,[311,579,646,661],[183,487,745,588]]],["overlap တောင်းပန်တယ် / あっ、すみませんでした。",[64.1,[312,577,649,682],[184,493,734,586]]],["overlap မလုပ်တော့ပါဘူး / あ、すみません、急いでるので。",[68.9,[300,578,661,685],[180,499,744,587]]],["overlap ခေါ်တာ၊ မေးတာ / すみません、ホームはどこですか？",[66.3,[425,1249,775,1331],[318,1170,891,1256]]]],"cuts":[["slash",[83,61],[73,65],[67,75]],["glitch",[79,101],[79,114],[40,197]],["zoom",[55,174],[49,190],[23,229]],["iris",[42,208],[78,204],[168,182]],["whip",[138,174],[105,174],[61,178]],["spin",[76,169],[18,2],[92,53]],["bars",[109,54],[99,53],[84,57]],["split",[72,81],[51,57],[25,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 73969476
+{"bytes":73969476,"ended":true,"dur":85.8,"w":1080,"h":1920,"audioBytes":1809915,"framesSeen":2572,"e":""}
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
