@@ -15,6 +15,10 @@ case "$STEP" in
       if [ $k = mm ] || grep -q "\"${k^}\"" "$W/lines.json"; then node $K/voice.js "$W" $k 2>&1 | tee -a "$LOG" || ok=1; fi
     done ;;
   render)
+    if [ -f $K/YE_VOICE ]; then  # Burmese narration in Ye's own voice (motion/kit/ye_voice.py)
+      if [ -s "$YE_REF" ]; then python $K/ye_voice.py "$W" "$YE_REF" 2>&1 | grep -v -i -E "warn|deprecat" | tee -a "$LOG" || ok=1
+      else echo "YE_VOICE is on but the YE_VOICE_REF secret is missing" | tee -a "$LOG"; ok=1; fi
+    fi
     node $K/merge.js "$W" 2>&1 | tee -a "$LOG" || ok=1
     (cd "$W" && node prep.js && node build.js) 2>&1 | tee -a "$LOG" || ok=1
     mkdir -p motion/out

@@ -26,9 +26,38 @@ jobs:
           curl -fsSL -o motion/kit/fonts/NotoSansMyanmar.ttf "$G/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf"
           curl -fsSL -o motion/kit/fonts/NotoSansJP.ttf "$G/notosansjp/NotoSansJP%5Bwght%5D.ttf"
           ls -l motion/kit/fonts; google-chrome --version || true
+      - name: Ye voice tools (only for render when motion/kit/YE_VOICE exists)
+        id: yv
+        if: hashFiles('motion/kit/YE_VOICE') != ''
+        run: grep -q '^render ' motion/trigger.txt && echo on=1 >> "$GITHUB_OUTPUT" || true
+      - uses: actions/setup-python@v5
+        if: steps.yv.outputs.on == '1'
+        with:
+          python-version: '3.11'
+      - uses: actions/cache@v4
+        if: steps.yv.outputs.on == '1'
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/uv
+          key: ye-voice-chatterbox-v1
+      - name: Install Ye voice
+        if: steps.yv.outputs.on == '1'
+        env:
+          YE_VOICE_REF: ${{ secrets.YE_VOICE_REF }}
+        run: |
+          pip install -q uv
+          uv pip install --system -q "torch==2.6.0" "torchaudio==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --system -q chatterbox-tts==0.1.7 "torch==2.6.0" "torchaudio==2.6.0" --extra-index-url https://download.pytorch.org/whl/cpu
+          if [ -n "$YE_VOICE_REF" ]; then
+            echo "$YE_VOICE_REF" | base64 -d > "$RUNNER_TEMP/ye.opus"
+            ffmpeg -loglevel error -y -i "$RUNNER_TEMP/ye.opus" -ar 24000 -ac 1 "$RUNNER_TEMP/ye.wav"
+            rm -f "$RUNNER_TEMP/ye.opus"
+          fi
       - name: Run
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YE_REF: ${{ runner.temp }}/ye.wav
         run: bash motion/kit/run.sh
       - name: Commit results
         if: always()
