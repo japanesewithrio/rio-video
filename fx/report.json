@@ -1,12 +1,12 @@
 {
- "time_jst": "2026-12-18 21:16",
- "price": 161.515,
- "change_24h": 0.407,
- "high_24h": 161.955,
+ "time_jst": "2026-12-18 22:16",
+ "price": 161.477,
+ "change_24h": 0.243,
+ "high_24h": 161.666,
  "low_24h": 160.774,
- "week_change": 0.287,
+ "week_change": 0.298,
  "trend": "down",
- "rsi": 52.1,
+ "rsi": 50.7,
  "atr": 0.243,
  "paper": {
   "balance": 898.96,
@@ -14,17 +14,7 @@
   "day_pnl": 0.0,
   "halted_today": false,
   "open_position": null,
-  "trades_24h": [
-   {
-    "side": "buy",
-    "entry": 161.658,
-    "exit": 161.338,
-    "open": "2026-12-14T07:00:00+00:00",
-    "close": "2026-12-17T12:00:00+00:00",
-    "pnl": -10.04,
-    "why": "stop"
-   }
-  ],
+  "trades_24h": [],
   "total_trades": 62,
   "win_rate": 32.3,
   "scorecard": {
