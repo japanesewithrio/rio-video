@@ -9,7 +9,7 @@ function stk(t,st,cx,cy,w,h,jp,kana,size,fill,fg,rot,on){const p=P(t,st,.32);if(
 const hd=(t,i,c1,c2,fg,line,mode)=>{chip(t,S2[i],N5[i],c1,c2);kin(t,SIT[i],W/2,420,66,MM,S2[i]+.35,.05,fg,mode,900,line);},S2=TL.S;
 const rio=(t,i)=>talk(t,i,2)||talk(t,i,4);
 function hook(t){x.fillStyle='#0b1a4a';x.fillRect(0,0,W,H);rays(t,W/2,930,16,'rgba(80,200,255,.14)',.25);
- const big=(q,y,size,col)=>{x.font=F(size,MM);const w=x.measureText(q).width;x.lineJoin='round';x.lineWidth=26;x.strokeStyle='#050d2a';x.strokeText(q,W/2-w/2,y);txt(q,W/2,y,size,MM,col,980);};big('ဘူတာမှာ “すみません”',272,88,'#ffe14a');
+ const big=(q,y,size,col,fn)=>{fn=fn||MM;x.font=F(size,fn);const w=x.measureText(q).width;x.lineJoin='round';x.lineWidth=26;x.strokeStyle='#050d2a';x.strokeText(q,W/2-w/2,y);txt(q,W/2,y,size,fn,col,980);};big('ဘူတာမှာ',215,92,'#ffe14a');big('「すみません」',325,96,'#ffe14a',JP);
  const k2=P(t,.45,.22);if(k2>0)at(W/2,432,-.03,1+(1-out(k2))*1.3,()=>{x.globalAlpha*=cl(k2*2);rr(-455,-92,910,184,30,'#ff2f5f','#fff');txt('ဆောရီး ပဲလား?',0,32,108,MM,'#fff',840);});
  txt('駅で「すみません」はごめんだけじゃない！？',W/2,590,44,JP,'#fff',960);txt('えきで「すみません」は ごめん だけ じゃない！？',W/2,638,28,JP,'#bfd4ff',940);
  [['す',0],['み',1]].forEach(([ch,i])=>{const p=P(t,.8+i*.22,.2);if(p>0)at(W/2+(i?170:-170),930+Math.sin(t*4-i)*10,(1-p)*(i?.6:-.6),1+(1-p)**2*2.4,()=>{x.globalAlpha*=cl(p*1.6);x.font=F(340,JP,900);const w=x.measureText(ch).width;x.lineJoin='round';x.lineWidth=40;x.strokeStyle='#050d2a';x.strokeText(ch,-w/2,120);x.fillStyle='#00e5ff';x.fillText(ch,-w/2-9,120);x.fillStyle='#ff2fa0';x.fillText(ch,-w/2+9,120);x.fillStyle='#fff';x.fillText(ch,-w/2,120);});});
