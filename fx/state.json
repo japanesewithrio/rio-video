@@ -1,7 +1,7 @@
 {
  "balance": 898.96,
  "position": null,
- "last_ts": "2026-12-17T22:00:00+00:00",
+ "last_ts": "2026-12-18T00:00:00+00:00",
  "day": "2026-12-18",
  "day_pnl": 0.0,
  "halted": false,
@@ -757,7 +757,7 @@
   }
  },
  "ai": {
-  "balance": 1000.36,
+  "balance": 1000.48,
   "since": "2026-12-05",
   "position": {
    "side": "buy",
@@ -768,7 +768,7 @@
    "ts": "2026-12-14T21:00:00+00:00",
    "risk": 10.0,
    "decision": "2612150716",
-   "swap_day": "2026-12-17"
+   "swap_day": "2026-12-18"
   },
   "trades": [],
   "pending": null,
@@ -987,7 +987,7 @@
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-17T22:00:00+00:00",
+  "last_ts": "2026-12-18T00:00:00+00:00",
   "stats": {
    "n": 0,
    "wins": 0,
@@ -1009,7 +1009,7 @@
  },
  "ai_out": {
   "label": "Bot D \u2013 AI Research Team (Gemini \u1044 \u1000\u1031\u102c\u1004\u103a, auto)",
-  "balance": 1000.36,
+  "balance": 1000.48,
   "stopped": null,
   "open_position": {
    "pair": "USD/JPY",
