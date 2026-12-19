@@ -27,3 +27,29 @@ yui sec 9.58 segments 7 lines 3
 1 2.32-3.29 0.97s いいよ、任せて！
 2 3.99-9.38 5.39s 悪いんだけど、明日、早く来てもらえない？今度、ご飯おごるから！ほんと助かる！
 == exit 0
+== render m261220 Sat Dec 19 08:30:15 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 2s
+ye_voice: 43.7s converted in 179s
+jp.json [[0.35,1.89],[2.79,5.33],[6.23,6.99],[7.89,9.03],[9.93,11.03],[11.93,12.89],[13.79,18.29],[19.19,20.16],[21.06,22.1],[23,27.85],[28.75,29.51]]
+off.json {"no":3.8,"rv":[1,1.1,0.8,1.05],"of1":[0,0.92,2.28,3.7],"of2":[0,1.23,2.66,4.13],"sono":2.5}
+DUR 100.1 S 16.3 50.2 59.1 70.6 R 76.7 Q 84.5 ans 91.0 O 96.7 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+8s frame-0
+46s frame-900
+61s frame-1800
+77s frame-2700
+98s frame-3600
+114s frame-4500
+130s frame-5400
+140s video-done
+141s audio-rendered
+142s saved
+{"bytes":66158381,"voice":true,"peak":0.84,"frames":6006,"audioPackets":0,"rms":[0.138,0.137,0.176,0.19,0.159,0.196,0.196,0.141,0.178,0.173,0.123,0.151,0.15,0.124,0.147,0.147,0.141,0.152,0.177,0.155,0.133,0.161,0.129,0.18,0.196,0.173,0.15,0.147,0.164,0.152],"bad":{"bad":[["overlap どよう、かわってもらえない？ / 土曜、代わってもらえない？",[82.4,[267,528,679,594],[172,459,758,556]]],["overlap စနေနေ့ လဲပေးပါလား? / どよう、かわってもらえない？",[82.4,[300,582,662,670],[267,528,679,594]]],["overlap わるいんだけど、 / 悪いんだけど、",[80.6,[354,548,578,596],[269,471,636,557]]],["overlap こんど、わたしがかわるから！ / 今度、私が代わるから！",[84.2,[267,539,676,604],[169,462,750,567]]],["overlap နောက်တစ်ခါ ငါလဲပေးမယ်! / こんど、わたしがかわるから！",[84.2,[259,590,703,685],[267,539,676,604]]],["overlap ほんと たすかる！ / ほんと助かる！",[82.4,[479,1207,718,1255],[408,1127,791,1215]]]],"cuts":[["glitch",[63,220],[73,208],[105,136]],["whip",[105,160],[115,157],[209,146]],["zoom",[146,159],[44,190],[24,155]],["split",[88,188],[69,139],[45,65]],["slash",[51,94],[50,87],[43,83]],["spin",[76,135],[18,2],[62,56]],["bars",[60,78],[73,98],[98,121]],["iris",[82,124],[90,92],[104,66]],["zoom",[75,101],[82,92],[98,41]],["split",[81,50],[60,38],[29,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 68378005
+{"bytes":68378005,"ended":true,"dur":100.1,"w":1080,"h":1920,"audioBytes":2155554,"framesSeen":3001,"e":""}
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
