@@ -1,5 +1,5 @@
 {
- "next": "f3",
+ "next": "f2",
  "rotation": [
   "f2",
   "f1",
@@ -43,6 +43,13 @@
    "name": "m261220",
    "place": "コンビニ (convenience store part-time job)",
    "topic": "asking a coworker to cover your shift: 悪いんだけど / 〜てもらえない？ / 今度〜から / ほんと助かる"
+  },
+  {
+   "date": "2026-12-21",
+   "format": "f3",
+   "name": "m261221",
+   "place": "回転寿司 (kaiten-zushi)",
+   "topic": "offering food to a friend: めっちゃ〜よ / 〜てみなよ / 〜ていいよ / 〜しよっか (empty plate fills with sushi)"
   }
  ]
 }
