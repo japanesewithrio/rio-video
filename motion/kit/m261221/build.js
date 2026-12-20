@@ -3,7 +3,7 @@ const fs=require('fs');process.chdir(__dirname);const rd=f=>fs.readFileSync(f,'u
 const out=[];let pos=0;const pack=(f,B)=>{const a=fs.readFileSync(f).subarray(44);return B.map(([s,e])=>{const c=Buffer.from(a.subarray(Math.round(Math.max(0,s-.05)*sr)*2,Math.round((e+.12)*sr)*2));let p=1;for(let i=0;i<c.length;i+=2)p=Math.max(p,Math.abs(c.readInt16LE(i)));const g=26000/p;for(let i=0;i<c.length;i+=2)c.writeInt16LE(Math.round(c.readInt16LE(i)*g),i);const r=[pos/sr,(pos+c.length/2)/sr];out.push(c,Buffer.alloc(sr));pos+=c.length/2+sr/2;return r;});};
 const jp=pack('jp.wav',J);const mm=pack('mm.wav',M),d=Buffer.concat(out),h0=Buffer.from(fs.readFileSync('jp.wav').subarray(0,44));h0.writeUInt32LE(36+d.length,4);h0.writeUInt32LE(d.length,40);fs.writeFileSync('voice-all.wav',Buffer.concat([h0,d]));
 // OFF = phrase starts inside a line, seconds from the line's start. Redo after every new recording.
-const OFF={"no":3.6,"of1":[0,1.35,2.69,4.46],"of2":[0,1.09,2.57,3.95],"q2":2.65};
+const OFF={"no":3.9,"of1":[0,1.01,2.24,3.67],"of2":[0,0.94,3.13,4.47],"q2":2.6};
 const voice=[],say=(v,at)=>{voice.push([...v,at]);return at+v[1]-v[0];},TL={voice};
 let t=say(jp[0],1.3)+.45;TL.hit=t+.02;t=say(jp[1],t);TL.m0=t+.35;TL.no=TL.m0+OFF.no;t=say(mm[0],TL.m0);TL.shut=t+.2;t=say(mm[1],TL.shut+.35)+.5;
 TL.B=t;TL.st=[];for(let k=0;k<4;k++){const s=t,n=s+.35,e=say(mm[2+k],n)+.2,q={s,say:e,vi:voice.length};t=say(jp[2+k],e);q.m=t+.12;q.re=t+.6;q.v2=voice.length;t=say(jp[2+k],q.re)+.65;TL.st.push(q);}
