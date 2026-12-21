@@ -2,6 +2,7 @@
 const fs=require('fs');process.chdir(__dirname);const rd=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'),sr=24000,J=JSON.parse(rd('jp.json')),M=JSON.parse(rd('mm.json'));
 const out=[];let pos=0;const pack=(f,B)=>{const a=fs.readFileSync(f).subarray(44);return B.map(([s,e])=>{const c=Buffer.from(a.subarray(Math.round(Math.max(0,s-.05)*sr)*2,Math.round((e+.12)*sr)*2));let p=1;for(let i=0;i<c.length;i+=2)p=Math.max(p,Math.abs(c.readInt16LE(i)));const g=26000/p;for(let i=0;i<c.length;i+=2)c.writeInt16LE(Math.round(c.readInt16LE(i)*g),i);const r=[pos/sr,(pos+c.length/2)/sr];out.push(c,Buffer.alloc(sr));pos+=c.length/2+sr/2;return r;});};
 const jp=pack('jp.wav',J);const mm=pack('mm.wav',M),d=Buffer.concat(out),h0=Buffer.from(fs.readFileSync('jp.wav').subarray(0,44));h0.writeUInt32LE(36+d.length,4);h0.writeUInt32LE(d.length,40);fs.writeFileSync('voice-all.wav',Buffer.concat([h0,d]));
+const OFF={"five":5.1,"q":[1.78,4.1,5.4]};
 const voice=[],say=(v,at)=>{voice.push([...v,at]);return at+v[1]-v[0];},TL={voice,S:[],sc:[],rec:[]};
 let t=say(mm[0],1)+.6;
 for(let i=0;i<5;i++){const s=t,q=say(mm[1+i*2],s+.4)+.15,a=say(jp[i*2],q+.1)+.2,m=say(jp[i*2+1],a+.1)+.15,re=say(mm[2+i*2],m+.25)+.3;TL.S.push(s);TL.sc.push({q,a,m,re});t=say(jp[i*2+1],re)+.8;}
@@ -9,7 +10,7 @@ TL.R=t;t=say(mm[11],t+.3)+.2;for(let i=0;i<5;i++){TL.rec.push(t);t=say(jp[i*2+1]
 TL.Q=t+.5;TL.cd=say(mm[12],TL.Q+.4)+.2;TL.ans=TL.cd+3;TL.n13=say(jp[10],TL.ans+.1)+.35;TL.O=say(mm[13],TL.n13)+.8;const DUR=Math.ceil((TL.O+3.4)*10)/10;
 
 // word times: phrase start minus line start in mm.wav (raw seconds; redo these when mm.wav changes)
-TL.five=1+3.55;{const o=TL.Q+.4-31.11;TL.q1=o+32.27;TL.q2=o+33.92;TL.q3=o+34.95;}
+TL.five=1+OFF.five;{const o=TL.Q+.4;TL.q1=o+OFF.q[0];TL.q2=o+OFF.q[1];TL.q3=o+OFF.q[2];}
 const C2=rd('../motion-02/content.js'),sl=(a,b)=>{const i=C2.indexOf(a),j=C2.indexOf(b,i);if(i<0||j<0)throw Error('shared '+a);return C2.slice(i,j);};
 let c=rd('content.js').replace('__IMG__',()=>JSON.stringify(Object.fromEntries(['rio','yui'].map(k=>[k,'data:image/png;base64,'+fs.readFileSync('../daily-talk/'+k+'.png').toString('base64')])))).replace('__TL__',()=>JSON.stringify(TL)).replace('//SHARED1',()=>sl('function T_','function scene')).replace('//SHARED3',()=>sl('function outro','function draw'));
 const one=(s,a,n)=>{if(s.split(a).length!==2)throw Error('anchor '+a);return s.replace(a,()=>n);};
