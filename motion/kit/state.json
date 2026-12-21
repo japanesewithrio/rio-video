@@ -1,5 +1,5 @@
 {
- "next": "f2",
+ "next": "f1",
  "rotation": [
   "f2",
   "f1",
@@ -50,6 +50,13 @@
    "name": "m261221",
    "place": "回転寿司 (kaiten-zushi)",
    "topic": "offering food to a friend: めっちゃ〜よ / 〜てみなよ / 〜ていいよ / 〜しよっか (empty plate fills with sushi)"
+  },
+  {
+   "date": "2026-12-22",
+   "format": "f2",
+   "name": "m261222",
+   "place": "病院 (hospital)",
+   "topic": "大丈夫 - 5 meanings at the hospital (I'm fine now/no thanks/don't worry/worried/are you OK)"
   }
  ]
 }
