@@ -1,13 +1,13 @@
 {
- "time_jst": "2026-12-21 08:16",
- "price": 161.779,
- "change_24h": 0.272,
- "high_24h": 161.874,
- "low_24h": 160.774,
- "week_change": 0.392,
+ "time_jst": "2026-12-21 09:16",
+ "price": 161.69,
+ "change_24h": 0.0,
+ "high_24h": 161.747,
+ "low_24h": 161.656,
+ "week_change": 0.32,
  "trend": "down",
- "rsi": 58.9,
- "atr": 0.158,
+ "rsi": 54.7,
+ "atr": 0.147,
  "paper": {
   "balance": 898.96,
   "start": 1000.0,
@@ -60,7 +60,7 @@
   "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
   "backtest_30d": {
    "trades": 10,
-   "pnl": 10.31,
+   "pnl": 11.53,
    "win_rate": 50.0
   },
   "rules": "EMA20/EMA50 trend + RSI, ONLY in the direction of the daily trend (daily close vs 50-day EMA), stop 3xATR, target 2R (6xATR), $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
@@ -83,7 +83,7 @@
    "last_trades": [],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.4,
+    "months": 2.5,
     "trades": 0,
     "win_rate": null,
     "profit_factor": null,
@@ -125,7 +125,7 @@
    ],
    "scorecard": {
     "since": "2026-10-07",
-    "months": 2.4,
+    "months": 2.5,
     "trades": 1,
     "win_rate": 0.0,
     "profit_factor": 0.0,
@@ -153,7 +153,7 @@
    "return_pct": 1.22,
    "scorecard": {
     "since": "2026-12-13",
-    "months": 0.2,
+    "months": 0.3,
     "max_drawdown": 10.48,
     "checks": {
      "months_6": false,
@@ -167,7 +167,7 @@
    "rules": "hold US stocks (SPY) 60% + US 7-10y bonds (IEF) 40%, scaled so the mix moves about 10%/yr (never more than 100% invested), rebalanced at the close when a weight drifts >5 points or a new month starts; dividends counted (adjusted prices); 0.05% cost per trade; prices in USD; sells everything if $250 below the start; paper money"
   }
  },
- "daily_bots_updated_jst": "2026-12-20 09:16",
+ "daily_bots_updated_jst": "2026-12-21 09:16",
  "daily_bots_note": "Bot B (daily 20-day breakout, 3xATR stop) and Bot C (daily EMA20/100 trend, 3xATR stop) each start with $1000 fake money, $10 risk/trade, swap counted. Research: profitable on 2010-2019 (train) AND 2020-2026 (unseen test), but only ~3 trades per year and helped by the strong 2021-2024 USD/JPY uptrend. fx/research2.json tested the same rules on 11 pairs since 2010: they lost on 9 of 11 (profit factor 0.78), so Bot C's USD/JPY edge is probably luck; Bot C+ (11 pairs) was turned off.",
  "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice.",
  "ai_team": {
