@@ -1,0 +1,40 @@
+== voice m261222 Mon Dec 21 08:20:05 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 45.84 segments 22 lines 14
+0 0.01-5.84 5.83s ဆေးရုံမှာ 大丈夫 ဆိုတာ ကိစ္စမရှိဘူးလို့ပဲ သိထားတာလား? ဂျပန်တွေက ဒီတစ်လုံးကို ငါးမျိုး သုံးတယ်။
+1 6.72-8.38 1.66s ဖျားနေတာ သက်သာပြီလားလို့ မေးရင်
+2 9.54-10.57 1.03s ကောင်းသွားပါပြီလို့ ပြောတာ။
+3 11.97-13.45 1.48s ငွေရှင်းပြီး ပြေစာ လိုလားလို့ မေးရင်
+4 14.49-16.92 2.43s မလိုပါဘူးလို့ ငြင်းတာ။ ကျန်းမာတယ်လို့ ပြောတာ မဟုတ်ဘူးနော်။
+5 17.95-20.23 2.28s သူငယ်ချင်းက ဆေးခန်းချိန်း မေ့သွားလို့ တောင်းပန်ရင်
+6 21.18-22.96 1.78s ကိစ္စမရှိပါဘူး၊ စိတ်မပူနဲ့လို့ နှစ်သိမ့်တာ။
+7 24.18-26.18 2.00s စစ်ဆေးချက် ရလဒ်က မနက်ဖြန် ထွက်မယ်ဆိုရင်
+8 27.7-29.28 1.58s ကောင်းပါ့မလားလို့ စိုးရိမ်နေတာ။
+9 30.52-31.47 0.95s သူငယ်ချင်း ချော်လဲသွားရင်
+10 32.42-33.95 1.53s ဘာမှ မဖြစ်ဘူးလားလို့ စိတ်ပူပြီး မေးတာ။
+11 35.08-36.16 1.08s ငါးမျိုးလုံး ပြန်နားထောင်ကြည့်ရအောင်။
+12 37.32-43.16 5.84s ကဲ၊ မေးခွန်းလေး။ ဆေးခန်းမှာ ဆေးထည့်တဲ့ အိတ် လိုလားလို့ မေးတယ်၊ ဒါပေမဲ့ မလိုဘူး။ ဘယ်လို ပြောမလဲ?
+13 44.3-45.81 1.51s မှန်လား? ဆေးခန်းသွားရင် သုံးကြည့်နော်။
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+rio recorded with gemini-3.8-flash-tts
+rio sec 11.99 segments 10 lines 6
+0 0-1.04 1.04s うん、もう大丈夫！
+1 2.19-3.2 1.01s あ、大丈夫です。
+2 4.27-4.9 0.63s 大丈夫、大丈夫！
+3 5.87-7.12 1.25s 大丈夫かな…。
+4 8.11-9.59 1.48s えっ、大丈夫？ 立てる？
+5 10.98-11.96 0.98s あ、袋は大丈夫です。
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+yui recorded with gemini-3.8-flash-tts
+yui sec 9.71 segments 8 lines 5
+0 0-1.05 1.05s 熱、下がった？
+1 1.67-2.77 1.10s レシート、いりますか？
+2 3.25-4.83 1.58s ごめん、予約、忘れてた！
+3 5.45-7.64 2.19s 検査の結果、明日だね。
+4 8.65-9.62 0.97s いたっ！ 転んじゃった…。
+== exit 0
