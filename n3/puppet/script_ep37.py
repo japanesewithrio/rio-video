@@ -37,7 +37,7 @@ def bento(lt, t):
     return s + "</g>"
 def expire(lt, t):
     s = _pop(lt, 890, 300) + "<rect x='-170' y='-120' width='340' height='240' rx='14' fill='#fffdf4' %s/>" % LN
-    s += "<text y='-52' font-size='46' fill='#555' %s>消費期限</text><text y='52' font-size='90' fill='#d8362a' %s>今日まで</text>" % (JF, JF)
+    s += "<text y='-52' font-size='46' fill='#555' %s>消費期限</text><text y='46' font-size='68' fill='#d8362a' %s>今日まで</text>" % (JF, JF)
     s += "<text y='104' font-size='34' fill='#555' %s>きょうじゅうに！</text>" % JF
     return s + "</g>"
 def receipt(lt, t):
@@ -49,7 +49,7 @@ def time8(lt, t):
     s = _pop(lt, 890, 300) + "<circle r='140' fill='#fffdf4' %s/>" % LN
     s += "".join("<rect x='-3' y='-128' width='6' height='16' fill='#3b2a24' transform='rotate(%d)'/>" % (i * 30) for i in range(12))
     s += "<line x1='0' y1='0' x2='0' y2='-90' stroke='#3b2a24' stroke-width='8' stroke-linecap='round'/><line x1='0' y1='0' x2='-69' y2='40' stroke='#d8362a' stroke-width='10' stroke-linecap='round'/>"
-    s += "<text y='215' font-size='56' fill='#d8362a' %s>8:00</text>" % JF
+    s += "<text y='-165' font-size='50' fill='#d8362a' %s>8:00</text>" % JF
     return s + "</g>"
 def V(n, who, **k):
     return dict(who=who, v="t37_" + n, gain=G("t37_" + n), **k)
