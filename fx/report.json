@@ -1,13 +1,13 @@
 {
- "time_jst": "2026-12-22 06:16",
- "price": 161.696,
- "change_24h": 0.038,
+ "time_jst": "2026-12-22 07:16",
+ "price": 161.593,
+ "change_24h": -0.065,
  "high_24h": 161.934,
  "low_24h": 161.41,
- "week_change": -0.062,
+ "week_change": -0.206,
  "trend": "up",
- "rsi": 52.9,
- "atr": 0.129,
+ "rsi": 47.0,
+ "atr": 0.121,
  "paper": {
   "balance": 898.96,
   "start": 1000.0,
@@ -179,26 +179,30 @@
  "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice.",
  "ai_team": {
   "label": "Bot D – AI Research Team (Gemini ၄ ကောင်, auto)",
-  "balance": 1000.6,
+  "balance": 999.33,
   "stopped": null,
-  "open_position": {
-   "pair": "USD/JPY",
-   "side": "buy",
-   "entry": 161.8,
-   "stop": 160.579,
-   "tp": 164.242,
-   "since": "2026-12-14"
-  },
+  "open_position": null,
   "pending_decision": null,
-  "total_trades": 0,
-  "last_trades": [],
+  "total_trades": 1,
+  "last_trades": [
+   {
+    "side": "buy",
+    "entry": 161.8,
+    "exit": 161.644,
+    "open": "2026-12-14T21:00:00+00:00",
+    "close": "2026-12-21T21:00:00+00:00",
+    "pnl": -1.27,
+    "why": "time",
+    "decision": "2612150716"
+   }
+  ],
   "scorecard": {
    "since": "2026-12-05",
    "months": 0.6,
-   "trades": 0,
-   "win_rate": null,
-   "profit_factor": null,
-   "max_drawdown": 0.0,
+   "trades": 1,
+   "win_rate": 0.0,
+   "profit_factor": 0.0,
+   "max_drawdown": 1.27,
    "checks": {
     "months_6": false,
     "trades_30": false,
@@ -208,24 +212,24 @@
    "ready": false
   },
   "last_meeting": {
-   "id": "2612210716",
-   "day": "2026-12-21",
-   "p0": 161.86,
+   "id": "2612220716",
+   "day": "2026-12-22",
+   "p0": 161.646,
    "action": "hold",
    "views": {
     "news": "flat",
     "chart": "flat",
     "judge": "flat"
    },
-   "size": 0.0,
+   "size": 1.0,
    "news_search": false,
    "answer": null,
    "atr_d": 0.911,
    "why": {
-    "news": "ခရစ္စမတ်ပတ်ဖြစ်လို့ ဈေးကွက်ပါးပြီး အစိုးရကြားဝင်စွက်ဖက်မှု စောင့်ကြည့်နေရတဲ့အတွ…",
-    "chart": "Daily trend က အတက်ဘက်မှာ ရှိပေမဲ့ စျေးက 20d high 162.19 နား ရောက်နေလို့ ခဏ စောင…",
-    "risk": "လက်ရှိ ဖွင့်ထားတဲ့ position ရှိနေသေးတာကြောင့် နောက်ထပ် trade အသစ် မယူသင့်ပါဘူး။",
-    "rio": "လက်ရှိ buy position ကို ဒီအတိုင်း ဆက်ကိုင်ထားတာ အကောင်းဆုံးပါပဲ။ သတင်းနဲ့ chart က ငြိမ်နေသလို Risk …"
+    "news": "မနက်ဖြန် US PCE ဒေတာမထွက်ခင်နဲ့ ခရစ္စမတ်နားနီးနေလို့ ဈေးကငြိမ်ပြီး အကဲခတ်နေကြတု…",
+    "chart": "",
+    "risk": "လက်ရှိဖွင့်ထားတဲ့ ပို့သ်မရှိသလို အင်္ဂါနေ့လည်းဖြစ်တာကြောင့် ပုံမှန်ဆိုဒ် (Size …",
+    "rio": "မနက်ဖြန် PCE ဒေတာမထွက်ခင်နဲ့ ခရစ္စမတ်နားနီးနေလို့ သတင်းရော ဇယားပါ ဘက်မလိုက်ဘဲ ငြိမ်နေတယ်။ ဒီနေ့တော့…"
    },
    "lessons": []
   },
@@ -237,9 +241,9 @@
      "pct": 50
     },
     "week": {
-     "calls": 1,
+     "calls": 2,
      "right": 1,
-     "pct": 100
+     "pct": 50
     }
    },
    "chart": {
@@ -249,9 +253,9 @@
      "pct": 50
     },
     "week": {
-     "calls": 4,
+     "calls": 5,
      "right": 3,
-     "pct": 75
+     "pct": 60
     }
    },
    "judge": {
@@ -261,9 +265,9 @@
      "pct": 50
     },
     "week": {
-     "calls": 1,
+     "calls": 2,
      "right": 1,
-     "pct": 100
+     "pct": 50
     }
    }
   },
