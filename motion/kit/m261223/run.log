@@ -1,0 +1,40 @@
+== voice m261223 Tue Dec 22 08:23:55 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 38.52 segments 30 lines 10
+0 0.05-5.96 5.91s ရာမန်ဆိုင်ရှေ့မှာ သူငယ်ချင်းကို ဒီလို ခေါ်နေတုန်းလား? မမှားဘူး၊ ဒါပေမဲ့ စာအုပ်ထဲကလိုပဲ။
+1 6.83-10.21 3.38s Pattern လေးခု ချိတ်လိုက်ရင် သူငယ်ချင်းလို ပေါ့ပေါ့ပါးပါးလေး ခေါ်တတ်သွားမယ်။
+2 11.03-14.02 2.99s အရင်ဆုံး でいい။ ဒီမှာ ရလား ဆိုပြီး မေးတာ။
+3 14.61-17.3 2.69s ပြီးတော့ そうじゃん။ စားကောင်းမယ့်ပုံပဲ ဆိုတာ ပေါ့။
+4 18.03-20.7 2.67s နောက် にする။ ကိုယ်က ဒါ မှာမယ် ဆိုတာ။
+5 21.54-24.46 2.92s နောက်ဆုံး 買っとくね။ လက်မှတ် အရင်ဝယ်ထားမယ်နော် ပေါ့။
+6 25.42-26.42 1.00s ကဲ၊ လေးခုလုံး ချိတ်လိုက်မယ်။
+7 27.28-29.51 2.23s ဒီတစ်ခါ Yui အလှည့်။ Pattern က အတူတူပဲ။
+8 30.32-33.7 3.38s ဆရာတို့ အထက်လူကြီးတို့ကိုတော့ こちらでよろしいですか လို့ မေးနော်။
+9 34.95-38.46 3.51s ရာမန်ဆိုင်မှာ သူငယ်ချင်းကို ဒီဆိုင်ရလားလို့ မေးချင်ရင်၊ မင်း ဘယ်လို ပြောမလဲ?
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+rio recorded with gemini-3.8-flash-tts
+rio sec 16.38 segments 13 lines 8
+0 0-1.4 1.40s ここでラーメンを食べませんか。
+1 2.11-2.49 0.38s ここでいい？
+2 3.29-4.1 0.81s 美味しそうじゃん！
+3 5-5.86 0.86s 私は味噌にする！
+4 6.64-7.3 0.66s 先に買っとくね！
+5 8-13.12 5.12s ここでいい？美味しそうじゃん！私は味噌にする！先に買っとくね！
+6 13.81-14.85 1.04s ねえ、お昼どうする？
+7 15.45-16.35 0.90s オッケー、あそこにしよう！
+yui recorded with gemini-3.8-flash-tts
+yui sec 9.15 segments 7 lines 3
+0 0-2.03 2.03s お疲れ！ お腹すいたね。
+1 2.79-3.77 0.98s いいね、そうしよう！
+2 4.52-9.12 4.60s あそこでいい？安そうじゃん！私はカレーにする！先に席取っとくね！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
