@@ -38,3 +38,34 @@ gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is current
 gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
 gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
 == exit 0
+== render m261223 Tue Dec 22 08:40:52 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 2s
+ye_voice: 38.5s converted in 91s
+jp.json [[0.35,2.33],[3.23,4.58],[5.48,5.86],[6.76,7.57],[8.47,9.33],[10.23,10.89],[11.79,15.62],[16.52,17.5],[18.4,19.44],[20.34,24.24],[25.14,26.02]]
+off.json {"no":3.4,"rv":[1,1.1,0.8,1.05],"of1":[0,0.78,2.05,3.18],"of2":[0,0.89,1.69,2.91],"sono":1.5}
+DUR 88.3 S 16.4 42.4 50.4 61.0 R 66.1 Q 72.7 ans 79.9 O 84.8 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+9s frame-0
+40s frame-900
+56s frame-1800
+74s frame-2700
+90s frame-3600
+106s frame-4500
+117s video-done
+118s audio-rendered
+118s saved
+{"bytes":60797123,"voice":true,"peak":0.9,"frames":5298,"audioPackets":0,"rms":[0.133,0.126,0.172,0.193,0.173,0.137,0.136,0.136,0.147,0.139,0.136,0.163,0.162,0.139,0.109,0.109,0.163,0.112,0.183,0.166,0.151,0.146,0.115,0.18,0.136,0.139,0.162,0.109,0.177,0.112],"bad":{"bad":[["overlap おいしそうじゃん！ / 美味しそうじゃん！",[70.8,[340,546,601,598],[210,464,708,563]]],["overlap わたしはみそにする！ / 私は味噌にする！",[72.2,[324,546,616,599],[238,467,679,561]]],["overlap さきにかっとくね！ / 先に買っとくね！",[70.8,[471,1216,730,1267],[379,1134,819,1229]]],["overlap လက်မှတ် အရင်ဝယ်ထားမယ်! / さきにかっとくね！",[70.8,[362,1258,835,1356],[471,1216,730,1267]]]],"cuts":[["glitch",[74,212],[78,191],[51,29]],["whip",[61,73],[98,109],[199,199]],["zoom",[164,182],[74,106],[37,31]],["split",[51,97],[50,123],[41,151]],["slash",[44,138],[57,54],[52,43]],["spin",[84,78],[18,2],[170,164]],["bars",[108,124],[99,101],[89,58]],["iris",[69,106],[90,67],[116,67]],["zoom",[67,102],[74,94],[98,41]],["split",[80,47],[58,36],[28,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 62738519
+{"bytes":62738519,"ended":true,"dur":88.3,"w":1080,"h":1920,"audioBytes":1884850,"framesSeen":2646,"e":""}
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
