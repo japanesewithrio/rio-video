@@ -1,13 +1,13 @@
 {
- "time_jst": "2026-12-22 08:17",
- "price": 161.674,
- "change_24h": 0.016,
+ "time_jst": "2026-12-22 09:17",
+ "price": 161.73,
+ "change_24h": 0.072,
  "high_24h": 161.934,
  "low_24h": 161.41,
- "week_change": -0.056,
+ "week_change": -0.052,
  "trend": "up",
- "rsi": 51.0,
- "atr": 0.128,
+ "rsi": 53.8,
+ "atr": 0.123,
  "paper": {
   "balance": 898.96,
   "start": 1000.0,
@@ -67,8 +67,8 @@
   "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
   "backtest_30d": {
    "trades": 10,
-   "pnl": 11.53,
-   "win_rate": 50.0
+   "pnl": -1.01,
+   "win_rate": 40.0
   },
   "rules": "EMA20/EMA50 trend + RSI, ONLY in the direction of the daily trend (daily close vs 50-day EMA), stop 3xATR, target 2R (6xATR), $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
   "backtest_2y": "old rules: about break-even over ~2.7 years on USD/JPY and lost on 6/6 pairs over 2 years; A3 rules: +12.7R on 6 pairs over 2 years, profit factor 1.01 - still no proven edge (fx/research4.json)"
@@ -76,9 +76,9 @@
  "daily_bots": {
   "B": {
    "label": "Bot B – နေ့စဉ် Breakout (20)",
-   "balance": 1000.72,
+   "balance": 1000.78,
    "stopped": null,
-   "hold_usdjpy_instead": 1020.22,
+   "hold_usdjpy_instead": 1021.45,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -107,9 +107,9 @@
   },
   "C": {
    "label": "Bot C – နေ့စဉ် Trend (EMA20/100)",
-   "balance": 997.97,
+   "balance": 998.02,
    "stopped": null,
-   "hold_usdjpy_instead": 1020.22,
+   "hold_usdjpy_instead": 1021.45,
    "open_position": {
     "pair": "USD/JPY",
     "side": "buy",
@@ -149,15 +149,15 @@
   },
   "E": {
    "label": "Bot E – 60/40 (US စတော့/bond) + လှုပ်ရှားမှု ထိန်း",
-   "balance": 1012.19,
+   "balance": 1014.22,
    "open_position": null,
    "holdings_pct": {
-    "SPY": 50.0,
-    "IEF": 32.1
+    "SPY": 50.2,
+    "IEF": 31.9
    },
    "cash_pct": 17.9,
    "rebalances": 1,
-   "return_pct": 1.22,
+   "return_pct": 1.42,
    "scorecard": {
     "since": "2026-12-13",
     "months": 0.3,
@@ -170,11 +170,11 @@
     "ready": false
    },
    "stopped": null,
-   "hold_spy_instead": 1034.7,
+   "hold_spy_instead": 1040.52,
    "rules": "hold US stocks (SPY) 60% + US 7-10y bonds (IEF) 40%, scaled so the mix moves about 10%/yr (never more than 100% invested), rebalanced at the close when a weight drifts >5 points or a new month starts; dividends counted (adjusted prices); 0.05% cost per trade; prices in USD; sells everything if $250 below the start; paper money"
   }
  },
- "daily_bots_updated_jst": "2026-12-21 09:16",
+ "daily_bots_updated_jst": "2026-12-22 09:17",
  "daily_bots_note": "Bot B (daily 20-day breakout, 3xATR stop) and Bot C (daily EMA20/100 trend, 3xATR stop) each start with $1000 fake money, $10 risk/trade, swap counted. Research: profitable on 2010-2019 (train) AND 2020-2026 (unseen test), but only ~3 trades per year and helped by the strong 2021-2024 USD/JPY uptrend. fx/research2.json tested the same rules on 11 pairs since 2010: they lost on 9 of 11 (profit factor 0.78), so Bot C's USD/JPY edge is probably luck; Bot C+ (11 pairs) was turned off.",
  "real_money_checklist": "ALL of: >=6 months of paper trading, >=30 closed trades, profit factor > 1.3, max drawdown < $100 (10%, measured on closed trades; open trades can add more). Even then: tiny size only. Not financial advice.",
  "ai_team": {
