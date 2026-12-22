@@ -1,5 +1,5 @@
 {
- "next": "f1",
+ "next": "f3",
  "rotation": [
   "f2",
   "f1",
@@ -57,6 +57,13 @@
    "name": "m261222",
    "place": "病院 (hospital)",
    "topic": "大丈夫 - 5 meanings at the hospital (I'm fine now/no thanks/don't worry/worried/are you OK)"
+  },
+  {
+   "date": "2026-12-23",
+   "format": "f1",
+   "name": "m261223",
+   "place": "ラーメン屋 (ramen shop ticket machine)",
+   "topic": "suggesting where to eat with a friend: 〜でいい？ / 〜そうじゃん / 〜にする / 〜とくね"
   }
  ]
 }
