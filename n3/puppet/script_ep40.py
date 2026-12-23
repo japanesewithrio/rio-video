@@ -43,7 +43,7 @@ def bank(lt, t):
     for i in range(4):
         s += "<rect x='%d' y='-38' width='34' height='150' fill='#f5f0e3' %s/>" % (-125 + i * 72, LN)
     s += "<rect x='-160' y='112' width='320' height='28' fill='#e9e2d0' %s/><text y='-80' font-size='36' fill='#3b2a24' %s>銀行</text>" % (LN, JF)
-    s += "<rect x='-110' y='0' width='220' height='70' rx='8' fill='#ffffff' %s/><text y='47' font-size='34' fill='#d8362a' %s>12/31〜1/3 休業</text>" % (LN, JF)
+    s += "<rect x='-140' y='0' width='280' height='70' rx='8' fill='#ffffff' %s/><text y='45' font-size='28' fill='#d8362a' %s>12/31〜1/3 休業</text>" % (LN, JF)
     return s + "</g>"
 def atm(lt, t):
     s = _pop(lt, 890, 300) + "<rect x='-130' y='-150' width='260' height='300' rx='18' fill='#7fa6c9' %s/><rect x='-100' y='-120' width='200' height='130' rx='8' fill='#eaf6ff' %s/>" % (LN, LN)
