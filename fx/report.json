@@ -1,12 +1,12 @@
 {
- "time_jst": "2026-12-23 19:16",
- "price": 161.764,
- "change_24h": 0.215,
+ "time_jst": "2026-12-23 20:16",
+ "price": 161.732,
+ "change_24h": 0.116,
  "high_24h": 161.806,
- "low_24h": 161.458,
- "week_change": -0.291,
+ "low_24h": 161.502,
+ "week_change": -0.383,
  "trend": "up",
- "rsi": 59.5,
+ "rsi": 55.8,
  "atr": 0.09,
  "paper": {
   "balance": 898.96,
