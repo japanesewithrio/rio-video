@@ -1,5 +1,5 @@
 {
- "next": "f3",
+ "next": "f2",
  "rotation": [
   "f2",
   "f1",
@@ -64,6 +64,13 @@
    "name": "m261223",
    "place": "ラーメン屋 (ramen shop ticket machine)",
    "topic": "suggesting where to eat with a friend: 〜でいい？ / 〜そうじゃん / 〜にする / 〜とくね"
+  },
+  {
+   "date": "2026-12-24",
+   "format": "f3",
+   "name": "m261224",
+   "place": "アパート (apartment, friend visits, kotatsu)",
+   "topic": "hosting a friend at home: 適当に座っててね / 〜ててごめんね / 遠慮しないでね / ゆっくりしてってね (room warms up on a thermometer)"
   }
  ]
 }
