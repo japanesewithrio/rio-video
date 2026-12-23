@@ -32,10 +32,10 @@ def wallet(lt, t):
     s += "<rect x='-130' y='-30' width='260' height='170' rx='22' fill='#a8683a' %s/><rect x='-110' y='-10' width='220' height='20' rx='6' fill='#c98a58'/><circle cx='90' cy='70' r='16' fill='#f2c14e' %s/>" % (LN, LN)
     return s + "</g>"
 def cards(lt, t):
-    s = _pop(lt, 890, 300)
+    s = _pop(lt, 890, 330)
     for i, c in enumerate(("#f7c6d0", "#cfe9f7", "#d9f0c8", "#ffe9a8", "#e3d4f5", "#ffd2a8")):
-        s += "<rect x='%d' y='%d' width='120' height='76' rx='9' fill='%s' %s/>" % (-190 + (i % 3) * 130, -100 + (i // 3) * 90, c, LN)
-    return s + "<text y='-125' font-size='52' fill='#d8362a' %s>カード じゅうにまい</text></g>" % JF
+        s += "<rect x='%d' y='%d' width='116' height='74' rx='9' fill='%s' %s/>" % (-125 + (i % 2) * 134, -105 + (i // 2) * 88, c, LN)
+    return s + "<text y='-135' font-size='48' fill='#d8362a' %s>カード 12まい</text></g>" % JF
 def phone(lt, t):
     s = _pop(lt, 890, 300) + "<rect x='-85' y='-150' width='170' height='300' rx='26' fill='#2f3a46' %s/><rect x='-70' y='-125' width='140' height='250' rx='12' fill='#ffffff'/>" % LN
     for i, c in enumerate(("#f7c6d0", "#cfe9f7", "#d9f0c8", "#ffe9a8", "#e3d4f5", "#ffd2a8")):
