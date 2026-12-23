@@ -80,3 +80,53 @@ TypeError: fetch failed
 
 Node.js v22.24.0
 == exit 1
+== voice m261224 Wed Dec 23 08:45:49 UTC 2026
+mm sec 37.42 segments 20 lines 10
+0 0.01-5.48 5.47s သူငယ်ချင်း အိမ်လာလည်တဲ့အခါ ဒီလို ပြောနေတုန်းလား? မမှားဘူး၊ ဒါပေမဲ့ သူစိမ်းဆန်လွန်းတယ်။
+1 6.85-9.52 2.67s Pattern လေးခု ချိတ်လိုက်ရင် တကယ့်သူငယ်ချင်းလို ပြောတတ်သွားမယ်။
+2 10.43-13.68 3.25s အရင်ဆုံး ကြိုက်တဲ့နေရာ ထိုင်ခိုင်းလိုက်။ ကြိုက်သလို ထိုင်နေနော် ပေါ့။
+3 14.54-18 3.46s ပြီးရင် အိမ်ပွနေတာကို တောင်းပန်လိုက်။ ပွနေလို့ ဆောရီးနော် ပေါ့။
+4 18.97-21.69 2.72s နောက်ပြီး ရှက်မနေနဲ့လို့ ပြော။ ရှက်မနေနဲ့နော် ပေါ့။
+5 22.53-25.2 2.67s နောက်ဆုံး ဖြည်းဖြည်းချင်း နေသွားပါလို့ ပြော။ ဒါက အရေးကြီးဆုံးပဲ။
+6 26.18-27.07 0.89s ကဲ၊ လေးခုလုံး ချိတ်လိုက်မယ်။
+7 28.6-30.62 2.02s ဒီတစ်ခါ Yui အလှည့်။ Pattern က အတူတူပဲ။
+8 31.51-34.05 2.54s ဆရာတို့ အထက်လူကြီးတို့ကိုတော့ ဒီလို ယဉ်ယဉ်ကျေးကျေး ပြောနော်။
+9 34.55-37.33 2.78s သူငယ်ချင်းက အိမ်ရှေ့ ရောက်နေပြီတဲ့။ မင်း ဘယ်လို ပြောမလဲ?
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+rio sec 25.37 segments 15 lines 9
+0 0-1.54 1.54s どうぞ。そこに座ってください。
+1 2.6-3.54 0.94s 適当に座っててね！
+2 4.43-5.42 0.99s 散らかっててごめんね。
+3 6.42-7.18 0.76s 遠慮しないでね。
+4 8.09-8.83 0.74s ゆっくりしてってね！
+5 9.78-15.89 6.11s 適当に座っててね！散らかっててごめんね。遠慮しないでね。ゆっくりしてってね！
+6 16.94-19.43 2.49s お邪魔します。外、寒かった…
+7 20.43-23.04 2.61s マジで？ちょうどお腹すいてた！
+8 24.11-25.28 1.17s どうぞ、おくつろぎください。
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+yui sec 10.20 segments 7 lines 3
+0 0.2-1.19 0.99s お邪魔します…
+1 1.94-4 2.06s ありがとう！なんかほっとする！
+2 4.69-9.86 5.17s こたつ入っててね！お茶しかなくてごめんね。気にしないでね。ご飯食べてってね！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.5-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+== exit 0
