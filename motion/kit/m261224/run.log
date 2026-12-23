@@ -130,3 +130,37 @@ gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is current
 gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
 gemini-3.5-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
 == exit 0
+== render m261224 Wed Dec 23 09:10:19 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 2s
+ye_voice: 37.4s converted in 88s
+jp.json [[0.35,1.34],[2.24,3.73],[4.63,5.57],[6.47,7.46],[8.36,9.12],[10.02,10.76],[11.66,15.69],[16.59,18.65],[19.55,22.04],[22.94,27.19],[28.09,30.7],[31.6,32.77]]
+off.json {"no":4.3,"of1":[0,1.18,2.36,3.34],"of2":[0,1.2,2.54,3.49],"q2":2.1}
+DUR 95.3 S 14.4 42.6 51.8 65.7 R 73.0 Q 80.3 ans 86.7 O 91.9 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+8s frame-0
+40s frame-900
+55s frame-1800
+70s frame-2700
+87s frame-3600
+103s frame-4500
+117s frame-5400
+122s video-done
+123s audio-rendered
+124s saved
+{"bytes":68924577,"voice":true,"peak":1.02,"frames":5718,"audioPackets":0,"rms":[0.183,0.132,0.173,0.182,0.155,0.124,0.124,0.146,0.098,0.094,0.146,0.122,0.117,0.166,0.129,0.129,0.187,0.102,0.124,0.177,0.099,0.121,0.125,0.147,0.121,0.121,0.124,0.094,0.117,0.127,0.145,0.101],"bad":{"bad":[["overlap 本 / 服",[28.5,[649,925,691,965],[683,926,724,966]]],["overlap ゴミ / 漫画",[28.3,[1216,924,1288,964],[1194,925,1277,966]]],["overlap 本 / 本",[29.1,[633,925,675,965],[650,925,692,965]]],["edge ゴミ",[28.3,1216,924,1288,964]],["edge 漫画",[28.3,1194,925,1277,966]],["edge 服",[29.1,1238,926,1279,966]],["edge အကုန် ချိတ်လိုက်မယ်!",[51.5,194,155,883,266]],["overlap ちらかっててごめんね。 / 散らかっててごめんね。",[78.3,[311,543,624,600],[169,463,737,567]]],["overlap てきとうに すわっててね！ / 適当に座っててね！",[76.9,[291,543,650,602],[209,464,708,563]]],["overlap ကြိုက်သလို ထိုင်နေနော်! / てきとうに すわっててね！",[76.9,[288,592,676,683],[291,543,650,602]]],["overlap えんりょしないでね。 / 遠慮しないでね。",[79.9,[326,546,609,599],[238,468,666,561]]],["overlap ゆっくりしてってね！ / ゆっくりしてってね！",[78.3,[455,1215,745,1269],[326,1132,876,1234]]],["overlap ဖြည်းဖြည်းချင်း နေသွားနော်! / ゆっくりしてってね！",[78.3,[366,1259,832,1357],[455,1215,745,1269]]]],"cuts":[["glitch",[133,172],[128,161],[88,78]],["whip",[69,104],[72,96],[97,73]],["zoom",[88,99],[63,122],[13,86]],["split",[108,167],[96,151],[75,137]],["slash",[67,143],[57,78],[51,37]],["spin",[107,89],[18,2],[42,62]],["bars",[55,73],[43,139],[22,226]],["iris",[44,203],[57,168],[103,67]],["zoom",[74,101],[80,98],[109,53]],["split",[86,60],[61,44],[25,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 71024089
+{"bytes":71024089,"ended":true,"dur":95.3,"w":1080,"h":1920,"audioBytes":2038502,"framesSeen":2857,"e":""}
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.5-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.5-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.5-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+== exit 0
