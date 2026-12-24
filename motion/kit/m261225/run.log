@@ -1,0 +1,39 @@
+== voice m261225 Thu Dec 24 08:20:08 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 35.62 segments 23 lines 14
+0 0.01-5.68 5.67s စာတိုက်မှာ どうも ဆိုတာ ကျေးဇူးတင်တာပဲလို့ပဲ သိထားတာလား? ဂျပန်တွေက ဒီတစ်လုံးကို ငါးမျိုး သုံးတယ်။
+1 6.58-7.73 1.15s သူငယ်ချင်းနဲ့ စာတိုက်မှာ တွေ့ရင်
+2 8.01-8.6 0.59s ဟိုင်းလို့ နှုတ်ဆက်တာ။
+3 9.27-10.6 1.33s ဖောင်ဖြည့်ဖို့ ဘောပင် ကမ်းပေးရင်
+4 10.89-11.4 0.51s ကျေးဇူးတင်တာ။
+5 12.12-13.5 1.38s တန်းစီတာ မှားနေလို့ ပြောရင်
+6 13.8-15.79 1.99s တောင်းပန်တာ။ ကျေးဇူးတင်တာ တစ်မျိုးတည်း မဟုတ်ဘူးနော်။
+7 16.63-18.62 1.99s စာတိုက်ဝန်ထမ်းက ကျေးဇူးတင်ပါတယ်လို့ ပြောရင်
+8 18.98-20.09 1.11s သွားတော့မယ်နော်လို့ နှုတ်ဆက်တာ။
+9 20.75-21.95 1.20s ပါဆယ် မရောက်သေးဘူးဆိုရင်
+10 22.29-24.3 2.01s ဘာကြောင့်မှန်း မသိဘူး၊ တစ်မျိုးကြီးပဲလို့ ပြောတာ။
+11 25.51-26.57 1.06s ငါးမျိုးလုံး ပြန်နားထောင်ကြည့်ရအောင်။
+12 27.4-32.41 5.01s ကဲ၊ မေးခွန်းလေး။ စာတိုက်ဝန်ထမ်းက ကူညီပေးတယ်၊ ကျေးဇူးတင်ချင်တယ်။ တိုတိုလေး ဘယ်လို ပြောမလဲ?
+13 33.98-35.45 1.47s မှန်လား? စာတိုက်သွားရင် သုံးကြည့်နော်။
+rio recorded with gemini-3.8-flash-tts
+rio sec 10.30 segments 9 lines 6
+0 0-0.48 0.48s あ、どうも〜。
+1 1.38-1.87 0.49s あ、どうも！
+2 2.4-3.21 0.81s あ、どうもすみません！
+3 4.05-4.73 0.68s じゃあ、どうも〜。
+4 5.88-8.01 2.13s どうも変だなあ…。
+5 9.01-10.28 1.27s あ、どうも！ 助かります。
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+yui recorded with gemini-3.8-flash-tts
+yui sec 9.17 segments 8 lines 5
+0 0.01-1.25 1.24s おっ、久しぶり！
+1 2.07-2.96 0.89s はい、ペン、どうぞ。
+2 4.07-5.12 1.05s あ、その列、こっちですよ。
+3 5.93-6.88 0.95s ありがとうございました。
+4 7.75-8.93 1.18s 荷物、まだ来ないね。
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
