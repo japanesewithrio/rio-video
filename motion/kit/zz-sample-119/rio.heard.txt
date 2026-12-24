@@ -1,0 +1,3 @@
+model gemini-3.5-flash-lite
+[ 0m0s694ms - 0m3s244ms ] 救急 です 。 え 、 桜町 1 の 2 の 3 です 。
+[ 0m3s484ms - 0m5s734ms ] 友達 が 急 に 倒れ まし た 。

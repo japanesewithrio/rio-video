@@ -1,0 +1,26 @@
+== voice zz-sample-119 Thu Dec 24 06:48:22 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 20.85 segments 14 lines 6
+0 0.01-2.78 2.77s ဂျပန်မှာ အရေးပေါ်ဖုန်း ခေါ်လိုက်ရင် ပထမဆုံး ဒီလို မေးလိမ့်မယ်။
+1 3.36-7.56 4.20s မီးလောင်တာလား၊ လူနာလား လို့ မေးတာ။ လူနာဆိုရင် ဒီလို ပြန်ပြော။
+2 8.48-10.38 1.90s ပြီးရင် လိပ်စာ မေးမယ်။ အိမ်လိပ်စာကို ပြော။
+3 11.39-13.73 2.34s ဘာဖြစ်တာလဲ မေးရင် ဖြစ်တာကို တိုတိုပဲ ပြော။
+4 14.41-18.36 3.95s မှတ်ထား၊ မီးနဲ့ လူနာတင်ကားက တစ် တစ် ကိုး၊ ရဲက တစ် တစ် သုည။
+5 18.89-20.8 1.91s အရေးပေါ်ချိန်ကျမှ မမေ့သွားအောင် save ထားလိုက်နော်။
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+rio recorded with gemini-3.8-flash-tts
+rio sec 5.25 segments 4 lines 3
+0 0-1.99 1.99s 救急です！
+1 2.12-3.45 1.33s さくら町、いちのにのさんです。
+2 3.73-5.23 1.50s 友達が急に倒れました！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.5-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+yui recorded with gemini-3.8-flash-tts
+yui sec 4.78 segments 3 lines 3
+0 0-1.49 1.49s 火事ですか？救急ですか？
+1 2.32-3.4 1.08s 住所を教えてください。
+2 4.08-4.76 0.68s どうしましたか？
+== exit 0
