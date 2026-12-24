@@ -24,3 +24,34 @@ yui sec 4.78 segments 3 lines 3
 1 2.32-3.4 1.08s 住所を教えてください。
 2 4.08-4.76 0.68s どうしましたか？
 == exit 0
+== render zz-sample-119 Thu Dec 24 07:00:35 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 2s
+ye_voice: 20.9s converted in 48s
+jp.json [[0.35,1.79],[2.69,3.33],[4.23,5.31],[6.21,8.65],[9.55,10.2],[11.1,12.57]]
+off.json {}
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/home/runner/work/rio-video/rio-video/motion/kit/zz-sample-119/prep.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.24.0
+gemini-3.8-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+gemini-3.6-flash 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* 
+== exit 1
