@@ -1,5 +1,5 @@
 {
- "next": "f2",
+ "next": "f1",
  "rotation": [
   "f2",
   "f1",
@@ -71,6 +71,13 @@
    "name": "m261224",
    "place": "アパート (apartment, friend visits, kotatsu)",
    "topic": "hosting a friend at home: 適当に座っててね / 〜ててごめんね / 遠慮しないでね / ゆっくりしてってね (room warms up on a thermometer)"
+  },
+  {
+   "date": "2026-12-25",
+   "format": "f2",
+   "name": "m261225",
+   "place": "郵便局 (post office)",
+   "topic": "どうも - 5 meanings at the post office (hi/thanks/sorry/bye/somehow strange)"
   }
  ]
 }
