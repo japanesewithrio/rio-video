@@ -1,5 +1,5 @@
 {
- "time_jst": "2026-12-25 23:16",
+ "time_jst": "2026-12-26 00:17",
  "price": 161.8,
  "change_24h": -0.135,
  "high_24h": 162.034,
@@ -26,7 +26,7 @@
   "win_rate": 32.3,
   "scorecard": {
    "since": "2026-12-12",
-   "months": 0.4,
+   "months": 0.5,
    "trades": 1,
    "win_rate": 0.0,
    "profit_factor": 0.0,
