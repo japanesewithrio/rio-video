@@ -1,5 +1,5 @@
 {
- "next": "f1",
+ "next": "f3",
  "rotation": [
   "f2",
   "f1",
@@ -78,6 +78,13 @@
    "name": "m261225",
    "place": "郵便局 (post office)",
    "topic": "どうも - 5 meanings at the post office (hi/thanks/sorry/bye/somehow strange)"
+  },
+  {
+   "date": "2026-12-26",
+   "format": "f1",
+   "name": "m261226",
+   "place": "スーパー (supermarket checkout)",
+   "topic": "forgot wallet, borrowing money from a friend: 〜ちゃった / ごめん、貸して？ / 返すね / 次はおごるよ"
   }
  ]
 }
