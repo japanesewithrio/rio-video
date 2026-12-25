@@ -2,12 +2,13 @@
 const fs=require('fs');process.chdir(__dirname);const rd=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'),sr=24000,J=JSON.parse(rd('jp.json')),M=JSON.parse(rd('mm.json'));
 const out=[];let pos=0;const pack=(f,B)=>{const a=fs.readFileSync(f).subarray(44);return B.map(([s,e])=>{const c=Buffer.from(a.subarray(Math.round(Math.max(0,s-.05)*sr)*2,Math.round((e+.12)*sr)*2));let p=1;for(let i=0;i<c.length;i+=2)p=Math.max(p,Math.abs(c.readInt16LE(i)));const g=26000/p;for(let i=0;i<c.length;i+=2)c.writeInt16LE(Math.round(c.readInt16LE(i)*g),i);const r=[pos/sr,(pos+c.length/2)/sr];out.push(c,Buffer.alloc(sr));pos+=c.length/2+sr/2;return r;});};
 const jp=pack('jp.wav',J);const mm=pack('mm.wav',M),d=Buffer.concat(out),h0=Buffer.from(fs.readFileSync('jp.wav').subarray(0,44));h0.writeUInt32LE(36+d.length,4);h0.writeUInt32LE(d.length,40);fs.writeFileSync('voice-all.wav',Buffer.concat([h0,d]));
+const OFF={"no":4.3,"rv":[1,1.15,0.7,1.1],"of1":[0,1.76,3.43,4.35],"of2":[0,1.34,2.55,3.42],"sono":1.9};
 const voice=[],say=(v,at)=>{voice.push([...v,at]);return at+v[1]-v[0];},TL={voice};
-let t=say(jp[0],1.3)+.45;TL.hit=t+.02;t=say(jp[1],t);TL.m0=t+.35;TL.no=TL.m0+3.55;t=say(mm[0],TL.m0);TL.shut=t+.2;t=say(mm[1],TL.shut+.35)+.5;
-TL.B=t;TL.st=[];const rv=[1.04,1.15,1.07,.8];for(let k=0;k<4;k++){const s=t,n=s+.35,e=say(mm[2+k],n)+.2,q={s,rev:n+rv[k],say:e,vi:voice.length};t=say(jp[2+k],e);q.m=t+.12;q.re=t+.6;q.v2=voice.length;t=say(jp[2+k],q.re)+.65;TL.st.push(q);}
-TL.C=t;t=say(mm[6],t+.35);TL.of1=[0,1.32,3.15,4.63];TL.c={say:t+.35,vi:voice.length};t=say(jp[6],t+.35)+.3;TL.c.rep=t;TL.c.vr=voice.length;t=say(jp[7],t)+.7;
-TL.D=t;t=say(mm[7],t+.35)+.3;TL.of2=[0,1.73,3.15,4.62];TL.d={inv:t,ii:voice.length};t=say(jp[8],t)+.3;TL.d.say=t;TL.d.vi=voice.length;t=say(jp[9],t)+.25;TL.d.rep=t;TL.d.vr=voice.length;t=say(jp[10],t)+.7;
-TL.E=t;TL.sono=t+.35+1.69;t=say(mm[8],t+.35)+1.2;
+let t=say(jp[0],1.3)+.45;TL.hit=t+.02;t=say(jp[1],t);TL.m0=t+.35;TL.no=TL.m0+OFF.no;t=say(mm[0],TL.m0);TL.shut=t+.2;t=say(mm[1],TL.shut+.35)+.5;
+TL.B=t;TL.st=[];const rv=OFF.rv;for(let k=0;k<4;k++){const s=t,n=s+.35,e=say(mm[2+k],n)+.2,q={s,rev:n+rv[k],say:e,vi:voice.length};t=say(jp[2+k],e);q.m=t+.12;q.re=t+.6;q.v2=voice.length;t=say(jp[2+k],q.re)+.65;TL.st.push(q);}
+TL.C=t;t=say(mm[6],t+.35);TL.of1=OFF.of1;TL.c={say:t+.35,vi:voice.length};t=say(jp[6],t+.35)+.3;TL.c.rep=t;TL.c.vr=voice.length;t=say(jp[7],t)+.7;
+TL.D=t;t=say(mm[7],t+.35)+.3;TL.of2=OFF.of2;TL.d={inv:t,ii:voice.length};t=say(jp[8],t)+.3;TL.d.say=t;TL.d.vi=voice.length;t=say(jp[9],t)+.25;TL.d.rep=t;TL.d.vr=voice.length;t=say(jp[10],t)+.7;
+TL.E=t;TL.sono=t+.35+OFF.sono;t=say(mm[8],t+.35)+1.2;
 TL.R=t;t+=.9;TL.rec=[];TL.rv=[];for(let k=0;k<4;k++){TL.rec.push(t);TL.rv.push(voice.length);t=say(jp[2+k],t+.12)+.35;}
 TL.Q=t+.4;TL.cd=say(mm[9],TL.Q+.35)+.2;TL.ans=TL.cd+3;TL.av=voice.length;TL.O=say(jp[6],TL.ans+.15)+.8;const DUR=Math.ceil((TL.O+3.4)*10)/10;TL.S=[TL.B,TL.C,TL.D,TL.E];
 const C2=rd('../motion-02/content.js'),sl=(a,b)=>{const i=C2.indexOf(a),j=C2.indexOf(b,i);if(i<0||j<0)throw Error('shared '+a);return C2.slice(i,j);};
