@@ -1,0 +1,35 @@
+== voice m261226 Fri Dec 25 08:20:58 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 38.25 segments 29 lines 10
+0 0.03-6.67 6.64s စူပါမားကက် ကောင်တာမှာ ပိုက်ဆံအိတ်မေ့လာရင် သူငယ်ချင်းကို ဒီလို ပြောနေတုန်းလား? မမှားဘူး၊ ဒါပေမဲ့ စာအုပ်ထဲကလိုပဲ။
+1 7.26-10.53 3.27s Pattern လေးခု ချိတ်လိုက်ရင် သူငယ်ချင်းလို ပေါ့ပေါ့ပါးပါးလေး ပြောတတ်သွားမယ်။
+2 11.25-14.89 3.64s အရင်ဆုံး ちゃった။ မေ့လာခဲ့တာ၊ မှားသွားတာကို ပြောတာ။
+3 15.34-18.08 2.74s ပြီးတော့ 貸して။ ခဏလေး ချေးပါဦး ဆိုတာ ပေါ့။
+4 18.71-21.5 2.79s နောက် 返すね။ နောက်မှ ပြန်ပေးမယ်နော် ဆိုတာ။
+5 22.11-25.06 2.95s နောက်ဆုံး おごるよ။ နောက်တစ်ခါ ငါ တိုက်မယ် ဆိုတာ။
+6 25.92-27.23 1.31s ကဲ၊ လေးခုလုံး ချိတ်လိုက်မယ်။
+7 27.76-30.07 2.31s ဒီတစ်ခါ Yui အလှည့်။ Pattern က အတူတူပဲ။
+8 30.83-34.14 3.31s ဆရာတို့ အထက်လူကြီးတို့ကိုတော့ お貸しいただけませんか လို့ ပြောနော်။
+9 35.18-38.19 3.01s စူပါမားကက်မှာ သူငယ်ချင်းဆီက ပိုက်ဆံ ချေးချင်ရင်၊ မင်း ဘယ်လို ပြောမလဲ?
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+rio recorded with gemini-3.8-flash-tts
+rio sec 19.19 segments 19 lines 8
+0 0.03-1.91 1.88s 財布を忘れました。貸してください。
+1 2.72-4.14 1.42s 財布忘れちゃった！
+2 4.83-6.25 1.42s ごめん、ちょっと貸して？
+3 6.91-7.56 0.65s あとで返すね！
+4 8.1-8.93 0.83s 次はおごるよ！
+5 9.57-15.14 5.57s 財布忘れちゃった！ごめん、ちょっと貸して？あとで返すね！次はおごるよ！
+6 15.63-17.39 1.76s ねえ、お会計は千円だよ。
+7 18.02-19.13 1.11s オッケー、貸すよ！
+yui recorded with gemini-3.8-flash-tts
+yui sec 7.96 segments 6 lines 3
+0 0.01-1.37 1.36s お会計、八百円だって。
+1 1.88-2.89 1.01s いいよ、気にしないで！
+2 3.54-7.94 4.40s 現金忘れちゃった！ごめん、千円貸して？明日返すね！今度はおごるよ！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
