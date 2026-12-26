@@ -1,5 +1,5 @@
 {
- "next": "f3",
+ "next": "f2",
  "rotation": [
   "f2",
   "f1",
@@ -85,6 +85,13 @@
    "name": "m261226",
    "place": "スーパー (supermarket checkout)",
    "topic": "forgot wallet, borrowing money from a friend: 〜ちゃった / ごめん、貸して？ / 返すね / 次はおごるよ"
+  },
+  {
+   "date": "2026-12-27",
+   "format": "f3",
+   "name": "m261227",
+   "place": "ドラッグストア (drugstore, friend has a cold)",
+   "topic": "recommending to a sick friend: 〜らしいよ / 〜のほうが〜よ / 〜てみたら？ / 〜といいね (shopping basket fills with items)"
   }
  ]
 }
