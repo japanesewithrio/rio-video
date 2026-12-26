@@ -106,3 +106,48 @@ gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is current
 gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
 gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
 == exit 1
+== render m261227 Sat Dec 26 09:10:15 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 3s
+ye_voice: 35.8s converted in 148s
+jp.json [[0.35,4.17],[5.07,6.47],[7.37,8.61],[9.51,10.56],[11.46,12.38],[13.28,14.4],[15.3,19.98],[20.88,23.29],[24.19,26.37],[27.27,33.84],[34.74,36.46],[37.36,38.33]]
+off.json {"no":2.55,"of1":[0,1.32,2.39,3.58],"of2":[0,1.97,3.7,5.29],"q2":2.12}
+DUR 102.3 S 15.9 45.7 56.2 71.3 R 78.2 Q 86.4 ans 93.0 O 98.8 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+10s frame-0
+46s frame-900
+65s frame-1800
+85s frame-2700
+105s frame-3600
+125s frame-4500
+143s frame-5400
+156s video-done
+157s audio-rendered
+158s saved
+{"bytes":78607629,"voice":true,"peak":1,"frames":6138,"audioPackets":0,"rms":[0.128,0.165,0.195,0.185,0.196,0.131,0.131,0.194,0.115,0.11,0.167,0.14,0.135,0.164,0.172,0.172,0.14,0.141,0.126,0.14,0.118,0.15,0.161,0.183,0.116,0.116,0.131,0.11,0.135,0.171,0.154,0.141],"bad":{"bad":[["overlap ပေါ့ပေါ့ပါးပါး အကြံပေး / ごくごく！",[38.1,[195,353,884,451],[682,443,942,499]]],["overlap မြန်မြန် ကောင်းပါစေလို့ ပြော / 36.5℃",[45.4,[135,352,947,451],[760,359,958,412]]],["edge အကုန် ချိတ်လိုက်မယ်!",[55.8,194,155,883,266]],["overlap こっちのほうが やすいよ。 / こっちのほうが安いよ。",[84.1,[294,534,641,595],[177,456,735,560]]],["overlap ဒီဟာက ပိုပေါတယ်နော်။ / こっちのほうが やすいよ。",[84.1,[286,585,673,675],[294,534,641,595]]],["overlap これ、よく きくらしいよ。 / これ、よく効くらしいよ。",[82.5,[293,543,643,602],[175,468,740,565]]],["overlap ဒါ ထိရောက်တယ်တဲ့နော်။ / これ、よく きくらしいよ。",[82.5,[278,591,683,683],[293,543,643,602]]],["overlap とりあえず のんでみたら？ / とりあえず飲んでみたら？",[86.1,[294,541,655,602],[177,466,760,566]]],["overlap အရင် သောက်ကြည့်လိုက်ပါလား။ / とりあえず のんでみたら？",[86.1,[213,586,748,690],[294,541,655,602]]],["overlap はやく なおるといいね！ / 早く治るといいね！",[84.1,[434,1205,764,1263],[348,1125,849,1224]]],["overlap မြန်မြန် ကောင်းပါစေနော်! / はやく なおるといいね！",[84.1,[391,1255,806,1347],[434,1205,764,1263]]]],"cuts":[["glitch",[89,184],[88,170],[46,74]],["whip",[56,109],[82,97],[176,63]],["zoom",[145,87],[95,99],[112,46]],["split",[94,74],[83,70],[65,56]],["slash",[91,181],[69,110],[52,42]],["spin",[84,117],[18,2],[63,84]],["bars",[58,103],[51,157],[41,229]],["iris",[33,205],[49,175],[90,79]],["zoom",[92,114],[102,133],[100,129]],["split",[80,107],[57,70],[27,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 80874933
+{"bytes":80874933,"ended":true,"dur":102.3,"w":1080,"h":1920,"audioBytes":2201830,"framesSeen":3068,"e":""}
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+node:internal/deps/undici/undici:15503
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async api (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:15:15)
+    at async transcribe (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:29:15)
+    at async /home/runner/work/rio-video/rio-video/motion/kit/voice.js:38:162 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:6527:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:2433:17)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT',
+    [Symbol(undici.error.UND_ERR)]: true,
+    [Symbol(undici.error.UND_ERR_HEADERS_TIMEOUT)]: true
+  }
+}
+
+Node.js v22.24.0
+== exit 0
