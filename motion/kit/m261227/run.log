@@ -1,0 +1,55 @@
+== voice m261227 Sat Dec 26 08:23:51 UTC 2026
+mm recorded with gemini-3.8-flash-tts
+mm sec 35.82 segments 22 lines 10
+0 0.02-4.47 4.45s ဆေးဆိုင်မှာ သူငယ်ချင်းကို ဒီလို ပြောနေတုန်းလား? မမှားဘူး၊ ဒါပေမဲ့ ဆိုင်ဝန်ထမ်းလို ကြားရတယ်။
+1 4.99-7.41 2.42s Pattern လေးခု ချိတ်လိုက်ရင် တကယ့်သူငယ်ချင်းလို ပြောတတ်သွားမယ်။
+2 8.13-11.64 3.51s အရင်ဆုံး ဒီဆေးက ထိရောက်တယ်တဲ့ဆိုတာ ပြော။ ကြားဖူးတာလေး ပြောသလိုမျိုးပေါ့။
+3 12.22-14.86 2.64s ပြီးရင် ဈေးနှိုင်းပေး။ ဒီဟာက ပိုပေါတယ်နော် ပေါ့။
+4 15.71-18.79 3.08s နောက်ပြီး ပေါ့ပေါ့ပါးပါးလေး အကြံပေး။ အရင် သောက်ကြည့်လိုက်ပါလား ပေါ့။
+5 19.78-22.47 2.69s နောက်ဆုံး မြန်မြန် ကောင်းပါစေလို့ ပြော။ ဒါက အရေးကြီးဆုံးပဲ။
+6 23.4-24.63 1.23s ကဲ၊ လေးခုလုံး ချိတ်လိုက်မယ်။
+7 25.84-27.89 2.05s ဒီတစ်ခါ Yui အလှည့်။ Pattern က အတူတူပဲ။
+8 28.92-31.45 2.53s ဆရာတို့ အလုပ်ရှင်တို့ကိုတော့ ဒီလို ယဉ်ယဉ်ကျေးကျေး ပြောနော်။
+9 32.76-35.77 3.01s သူငယ်ချင်းက အသားအရေ ခြောက်နေတယ်တဲ့။ မင်း ဘယ်လို ပြောမလဲ?
+node:internal/deps/undici/undici:15503
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async api (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:15:15)
+    at async transcribe (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:29:15)
+    at async /home/runner/work/rio-video/rio-video/motion/kit/voice.js:74:57 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:6527:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:2433:17)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT',
+    [Symbol(undici.error.UND_ERR)]: true,
+    [Symbol(undici.error.UND_ERR_HEADERS_TIMEOUT)]: true
+  }
+}
+
+Node.js v22.24.0
+rio recorded with gemini-3.8-flash-tts
+rio sec 21.71 segments 12 lines 9
+0 0-1.45 1.45s この薬をおすすめします。
+1 2.11-3.35 1.24s これ、よく効くらしいよ。
+2 4.05-5.1 1.05s こっちのほうが安いよ。
+3 5.9-6.82 0.92s とりあえず飲んでみたら？
+4 7.55-8.67 1.12s 早く治るといいね！
+5 9.39-14.72 5.33s これ、よく効くらしいよ。こっちのほうが安いよ。とりあえず飲んでみたら？早く治るといいね！
+6 15.45-17.63 2.18s 最近、肌がカサカサなんだよね…
+7 18.3-20.02 1.72s マジで？じゃあ、それにする！
+8 20.69-21.69 1.00s お大事にしてくださいね。
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+yui recorded with gemini-3.8-flash-tts
+yui sec 15.78 segments 9 lines 3
+0 0.01-3.87 3.86s 風邪ひいたかも…薬、どれがいいかな。
+1 4.69-7.1 2.41s ありがとう！なんか安心した！
+2 7.66-15.47 7.81s このクリーム、人気らしいよ。こっちのほうがしっとりするよ。とりあえず塗ってみたら？早くよくなるといいね！
+== exit 1
