@@ -60,7 +60,7 @@ def NR(mm, bg, ex, dur=1.0, **k):
 def two(n, who, jp, mm, r, m, bg="rm", **k):
     return V(n, who, shot="two", jp=jp, mm=mm, bg=bg, ex={R: r, M: m}, **k)
 EP = [
-    dict(RC("00", "電気代《でんきだい》が、三万円《さんまんえん》！？ うそでしょ〜！？", "မီးခ ယန်း ၃၀,၀၀၀ တောင်!? ဟုတ်ပါ့မလား~!?", dict(SHOCK, mouth=.9, shake=1, tears=1), prop=yen, sfx="buzz", zoom=(1.35, 1.05))),
+    dict(RC("00", "電気代《でんきだい》が、三万円《さんまんえん》！？", "မီးခ ယန်း ၃၀,၀၀၀ တောင်!?", dict(SHOCK, mouth=.9, shake=1, tears=1), prop=yen, sfx="buzz", zoom=(1.35, 1.05))),
     MC("01", "リオ、[ヒーターを つけっぱなしは、だめだよ]。", "Rio ရေ၊ 「ヒーターを つけっぱなし」 မလုပ်နဲ့နော်။", dict(smile=.4, brow=.7, look=.3, tilt=-3), prop=heater, sfx="don"),
     NR("Rio ဘာမှားသွားလဲ? အဆုံးထိ ကြည့် 👀", "rm", dict(smile=.8, look=.7), svg=heater, sfx="step"),
     NR("ပြီးခဲ့တဲ့လ… ❄️", "nt", dict(smile=.3, look=.7, worry=.3), svg=heater_off, sfx="step"),
@@ -74,6 +74,8 @@ EP = [
     two("07", R, "電気代《でんきだい》が 三万円《さんまんえん》……。 どうして……？", "မီးခ ၃၀,၀၀၀ ပါ… ဘာကြောင့်လဲ…?", dict(SAD, mouth=.4, look=.6, smile=.2), dict(smile=.3, look=-.6), svg=yen),
     two("08", M, "ヒーター、出《で》かける ときも つけてた でしょ？", "ထွက်သွားတဲ့အချိန်တောင် ဟီတာ ဖွင့်ထားတယ် မလား?", dict(SAD, look=.6, smile=.2), dict(smile=.3, brow=.8, look=-.6, tilt=-3), svg=heater),
     two("09", R, "はい……。 あったかい ほうが いいと おもって……。", "ဟုတ်တယ်… နွေးနေရင် ကောင်းမယ် ထင်လို့…", dict(SAD, mouth=.4, look=.6, smile=.2), dict(smile=.3, look=-.6), svg=heater),
+    two("12", M, "ヒーターは、電気《でんき》を たくさん つかうんだよ。", "ဟီတာက မီးအများကြီး စားတာနော်။", dict(SAD, look=.6, smile=.2), dict(smile=.4, brow=.8, look=-.6, nod=3), svg=heater),
+    two("13", R, "えっ、そうなの！？ しらなかった……！", "ဟင်၊ ဟုတ်လား!? မသိခဲ့ဘူး…!", dict(SHOCK, mouth=.6, look=.6), dict(smile=.3, look=-.6), svg=heater, sfx="gata"),
     two("10", M, "出《で》かける ときは、[ヒーターを 消《け》して]ね。 タイマーも べんりだよ。", "ထွက်ရင်တော့ 「ヒーターを 消して」နော်။ တိုင်မာ သုံးရင်လည်း အဆင်ပြေတယ်။", dict(SAD, look=.6, smile=.2), dict(smile=.5, brow=.8, look=-.6, nod=3), svg=heater_off),
     dict(RC("11", "ヒーターは あったかい けど、さいふが さむい……。", "ဟီတာက နွေးပေမဲ့ ပိုက်ဆံအိတ်က အေးနေပြီ…", dict(SAD, mouth=.4, look=.6, smile=.2), bg="rm", prop=wallet), inner=1, sfx="fall", post=.7),
     dict(who="rio", v="a9_20", gain=0.26, shot="two_up", outro=True, follow=True, jp="リオをフォローしてね！", mm="📌 save ထားပါ<br>မင်းရော အိမ်ထွက်ရင် ဟီတာ ပိတ်ခဲ့လား? 👇<br>1 = အမြဲပိတ်တယ်　2 = တခါတလေ မေ့တယ်", post=1.2,
