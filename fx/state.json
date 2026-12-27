@@ -1153,7 +1153,7 @@
   ],
   "lesson_seq": 0,
   "review_tries": {
-   "2026-W52": 1
+   "2026-W53": 0
   }
  },
  "ai_out": {
@@ -1177,7 +1177,7 @@
   ],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.7,
+   "months": 0.8,
    "trades": 1,
    "win_rate": 0.0,
    "profit_factor": 0.0,
