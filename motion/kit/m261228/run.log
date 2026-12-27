@@ -64,3 +64,46 @@ yui sec 10.18 segments 6 lines 5
 3 6.9-8.09 1.19s もう一杯、飲もうよ。
 4 8.8-10.1 1.30s この唐揚げ、食べてみて。
 == exit 0
+== render m261228 Sun Dec 27 08:52:26 UTC 2026
+ye_voice: source = current mm.wav
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 3s
+ye_voice: 44.7s converted in 148s
+jp.json [[0.35,2.07],[2.97,3.63],[4.53,5.82],[6.72,7.63],[8.53,10.07],[10.97,11.74],[12.64,13.83],[14.73,16.69],[17.59,18.89],[19.79,20.65],[21.55,22.9]]
+off.json {"five":5.85,"q":[1.75,3.2,4]}
+DUR 88.5 S 8.6 18.3 28.2 37.7 51.4 R 60.6 Q 71.8 ans 80.1 O 85.1 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+6s frame-0
+24s frame-900
+42s frame-1800
+61s frame-2700
+83s frame-3600
+106s frame-4500
+119s video-done
+121s audio-rendered
+121s saved
+{"bytes":73051815,"voice":true,"peak":0.85,"frames":5310,"audioPackets":0,"rms":[0.175,0.219,0.198,0.126,0.166,0.125,0.192,0.189,0.168,0.17,0.167,0.192,0.185,0.135,0.208,0.135,0.169,0.169,0.134,0.18,0.134,0.197,0.155,0.143,0.183,0.138,0.192,0.125,0.167,0.135,0.134,0.138,0.13,0.14,0.192],"bad":{"bad":[["edge 酒",[8.3,947,133,1012,199]],["overlap အီဇာကာယာမှာ “やばい” / 酒",[8.3,[52,182,1024,314],[947,133,1012,199]]],["overlap あの てんいんさん、かっこいいね。 / 酒",[17.9,[322,645,881,695],[435,675,638,876]]],["overlap お会計、二万円だって。 / お会計",[37.3,[311,563,877,632],[406,560,669,652]]],["overlap ¥ / ¥11,562",[33.1,[570,1106,596,1133],[325,1021,749,1133]]],["overlap おかいけい、にまんえん だって。 / お会計",[37.3,[340,645,863,694],[406,560,669,652]]],["overlap おかいけい、にまんえん だって。 / ¥",[37.3,[340,645,863,694],[849,683,879,712]]],["overlap えっ、やばい！ / ¥",[37.3,[334,1112,920,1213],[597,1115,620,1136]]],["overlap ငွေရှင်းတဲ့အခါ ဈေးကြီးရင် / ¥",[37.3,[161,352,918,452],[329,354,360,382]]],["overlap ¥ / ¥20,000",[37.3,[597,1115,620,1136],[326,1021,757,1133]]],["overlap ¥ / お会計",[36.5,[600,611,617,632],[406,560,669,652]]],["overlap えっ、やばい！ / ¥20,000",[37.3,[334,1112,920,1213],[326,1021,757,1133]]],["overlap お会計、二万円だって。 / ¥",[37.3,[311,563,877,632],[314,565,347,594]]],["overlap あ、しゅうでん、やばい！ / あ、終電、やばい！",[66.9,[296,549,646,609],[180,455,738,568]]],["overlap ဈေးကြီးလိုက်တာ / えっ、やばい！",[69.5,[292,577,669,686],[200,469,718,588]]],["overlap မလုပ်ကောင်းဘူး / それはやばいって。",[71.5,[299,578,661,685],[182,480,725,589]]],["overlap うわ、これ やばい！ / うわ、これやばい！",[69.5,[467,1224,733,1276],[323,1127,879,1236]]],["overlap စားကောင်းလိုက်တာ / うわ、これ やばい！",[69.7,[368,1165,804,1270],[440,1124,732,1173]]]],"cuts":[["slash",[57,51],[78,50],[118,49]],["glitch",[99,79],[97,81],[55,62]],["zoom",[69,70],[73,113],[137,167]],["iris",[114,173],[137,152],[133,118]],["whip",[90,85],[99,97],[132,124]],["spin",[105,183],[18,2],[92,53]],["bars",[108,56],[100,55],[84,57]],["split",[74,80],[53,56],[28,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 74988583
+{"bytes":74988583,"ended":true,"dur":88.5,"w":1080,"h":1920,"audioBytes":1880090,"framesSeen":2653,"e":""}
+node:internal/deps/undici/undici:15503
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:15503:13
+    at async api (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:15:15)
+    at async transcribe (/home/runner/work/rio-video/rio-video/motion/kit/voice.js:29:15)
+    at async /home/runner/work/rio-video/rio-video/motion/kit/voice.js:38:162 {
+  [cause]: HeadersTimeoutError: Headers Timeout Error
+      at FastTimer.onParserTimeout [as _onTimeout] (node:internal/deps/undici/undici:6527:32)
+      at Timeout.onTick [as _onTimeout] (node:internal/deps/undici/undici:2433:17)
+      at listOnTimeout (node:internal/timers:585:17)
+      at process.processTimers (node:internal/timers:521:7) {
+    code: 'UND_ERR_HEADERS_TIMEOUT',
+    [Symbol(undici.error.UND_ERR)]: true,
+    [Symbol(undici.error.UND_ERR_HEADERS_TIMEOUT)]: true
+  }
+}
+
+Node.js v22.24.0
+== exit 0
