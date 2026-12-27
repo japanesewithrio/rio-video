@@ -1,5 +1,5 @@
 {
- "next": "f2",
+ "next": "f1",
  "rotation": [
   "f2",
   "f1",
@@ -92,6 +92,13 @@
    "name": "m261227",
    "place": "ドラッグストア (drugstore, friend has a cold)",
    "topic": "recommending to a sick friend: 〜らしいよ / 〜のほうが〜よ / 〜てみたら？ / 〜といいね (shopping basket fills with items)"
+  },
+  {
+   "date": "2026-12-28",
+   "format": "f2",
+   "name": "m261228",
+   "place": "居酒屋 (izakaya)",
+   "topic": "やばい - 5 meanings at the izakaya (cool/last train trouble/expensive bill/too much, stop/delicious)"
   }
  ]
 }
