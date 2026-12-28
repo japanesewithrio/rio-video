@@ -51,3 +51,36 @@ TypeError: fetch failed
 
 Node.js v22.24.0
 == exit 1
+== voice m261229 Mon Dec 28 08:55:03 UTC 2026
+mm sec 41.60 segments 25 lines 10
+0 0-5.71 5.71s မြို့ရုံးမှာ စာရွက်ဖြည့်ရင် သူငယ်ချင်းကို ဒီလို မေးနေတုန်းလား? မမှားဘူး၊ ဒါပေမဲ့ စာအုပ်ထဲကလိုပဲ။
+1 6.52-9.6 3.08s Pattern လေးခု ချိတ်လိုက်ရင် သူငယ်ချင်းလို ပေါ့ပေါ့ပါးပါးလေး အကူအညီ တောင်းတတ်သွားမယ်။
+2 10.3-14.61 4.31s အရင်ဆုံး わかんないんだけど။ နားမလည်ဘူးနော် ဆိုတာကို ပျော့ပျော့လေး ပြောတာ။
+3 15.45-18.98 3.53s ပြီးတော့ 読んでくれない။ ဒီနေရာလေး ဖတ်ပေးပါလား ဆိုတာ ပေါ့။
+4 19.77-23.48 3.71s နောက် 書けばいいの။ ဒီလိုပဲ ရေးရင် ရလား ဆိုပြီး မေးတာ။
+5 24.34-28.24 3.90s နောက်ဆုံး おかげで助かった။ မင်းကြောင့် တော်တော် ကယ်သွားတယ် ဆိုတာ။
+6 29.14-30.11 0.97s ကဲ၊ လေးခုလုံး ချိတ်လိုက်မယ်။
+7 31.16-33.32 2.16s ဒီတစ်ခါ Yui အလှည့်။ Pattern က အတူတူပဲ။
+8 33.86-37.53 3.67s ဆရာတို့ ရုံးဝန်ထမ်းတို့ကိုတော့ 教えていただけませんか လို့ ပြောနော်။
+9 38.67-41.56 2.89s မြို့ရုံးမှာ စာရွက် နားမလည်ရင် သူငယ်ချင်းကို၊ မင်း ဘယ်လို ပြောမလဲ?
+rio sec 22.37 segments 14 lines 8
+0 0.01-2.4 2.39s この書類が分かりません。教えてください。
+1 3.23-5.17 1.94s これ、よくわかんないんだけど、
+2 5.45-6.6 1.15s ここ、読んでくれない？
+3 7.37-8.51 1.14s 名前だけ書けばいいの？
+4 9.17-10.02 0.85s おかげで助かった！
+5 10.87-17.52 6.65s これ、よくわかんないんだけど、ここ、読んでくれない？名前だけ書けばいいの？おかげで助かった！
+6 18.24-20.46 2.22s ねえ、この紙、書き方わかる？
+7 21.17-22.33 1.16s オッケー、一緒に見よう！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+yui sec 10.84 segments 7 lines 3
+0 0-1.02 1.02s ねえ、それ、書けた？
+1 1.79-2.8 1.01s うん、いいよ！一緒にやろう！
+2 3.65-10.66 7.01s ここ、全然わかんないんだけど、これ、書いてくれない？印鑑だけ押せばいいの？おかげで助かった！
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.8-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+gemini-3.6-flash 503 { "error": { "code": 503, "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.", "status": "UNAVAILABLE" } } 
+== exit 0
