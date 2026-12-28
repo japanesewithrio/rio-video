@@ -1,5 +1,5 @@
 {
- "next": "f1",
+ "next": "f3",
  "rotation": [
   "f2",
   "f1",
@@ -99,6 +99,13 @@
    "name": "m261228",
    "place": "居酒屋 (izakaya)",
    "topic": "やばい - 5 meanings at the izakaya (cool/last train trouble/expensive bill/too much, stop/delicious)"
+  },
+  {
+   "date": "2026-12-29",
+   "format": "f1",
+   "name": "m261229",
+   "place": "市役所 (city office, filling in a form)",
+   "topic": "asking a friend to help with a form: わかんないんだけど / 〜てくれない？ / 〜ばいいの？ / おかげで助かった"
   }
  ]
 }
