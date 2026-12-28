@@ -129,3 +129,27 @@ TypeError: fetch failed
 
 Node.js v22.24.0
 == exit 0
+== render m261229 Mon Dec 28 09:30:31 UTC 2026
+ye_voice: source = mm-gemini.wav (already converted before)
+loaded PerthNet (Implicit) at step 250,000
+ye_voice: model 2s
+ye_voice: 41.6s converted in 139s
+jp.json [[0.35,1.32],[2.22,4.57],[5.47,7.41],[8.31,9.46],[10.36,11.5],[12.4,13.25],[14.15,19.69],[20.59,21.6],[22.5,24.72],[25.62,31.89],[32.79,33.94]]
+off.json {"no":4,"rv":[1.1,1.1,0.85,1.2],"of1":[0,1.99,3.12,4.47],"of2":[0,2.09,3.32,4.56],"sono":1.9}
+DUR 105.8 S 15.9 50.7 60.5 74.8 R 80.2 Q 89.2 ans 95.7 O 102.4 voice overlaps 0
+pre {"avc":true,"ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36","fonts":["Myanmar Text:loaded","Yu Gothic:loaded"]}
+8s frame-0
+41s frame-900
+54s frame-1800
+69s frame-2700
+86s frame-3600
+102s frame-4500
+116s frame-5400
+128s frame-6300
+128s video-done
+129s audio-rendered
+130s saved
+{"bytes":72671622,"voice":true,"peak":0.87,"frames":6348,"audioPackets":0,"rms":[0.157,0.09,0.196,0.174,0.15,0.129,0.129,0.175,0.13,0.127,0.148,0.118,0.117,0.146,0.088,0.088,0.15,0.092,0.226,0.139,0.126,0.122,0.107,0.169,0.129,0.127,0.117,0.087,0.16,0.092],"bad":{"bad":[["overlap ? / ?",[26,[230,609,291,688],[220,658,282,734]]],["edge 1番",[74.6,166,101,258,157]],["edge 2番",[74.6,504,101,598,157]],["edge 3番",[74.6,843,101,938,157]],["edge 窓口",[80,432,168,639,272]]],"cuts":[["glitch",[65,219],[68,199],[39,66]],["whip",[46,97],[78,132],[173,213]],["zoom",[126,196],[59,180],[100,130]],["split",[80,147],[81,160],[87,178]],["slash",[87,165],[109,132],[94,130]],["spin",[73,170],[18,2],[38,224]],["bars",[51,155],[55,175],[58,202]],["iris",[58,178],[73,144],[91,82]],["zoom",[94,116],[79,108],[102,67]],["split",[82,70],[59,50],[26,5]]]}}
+audio muxed with ffmpeg (no AAC encoder in this browser), sr 48000 bytes 75028952
+{"bytes":75028952,"ended":true,"dur":105.8,"w":1080,"h":1920,"audioBytes":2289624,"framesSeen":3172,"e":""}
+== exit 0
