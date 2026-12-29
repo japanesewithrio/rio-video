@@ -27,19 +27,19 @@ def _pop(lt, x=890, y=290):
 
 LNX = LN
 def phone(lt, t):
-    s = _pop(lt, 800, 300) + "<rect x='-85' y='-140' width='170' height='280' rx='26' fill='#2b2f38' %s/><rect x='-70' y='-116' width='140' height='232' rx='8' fill='#ffffff'/>" % LN
+    s = _pop(lt, 882, 300) + "<rect x='-85' y='-140' width='170' height='280' rx='26' fill='#2b2f38' %s/><rect x='-70' y='-116' width='140' height='232' rx='8' fill='#ffffff'/>" % LN
     return s + "<text y='20' font-size='70' fill='#d8362a' %s>119</text><text y='80' font-size='44' fill='#2a9d5f' %s>📞</text></g>" % (JF, JF)
 def vend(lt, t):
-    s = _pop(lt, 800, 300) + "<rect x='-90' y='-160' width='180' height='320' rx='12' fill='#d8362a' %s/><rect x='-74' y='-142' width='148' height='150' rx='6' fill='#eaf6ff' %s/>" % (LN, LN)
+    s = _pop(lt, 882, 300) + "<rect x='-90' y='-160' width='180' height='320' rx='12' fill='#d8362a' %s/><rect x='-74' y='-142' width='148' height='150' rx='6' fill='#eaf6ff' %s/>" % (LN, LN)
     for i in range(8):
         s += "<rect x='%d' y='%d' width='22' height='48' rx='6' fill='%s'/>" % (-62 + (i % 4) * 34, -132 + (i // 4) * 68, ("#2f7de1", "#3fbf7f", "#f2b233", "#8a4fd0")[(i + i // 4) % 4])
     s += "<rect x='-74' y='24' width='148' height='62' rx='6' fill='#fff' %s/><text y='66' font-size='34' fill='#3b2a24' %s>住所</text>" % (LN, JF)
     return s + "<rect x='-54' y='104' width='108' height='36' rx='6' fill='#3b2a24'/></g>"
 def amb(lt, t):
     on = int(t * 5) % 2
-    s = _pop(lt, 540, 190) + "<rect x='-150' y='-60' width='220' height='130' rx='12' fill='#fff' %s/><path d='M70 -30 h50 l34 48 v52 h-84 z' fill='#fff' %s/><path d='M82 -18 h32 l22 34 h-54 z' fill='#9fd3ee'/>" % (LN, LN)
+    s = _pop(lt, 540, 150) + "<g transform='scale(.58)'>" + "<rect x='-150' y='-60' width='220' height='130' rx='12' fill='#fff' %s/><path d='M70 -30 h50 l34 48 v52 h-84 z' fill='#fff' %s/><path d='M82 -18 h32 l22 34 h-54 z' fill='#9fd3ee'/>" % (LN, LN)
     s += "<rect x='-150' y='22' width='304' height='16' fill='#d8362a'/><rect x='-30' y='-84' width='60' height='24' rx='8' fill='%s' %s/>" % ("#ff3b30" if on else "#8a2020", LN)
-    return s + "<text x='-40' y='4' font-size='44' fill='#d8362a' %s>救急</text><circle cx='-90' cy='74' r='26' fill='#3b2a24'/><circle cx='100' cy='74' r='26' fill='#3b2a24'/></g>" % JF
+    return s + "<text x='-40' y='4' font-size='44' fill='#d8362a' %s>救急</text><circle cx='-90' cy='74' r='26' fill='#3b2a24'/><circle cx='100' cy='74' r='26' fill='#3b2a24'/></g></g>" % JF
 def V(n, who, **k):
     return dict(who=who, v="t45_" + n, gain=G("t45_" + n), **k)
 def RC(n, jp, mm, ex, prop=None, bg="st", **k):
