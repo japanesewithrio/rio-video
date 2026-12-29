@@ -56,6 +56,7 @@ MUSIC = "n3/snd/out/bgm_wholesome.mp3"
 SWAY = 0
 AMB = None
 TABLE = False
+BIG = False         # bigger picture, subtitles and hiragana (Ye 12/29)
 FULL_FIT = (112, .6)   # (y, scale) of full-body figures in two-shots
 FULL = None          # e.g. {"rio": "myanmar", "mio": "myanmar"}: full-body figures
 LEFT_ARM = {"box", "wave", "clap", "haul", "belly"}
@@ -456,6 +457,13 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
 .ri{border-bottom:2px dashed #e5e5e5;padding:16px 0}.ri .j{font-family:Round;font-size:48px;color:#222}.ri .j rt{font-size:.5em;color:#888}
 .ri .m{font-family:My;font-size:34px;color:#555;margin-top:4px}
 """ % (F, F)
+    if BIG:
+        css += """.band{top:320px;height:760px}.big{position:absolute;left:0;top:76px;width:1080px;height:608px;transform:scale(1.25)}
+.hook{top:120px;left:50px;right:50px;font-size:60px;line-height:1.5}.ep,.ep+br{display:none}
+.ej{left:50px;right:120px;top:1105px}.m2{font-size:48px;line-height:1.5}.j2{margin-top:10px;line-height:1.35}
+.j2 rt{font-size:.56em}.pill{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.recap{top:340px}.ri .j{font-size:56px}.ri .j rt{font-size:.6em;color:#d9480f}.ri .m{font-size:42px}
+"""
     body = "<div class='hook'><div class='ep'>Rio &amp; Mio</div><br>%s</div>" % HOOK
     if ev["shot"] == "recap":
         e = P.c01 if hasattr(P, "c01") else None
@@ -545,6 +553,9 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
             gone = "<img src='file://%s' style='position:absolute;left:0;top:0;width:1080px;height:608px;clip-path:inset(255px %.0fpx 216px 0)'>" % (bgs["gone_raw"], max(0, 1080 - k5 * 1300))
         body += "<div class='band'><img src='file://%s' style='transform:translate(%.1fpx,0) scale(1.02)'>%s%s%s</div>" % (bgs[(ev["bg"] + "_" if ev.get("bg") else "") + ("two" if ev["shot"] in ("two", "two_up") else "cu")], sway * .6, gone, svg,
             "<div style='position:absolute;inset:0;background:#0a1238;opacity:%.2f'></div>" % ev["dark"] if ev.get("dark") else "")
+    if BIG and "<div class='band'>" in body:
+        i0 = body.index("<div class='band'>") + len("<div class='band'>")
+        body = body[:i0] + "<div class='big'>" + body[i0:] + "</div>"
     if ev.get("follow"):
         pz = 1 + .06 * abs(math.sin(t * 5))
         body += ("<div style='position:absolute;left:0;right:0;top:1470px;text-align:center'><span style='display:inline-block;transform:scale(%.3f);"
@@ -554,6 +565,8 @@ body{margin:0;width:1080px;height:1920px;background:#111;overflow:hidden}
     if ev.get("jp") and lt <= ev["d"]:
         n = len(re.sub(r"《.+?》|[\[\]]", "", ev["jp"]))
         px = 66 if n <= 15 else max(int(66 * 15 / n), 42)
+        if BIG:
+            n = len(re.sub(r"《.+?》|<br>|[\[\]]", "", ev["jp"])); px = 76 if n <= 14 else max(int(76 * 14 / n), 58)
         body += "<div class='ej'><div class='m2'>%s</div><div class='j2' style='font-size:%dpx'>%s</div></div>" % (ev["mm"], px, ruby(ev["jp"]))
     elif ev.get("mm") and ev["shot"] != "moon":     # silent beat: show the Burmese narration
         body += "<div class='ej'><div class='m2'>%s</div></div>" % ev["mm"]
@@ -728,7 +741,7 @@ if __name__ == "__main__":
     import sys, importlib
     if len(sys.argv) > 1:          # python ep.py script_ep2  -> use EP/RECAP/HOOK/BG/OUT/MUSIC from that module
         m = importlib.import_module(sys.argv[1])
-        for k in ("EP", "RECAP", "HOOK", "BG", "OUT", "MUSIC", "SWAY", "AMB", "FULL", "TABLE", "FULL_FIT"):
+        for k in ("EP", "RECAP", "HOOK", "BG", "OUT", "MUSIC", "SWAY", "AMB", "FULL", "TABLE", "FULL_FIT", "BIG"):
             if hasattr(m, k):
                 globals()[k] = getattr(m, k)
     main()
