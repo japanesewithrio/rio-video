@@ -1,13 +1,13 @@
 {
- "time_jst": "2026-12-29 23:18",
- "price": 162.702,
- "change_24h": 0.089,
+ "time_jst": "2026-12-30 00:18",
+ "price": 162.714,
+ "change_24h": 0.167,
  "high_24h": 162.857,
  "low_24h": 162.506,
- "week_change": 1.029,
+ "week_change": 0.955,
  "trend": "up",
- "rsi": 55.2,
- "atr": 0.109,
+ "rsi": 56.0,
+ "atr": 0.11,
  "paper": {
   "balance": 918.83,
   "start": 1000.0,
@@ -41,7 +41,7 @@
   },
   "scorecard_all_time": {
    "since": "2026-09-28",
-   "months": 3.0,
+   "months": 3.1,
    "trades": 63,
    "win_rate": 33.3,
    "profit_factor": 0.8,
