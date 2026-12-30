@@ -7,7 +7,7 @@ BG = {"two": ("pp_bg_room.png", 3), "cu": ("pp_bg_room.png", 7), "scenes": {"rm"
 FULL = {"rio": "myanmar", "mio": "myanmar"}
 FULL_FIT = (128, .44)
 SWAY = 0
-HOOK = "၁ လ ၁၅ ရက်မှာ ကတ်ကုန်မယ်…<br>ဒီနေ့က ၁၂ လ ၃၀ 😱"
+HOOK = "နိုင်ငံခြားသားတိုင်း — ကတ်သက်တမ်း ကုန်ခါနီးရင်…<br>(<ruby>在留<rt>ざいりゅう</rt></ruby>カード) ၁၅ ရက်ပဲ ကျန်! 😱"
 BIG = True
 R, M, D = "rio", "mio", "dad"
 _V = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gv", "out")
@@ -41,7 +41,7 @@ def DC(n, jp, mm, ex, prop=None, bg="st", **k):
     if prop: k["svg"] = prop
     return V(n, D, shot="dad", jp=jp, mm=mm, bg=bg, ex={D: ex}, **k)
 EP = [
-    RC("00", "えっ！？ カード、<br>あと十五日《じゅうごにち》！？", "ဟင်!? ကတ် ၁၅ ရက်ပဲ ကျန်တော့တာလား!?", dict(SHOCK, mouth=.3), prop=card, sfx="buzz", sfxv=.6, zoom=(1.3, 1.0)),
+    RC("00", "えっ！？ 在留《ざいりゅう》カード、<br>あと十五日《じゅうごにち》！？", "ဟင်!? နေထိုင်ခွင့်ကတ် ၁၅ ရက်ပဲ ကျန်တော့တာလား!?", dict(SHOCK, mouth=.3), prop=card, sfx="buzz", sfxv=.6, zoom=(1.3, 1.0)),
     V("01", M, shot="two", bg="rm", jp="[三《さん》か月前《げつまえ》から、申請《しんせい》できるよ]。", mm="ကတ်ကုန်ဖို့ ၃ လအလိုကတည်းက လျှောက်လို့ရတယ်နော်။", ex={R: dict(look=.6, worry=.5, sweat=1), M: dict(smile=.6, look=-.6, tilt=-4)}),
     dict(dur=1.0, shot="rio", jp="", mm="Rio ဘာမှားသွားလဲ? အဆုံးထိ ကြည့် 👀", bg="rm", ex={R: dict(smile=.8, look=.7)}, sfx="step"),
     dict(dur=1.0, shot="rio", jp="", mm="၁ နာရီအရင်က…", bg="rm", ex={R: dict(smile=.8, look=.7)}, sfx="step"),
