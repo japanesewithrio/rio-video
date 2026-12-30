@@ -1,7 +1,7 @@
 {
  "balance": 908.77,
  "position": null,
- "last_ts": "2026-12-30T13:00:00+00:00",
+ "last_ts": "2026-12-30T14:00:00+00:00",
  "day": "2026-12-30",
  "day_pnl": -10.06,
  "halted": false,
@@ -1198,7 +1198,7 @@
   ],
   "tg_offset": 0,
   "mode": null,
-  "last_ts": "2026-12-30T13:00:00+00:00",
+  "last_ts": "2026-12-30T14:00:00+00:00",
   "stats": {
    "n": 1,
    "wins": 0,
@@ -1260,7 +1260,7 @@
   ],
   "scorecard": {
    "since": "2026-12-05",
-   "months": 0.8,
+   "months": 0.9,
    "trades": 1,
    "win_rate": 0.0,
    "profit_factor": 0.0,
