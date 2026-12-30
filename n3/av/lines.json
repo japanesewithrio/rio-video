@@ -1,128 +1,127 @@
 [
  {
-  "out": "t45_00.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "火事ですか、救急ですか。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_01.wav",
+  "out": "t46_00.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "えっ……！？ た、たすけてください！",
+  "text": "えっ！？ ざいりゅうカード、あと、じゅうごにち！？",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t45_02.wav",
-  "model": "にせ",
-  "style": "ノーマル",
-  "text": "田中さん！ だいじょうぶですか！？",
-  "into": 1.15,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_03.wav",
-  "model": "morioki",
-  "style": "ノーマル",
-  "text": "いたた……。 足が……。 立てない……。",
-  "into": 1.0,
-  "speed": 0.95,
-  "force": true,
-  "pitch": -0.03
- },
- {
-  "out": "t45_05.wav",
-  "model": "にせ",
-  "style": "ノーマル",
-  "text": "えっと……。 人が、ころびました！",
-  "into": 1.15,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_06.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "救急ですね。 住所を教えてください。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_07.wav",
-  "model": "にせ",
-  "style": "ノーマル",
-  "text": "ぼくのうちの前です！",
-  "into": 1.15,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_08.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "近くに、自動販売機はありますか。 住所が書いてあります。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_09.wav",
-  "model": "にせ",
-  "style": "ノーマル",
-  "text": "あっ、ありました！",
-  "into": 1.15,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_10.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "わかりました。 救急車が向かいます。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t45_11.wav",
+  "out": "t46_01.wav",
   "model": "コハク",
   "style": "ノーマル",
-  "text": "リオ、次は最初に、救急です、って言ってね。",
+  "text": "さんかげつ前から、申請できるよ。",
   "into": 1.0,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t45_12.wav",
+  "out": "t46_02.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "うん！ 住所も覚えたよ！",
+  "text": "あれ？ カードの期限、いちがつ、じゅうごにち……。",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t45_13.wav",
+  "out": "t46_03.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "自動販売機の。",
+  "text": "今日は、じゅうにがつ、さんじゅうにち！ にゅうかんに行く！",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_04.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "はあ、はあ……。 こうしん、お願いします！",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_05.wav",
+  "model": "阿井田 茂",
+  "style": "ノーマル",
+  "text": "今日から、いちがつ、みっかまで、お休みです。",
   "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_06.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "えっ……！ でも、期限は、じゅうごにちなんです！",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_07.wav",
+  "model": "阿井田 茂",
+  "style": "ノーマル",
+  "text": "期限の前なら、大丈夫です。 よっかに、来てください。",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_08.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "よかった……。",
+  "into": 1.15,
   "speed": 0.95,
   "force": true
  },
  {
-  "out": "t45_14.wav",
+  "out": "t46_09.wav",
+  "model": "阿井田 茂",
+  "style": "ノーマル",
+  "text": "……あれ？ ざいりゅうカードは？",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_10.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "救急です！",
+  "text": "……家に、忘れました。",
   "into": 1.15,
+  "speed": 0.95,
+  "force": true
+ },
+ {
+  "out": "t46_11.wav",
+  "model": "コハク",
+  "style": "ノーマル",
+  "text": "リオ、次は、さんかげつ前に、行こうね。",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_12.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "うん！ カレンダーに、書くよ！",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_13.wav",
+  "model": "コハク",
+  "style": "ノーマル",
+  "text": "カードも、忘れないでね。",
+  "into": 1.0,
   "speed": 1.0,
   "force": true
  }
