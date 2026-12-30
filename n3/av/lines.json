@@ -3,7 +3,7 @@
   "out": "t46_00.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "えっ！？ ざいりゅうカード、あと、じゅうごにち！？",
+  "text": "えっ！？ カード、あと、じゅうごにち！？",
   "into": 1.15,
   "speed": 1.0,
   "force": true
@@ -122,6 +122,33 @@
   "style": "ノーマル",
   "text": "カードも、忘れないでね。",
   "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_07b.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "よっかですね。 わかりました！",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_10b.wav",
+  "model": "阿井田 茂",
+  "style": "ノーマル",
+  "text": "よっかに、カードを持って来てください。 よいお年を。",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t46_10c.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "は、はい……。 よいお年を！",
+  "into": 1.15,
   "speed": 1.0,
   "force": true
  }
