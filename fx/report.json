@@ -1,13 +1,13 @@
 {
- "time_jst": "2027-01-01 22:19",
+ "time_jst": "2027-01-01 23:17",
  "price": 162.55,
- "change_24h": -0.153,
+ "change_24h": -0.235,
  "high_24h": 162.989,
  "low_24h": 162.55,
- "week_change": 0.649,
+ "week_change": 0.625,
  "trend": "up",
  "rsi": 44.3,
- "atr": 0.063,
+ "atr": 0.058,
  "paper": {
   "balance": 908.77,
   "start": 1000.0,
