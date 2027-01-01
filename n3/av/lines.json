@@ -1,126 +1,126 @@
 [
  {
-  "out": "t47_00.wav",
+  "out": "t48_00.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "えっ！？ やちんが、ひきおとせない！？",
+  "text": "えっ！？ てすうりょうが、にひゃくにじゅうえん！？",
   "into": 1.15,
   "speed": 1.3,
   "force": true
  },
  {
-  "out": "t47_01.wav",
+  "out": "t48_01.wav",
   "model": "コハク",
   "style": "ノーマル",
-  "text": "ざんだかが足りないと、ひきおとせないよ。",
+  "text": "夜は、てすうりょうが、かかるよ。",
   "into": 1.0,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_02.wav",
+  "out": "t48_02.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "あれ？ ざんだか、さんぜんえん……。",
+  "text": "あっ、げんきんが、ない。",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_03.wav",
+  "out": "t48_03.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "やちんは、ごまんえん……。 でも、まあ、いいか。",
+  "text": "夜の、じゅういちじはん。 エーティーエムに、行こう。",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_04.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "リオさん、やちんが、ひきおとせませんでした。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t47_05.wav",
+  "out": "t48_04.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "えっ！？ すぐ、エーティーエムで、お金を入れます！",
+  "text": "せんえんだけ、おろそう。",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_06.wav",
+  "out": "t48_05.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "入れたよ！ これで、また、ひきおとされる！",
+  "text": "あれ？ てすうりょう、にひゃくにじゅうえん……！",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_07.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "リオさん、それは、自分のこうざです。 やちんは、ふりこみしてください。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t47_08.wav",
+  "out": "t48_06.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "えっ……！ ふりこみ……？",
-  "into": 1.15,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t47_09.wav",
-  "model": "阿井田 茂",
-  "style": "ノーマル",
-  "text": "えんたいきんが、かかることも、あります。 早くお願いします。",
-  "into": 1.0,
-  "speed": 1.0,
-  "force": true
- },
- {
-  "out": "t47_10.wav",
-  "model": "にせ",
-  "style": "ノーマル",
-  "text": "ううっ……。 すぐ、はらいます……。",
+  "text": "でも、お金が、ない。 しかたない……。",
   "into": 1.15,
   "speed": 0.95,
   "force": true
  },
  {
-  "out": "t47_11.wav",
+  "out": "t48_07.wav",
   "model": "コハク",
   "style": "ノーマル",
-  "text": "お金が足りない時は、すぐ言ってね。",
+  "text": "リオくん、おろす時間、見た？",
   "into": 1.0,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_12.wav",
+  "out": "t48_08.wav",
   "model": "にせ",
   "style": "ノーマル",
-  "text": "うん！ 次は、すぐ言う！",
+  "text": "見てない……。 せんえんなのに、せんにひゃくにじゅうえん……。",
+  "into": 1.15,
+  "speed": 0.95,
+  "force": true
+ },
+ {
+  "out": "t48_09.wav",
+  "model": "コハク",
+  "style": "ノーマル",
+  "text": "昼のほうが、安いよ。",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t48_10.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "じゃあ、次は、昼におろす！",
   "into": 1.15,
   "speed": 1.0,
   "force": true
  },
  {
-  "out": "t47_13.wav",
+  "out": "t48_11.wav",
   "model": "コハク",
   "style": "ノーマル",
-  "text": "けいやくしょも、見てね。",
+  "text": "お正月は、昼も、ひゃくじゅうえん、かかるかも。",
+  "into": 1.0,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t48_12.wav",
+  "model": "にせ",
+  "style": "ノーマル",
+  "text": "えっ！？ じゃあ、どうすればいいの！？",
+  "into": 1.15,
+  "speed": 1.0,
+  "force": true
+ },
+ {
+  "out": "t48_13.wav",
+  "model": "コハク",
+  "style": "ノーマル",
+  "text": "てすうりょうを見てから、押してね。 ぎんこうで、ちがうよ。",
   "into": 1.0,
   "speed": 1.0,
   "force": true
