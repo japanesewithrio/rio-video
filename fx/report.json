@@ -1,13 +1,13 @@
 {
- "time_jst": "2027-01-02 03:17",
+ "time_jst": "2027-01-02 04:17",
  "price": 162.55,
- "change_24h": -0.346,
+ "change_24h": -0.392,
  "high_24h": 162.989,
  "low_24h": 162.55,
- "week_change": 0.63,
+ "week_change": 0.696,
  "trend": "up",
  "rsi": 44.3,
- "atr": 0.022,
+ "atr": 0.0,
  "paper": {
   "balance": 908.77,
   "start": 1000.0,
@@ -66,9 +66,9 @@
   "stopped": null,
   "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
   "backtest_30d": {
-   "trades": 10,
-   "pnl": 28.28,
-   "win_rate": 50.0
+   "trades": 11,
+   "pnl": 23.31,
+   "win_rate": 45.5
   },
   "rules": "EMA20/EMA50 trend + RSI, ONLY in the direction of the daily trend (daily close vs 50-day EMA), stop 3xATR, target 2R (6xATR), $10 risk/trade, stop for the day at -$30, spread 0.3 pip counted, entries only 16:00-05:59 JST (London/NY), closes before the weekend",
   "backtest_2y": "old rules: about break-even over ~2.7 years on USD/JPY and lost on 6/6 pairs over 2 years; A3 rules: +12.7R on 6 pairs over 2 years, profit factor 1.01 - still no proven edge (fx/research4.json)"
