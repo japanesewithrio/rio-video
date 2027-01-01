@@ -1,36 +1,39 @@
 {
- "time_jst": "2027-01-02 04:17",
+ "time_jst": "2027-01-02 05:18",
  "price": 162.55,
- "change_24h": -0.392,
+ "change_24h": -0.435,
  "high_24h": 162.989,
  "low_24h": 162.55,
- "week_change": 0.696,
+ "week_change": 0.664,
  "trend": "up",
  "rsi": 44.3,
  "atr": 0.0,
  "paper": {
-  "balance": 908.77,
+  "balance": 903.8,
   "start": 1000.0,
-  "day_pnl": 0.0,
+  "day_pnl": -4.97,
   "halted_today": false,
-  "open_position": {
-   "side": "buy",
-   "entry": 162.705,
-   "units": 5165,
-   "stop": 162.389,
-   "tp": 163.335,
-   "ts": "2026-12-31T13:00:00+00:00"
-  },
-  "trades_24h": [],
-  "total_trades": 64,
-  "win_rate": 32.8,
+  "open_position": null,
+  "trades_24h": [
+   {
+    "side": "buy",
+    "entry": 162.705,
+    "exit": 162.549,
+    "open": "2026-12-31T13:00:00+00:00",
+    "close": "2027-01-01T19:00:00+00:00",
+    "pnl": -4.97,
+    "why": "weekend"
+   }
+  ],
+  "total_trades": 65,
+  "win_rate": 32.3,
   "scorecard": {
    "since": "2026-12-12",
    "months": 0.7,
-   "trades": 3,
-   "win_rate": 33.3,
-   "profit_factor": 0.99,
-   "max_drawdown": 10.06,
+   "trades": 4,
+   "win_rate": 25.0,
+   "profit_factor": 0.79,
+   "max_drawdown": 15.03,
    "checks": {
     "months_6": false,
     "trades_30": false,
@@ -42,9 +45,9 @@
   "scorecard_all_time": {
    "since": "2026-09-28",
    "months": 3.2,
-   "trades": 64,
-   "win_rate": 32.8,
-   "profit_factor": 0.78,
+   "trades": 65,
+   "win_rate": 32.3,
+   "profit_factor": 0.77,
    "max_drawdown": 171.5,
    "checks": {
     "months_6": false,
@@ -58,10 +61,10 @@
   "role": "Bot A v2 (A3 rules since 2026-12-12): old rules lost on all 6 pairs in a 2-year test (fx/research4.json); the fixed rules cut that loss to about break-even there. Kept as a paper experiment: does the fix hold live?",
   "since_rules_v2": {
    "since": "2026-12-12T03:16",
-   "trades": 3,
-   "pnl": -0.23,
-   "win_rate": 33.3,
-   "profit_factor": 0.99
+   "trades": 4,
+   "pnl": -5.2,
+   "win_rate": 25.0,
+   "profit_factor": 0.79
   },
   "stopped": null,
   "stop_rule": "opens no new trades if balance <= $759.00 ($150 below its balance at the A3 switch)",
