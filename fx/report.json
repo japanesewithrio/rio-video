@@ -1,5 +1,5 @@
 {
- "time_jst": "2027-01-02 09:17",
+ "time_jst": "2027-01-02 10:17",
  "price": 162.55,
  "change_24h": -0.39,
  "high_24h": 162.988,
@@ -277,7 +277,9 @@
   "lessons_my": [],
   "backtest_ideas_my": [
    "ခရစ္စမတ် သို့မဟုတ် ရုံးပိတ်ရက်ရှည် ကာလများမတိုင်မီ Open Position များကို ကြိုတင်ပိတ်သိမ်းခြင်း Strategy ကို Backtest လုပ်ကြည့်သင့်ပါတယ်။",
-   "သောကြာနေ့ မတိုင်မီ Weekend Gap Risk ကို ကာကွယ်ရန် Position Size ကို အလိုအလျောက် 0.5 ထိ လျှော့ချသည့် စည်းမျဉ်းကို ဘက်ခ်တက်စ် လုပ်ကြည့်ပါ။"
+   "သောကြာနေ့ မတိုင်မီ Weekend Gap Risk ကို ကာကွယ်ရန် Position Size ကို အလိုအလျောက် 0.5 ထိ လျှော့ချသည့် စည်းမျဉ်းကို ဘက်ခ်တက်စ် လုပ်ကြည့်ပါ။",
+   "နှစ်ကုန်ပိတ်ရက်တွေနဲ့ ATR ကျဆင်းနေတဲ့ အခြေအနေတွေမှာ position size လျှော့တာ ဒါမှမဟုတ် trade မလုပ်ဘဲ နေတာက drawdown သက်သာစေသလား backtest စစ်ကြည့်သင့်ပါတယ်။",
+   "ဂျပန်အစိုးရ ဝင်စွက်ဖက်နိုင်ခြေရှိတဲ့ resistance အဆင့်တွေနားမှာ take profit ပစ်မှတ်ကို ပိုတိုတိုထားတာ အကျိုးရှိမရှိ စမ်းသပ်ကြည့်ဖို့။"
   ],
   "mode": "auto (Ye's choice)",
   "rules": "Once per weekday 07:00 JST: news (Google News RSS), chart and risk agents + Rio judge (Gemini free). Trades and weekly lessons run automatically (Ye chose auto mode 2026-12-10). Saturday 09:00 weekly review: coach + skeptic agents propose lessons. Stop 1.5x daily ATR, target 3x, max 7 days, $10 risk x size 0/0.5/1, spread + swap counted. Paper money only."
